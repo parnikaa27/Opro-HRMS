@@ -22,7 +22,7 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
         <div>
           <span class="eyebrow">TIME OFF</span>
           <h1>Leave &amp; time off</h1>
-          <p>Plan your time off and keep track of request statuses.</p>
+          <p>Your balances and every request you’ve made.</p>
         </div>
         <button type="button" class="primary-button compact" (click)="isApplying.set(true)" data-testid="apply-leave"><app-icon name="plus" [size]="17" /> Request leave</button>
       </div>

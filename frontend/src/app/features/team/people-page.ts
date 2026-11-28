@@ -19,7 +19,7 @@ import { RequestScope, TeamApi, TeamMember } from './team-api';
         <div>
           <span class="eyebrow">DIRECTORY</span>
           <h1>People</h1>
-          <p>{{ scope() === 'team' ? 'Your team members and their current work status.' : 'Everyone at Opro and where they are today.' }}</p>
+          <p>{{ scope() === 'team' ? 'Your direct reports and where they are today.' : 'Everyone at Opro and where they are today.' }}</p>
         </div>
         <div class="title-actions">
           <div class="header-search people-search">

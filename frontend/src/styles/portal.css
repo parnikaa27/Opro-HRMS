@@ -1,17 +1,17 @@
-/* The design layer. It began as the Figma Make stylesheet (design/figma-make/index.css) and keeps its class names and layout. The palette, type, corners and small text sizes are Opro's own now: lagoon and sand, Brygada 1918 for headings, Hanken Grotesk for the rest. brand.css adds the mark, the chart lines, loaders and motion. */
+/* The design layer. It began as the Figma Make stylesheet (design/figma-make/index.css) and keeps its class names and layout. The palette, type, corners and small text sizes are Opro's own now: ocean blue, lagoon turquoise and clean white, set in Hanken Grotesk. brand.css adds the mark, the chart lines, loaders and motion. */
 
 :root {
-  --navy: #0c2a2d;
-  --navy-2: #143a3f;
-  --ink: #142d30;
-  --muted: #586768;
-  --line: #e6e1d5;
-  --bg: #f9f6ee;
-  --aqua: #0c767b;
-  --aqua-dark: #02595d;
-  --aqua-light: #e6f6f6;
+  --navy: #072546;
+  --navy-2: #173556;
+  --ink: #0b294a;
+  --muted: #556678;
+  --line: #dee3e8;
+  --bg: #f5f8fa;
+  --aqua: #027581;
+  --aqua-dark: #055864;
+  --aqua-light: #e5f6f8;
   /* The same lagoon, for marks that carry no text: bars, rings and dots. Dark mode lifts it so they still show. */
-  --aqua-mark: #0c767b;
+  --aqua-mark: #027581;
   --yellow: #ffc85a;
   --coral: #f27f68;
   /* Coral dark enough to read as text on a light card. */
@@ -61,7 +61,7 @@
   width: 232px;
   padding: 27px 18px 19px;
   background: var(--navy);
-  color: #e7e3d7;
+  color: #e0e5ea;
   display: flex;
   flex-direction: column;
 }
@@ -91,12 +91,12 @@
   transform-origin: center;
 }
 .logo-isle {
-  fill: #65d2ce;
+  fill: #4cd4db;
 }
 .logo-word {
   color: white;
-  font: 600 26px "Brygada 1918 Variable";
-  letter-spacing: -0.4px;
+  font: 650 24px "Hanken Grotesk Variable";
+  letter-spacing: -0.03em;
   line-height: 1;
 }
 .workspace-label,
@@ -107,7 +107,7 @@
   letter-spacing: 0.9px;
 }
 .workspace-label {
-  color: #a0b1b3;
+  color: #9cb0c4;
 }
 .eyebrow {
   color: var(--muted);
@@ -131,7 +131,7 @@
   align-items: center;
   gap: 12px;
   padding: 11px 12px;
-  color: #a7b9bb;
+  color: #a3b7cd;
   background: transparent;
   font-weight: 600;
   text-align: left;
@@ -147,7 +147,7 @@
 .sidebar nav button.active,
 .sidebar nav a.active {
   color: white;
-  background: #1d464c;
+  background: #224163;
   box-shadow: inset 2px 0 0 var(--yellow);
 }
 .sidebar nav button b,
@@ -182,8 +182,8 @@
   height: 32px;
   display: grid;
   place-items: center;
-  background: rgba(101, 210, 206, 0.13);
-  color: #6cd4d0;
+  background: rgba(76, 212, 219, 0.13);
+  color: #56d6dc;
   border-radius: 5px;
 }
 .location-card span,
@@ -191,16 +191,16 @@
   display: block;
 }
 .location-card span {
-  color: #9fb1b3;
+  color: #9bafc5;
   font-size: 12px;
   margin-bottom: 2px;
 }
 .location-card strong {
   font-size: 13px;
-  color: #e7e3d7;
+  color: #e0e5ea;
 }
 .sidebar-bottom .signout {
-  color: #a0b1b3;
+  color: #9cb0c4;
 }
 .app-content {
   margin-left: 232px;
@@ -226,9 +226,9 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #687273;
-  background: #faf7f1;
-  border: 1px solid #f3f0e8;
+  color: #65717f;
+  background: #f6f9fb;
+  border: 1px solid #eff2f4;
   border-radius: 5px;
   padding: 9px 11px;
 }
@@ -243,11 +243,11 @@
 }
 .header-search kbd {
   padding: 2px 5px;
-  border: 1px solid #e6e2d7;
+  border: 1px solid #dfe4e9;
   border-radius: 4px;
   background: white;
   font-size: 12px;
-  color: #6d7778;
+  color: #6a7684;
 }
 .top-actions {
   display: flex;
@@ -258,12 +258,12 @@
   padding: 3px;
   border-radius: 5px;
   display: flex;
-  background: #f6f3ec;
+  background: #f2f5f7;
 }
 .role-switch button {
   border: 0;
   background: transparent;
-  color: #636f71;
+  color: #5f6e7e;
   padding: 6px 11px;
   border-radius: 4px;
   font-size: 12px;
@@ -272,7 +272,7 @@
 .role-switch button.active {
   background: white;
   color: var(--navy);
-  box-shadow: 0 1px 5px rgba(26, 47, 50, 0.12);
+  box-shadow: 0 1px 5px rgba(14, 44, 77, 0.12);
 }
 .icon-button {
   position: relative;
@@ -281,7 +281,7 @@
   display: grid;
   place-items: center;
   background: white;
-  color: #506467;
+  color: #4d6279;
   border: 1px solid var(--line);
   border-radius: 5px;
 }
@@ -307,7 +307,7 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 7px;
-  box-shadow: 0 15px 40px rgba(18, 42, 44, 0.18);
+  box-shadow: 0 15px 40px rgba(7, 38, 70, 0.18);
   z-index: 60;
 }
 .notification-popover > div {
@@ -325,7 +325,7 @@
   padding: 10px 11px;
   color: var(--muted);
   font-size: 13px;
-  border-bottom: 1px solid #f5f2eb;
+  border-bottom: 1px solid #f1f4f6;
 }
 .notification-popover p:last-child {
   border: 0;
@@ -362,7 +362,7 @@
   line-height: 1.3;
 }
 .profile-button small {
-  color: #656e6f;
+  color: #626d7a;
   font-size: 12px;
 }
 .mobile-menu,
@@ -387,7 +387,7 @@ main {
   border-radius: 8px;
   padding: 27px 31px;
   color: white;
-  background: #0a5257;
+  background: #072546 linear-gradient(100deg, #072546 0%, #0a4a73 48%, #05808c 100%);
 }
 .welcome > div:first-child {
   position: relative;
@@ -397,19 +397,19 @@ main {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #cbf3f2;
+  color: #c7f3f8;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.3px;
   margin-bottom: 11px;
 }
 .welcome h1 {
-  font: 600 28px "Brygada 1918 Variable";
-  letter-spacing: -0.3px;
+  font: 650 26px "Hanken Grotesk Variable";
+  letter-spacing: -0.02em;
   margin-bottom: 5px;
 }
 .welcome > div > span {
-  color: #d6f0f0;
+  color: #d4f0f3;
   font-size: 13px;
 }
 .welcome-art {
@@ -424,7 +424,8 @@ main {
   right: 22px;
   bottom: 16px;
   color: white;
-  font: italic 500 12px "Brygada 1918 Variable";
+  font-size: 12px;
+  font-weight: 500;
   letter-spacing: 0.4px;
 }
 .employee-grid,
@@ -442,9 +443,9 @@ main {
 }
 .card {
   background: white;
-  border: 1px solid #edeae0;
+  border: 1px solid #e7ecf1;
   border-radius: 8px;
-  box-shadow: 0 1px 0 rgba(20, 45, 48, 0.04);
+  box-shadow: 0 1px 0 rgba(11, 41, 74, 0.04);
 }
 .card-heading {
   display: flex;
@@ -452,9 +453,9 @@ main {
   justify-content: space-between;
 }
 .card-heading h2 {
-  font: 600 19px "Brygada 1918 Variable";
+  font: 650 18px "Hanken Grotesk Variable";
   margin-top: 6px;
-  letter-spacing: -0.1px;
+  letter-spacing: -0.01em;
 }
 .attendance-hero {
   padding: 21px 23px 17px;
@@ -464,18 +465,18 @@ main {
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #657172;
+  color: #62707f;
   padding: 5px 8px;
   border-radius: 6px;
-  background: #faf7ef;
+  background: #f6f9fb;
 }
 .synced i,
 .live-dot i {
   width: 6px;
   height: 6px;
-  background: #11787d;
+  background: #087783;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px #daf3f3;
+  box-shadow: 0 0 0 3px #d8f3f6;
 }
 .attendance-body {
   min-height: 127px;
@@ -491,7 +492,7 @@ main {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: conic-gradient(var(--ring) var(--progress), #f4f1e9 0);
+  background: conic-gradient(var(--ring) var(--progress), #f0f3f5 0);
   position: relative;
 }
 .circle-progress::after {
@@ -511,11 +512,11 @@ main {
   display: block;
 }
 .circle-progress strong {
-  font: 600 19px "Brygada 1918 Variable";
+  font: 650 18px "Hanken Grotesk Variable";
 }
 .circle-progress span {
   font-size: 11px;
-  color: #646e6f;
+  color: #616d7b;
   margin-top: 2px;
 }
 .punch-timeline {
@@ -531,16 +532,16 @@ main {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.7px;
-  color: #666e6f;
+  color: #636e79;
   margin-bottom: 5px;
 }
 .punch-timeline strong {
   display: block;
-  font: 600 17px "Brygada 1918 Variable";
+  font: 650 16px "Hanken Grotesk Variable";
 }
 .punch-timeline small {
   font-size: 12px;
-  color: #656e6f;
+  color: #626d7a;
 }
 .timeline-line {
   position: absolute;
@@ -548,7 +549,7 @@ main {
   right: 15px;
   top: -13px;
   height: 2px;
-  background: #eae6da;
+  background: #e3e8ed;
 }
 .timeline-line i {
   position: absolute;
@@ -557,19 +558,19 @@ main {
   border-radius: 50%;
   top: -3px;
   background: var(--aqua-mark);
-  border: 2px solid #d6f3f3;
+  border: 2px solid #d4f3f7;
 }
 .timeline-line i:last-child {
   left: 51%;
-  background: #e0dcd1;
-  border-color: #f5f2eb;
+  background: #d9dee3;
+  border-color: #f1f4f6;
 }
 .work-metric {
   display: flex;
   gap: 10px;
   align-items: center;
   padding: 14px;
-  background: #fbf8f1;
+  background: #f7fafc;
   border-radius: 6px;
   color: var(--aqua-dark);
 }
@@ -579,7 +580,7 @@ main {
 }
 .work-metric span {
   font-size: 11px;
-  color: #656e6f;
+  color: #626d7a;
 }
 .work-metric strong {
   font-size: 13px;
@@ -620,7 +621,7 @@ main {
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 5px;
-  color: #697779;
+  color: #657687;
   background: white;
 }
 .more svg {
@@ -637,13 +638,13 @@ main {
   display: block;
 }
 .big-stat strong {
-  font: 600 39px "Brygada 1918 Variable";
+  font: 650 37px "Hanken Grotesk Variable";
   line-height: 1;
   color: var(--aqua-dark);
 }
 .big-stat span {
   font-size: 12px;
-  color: #646d6e;
+  color: #616c79;
   margin-top: 4px;
 }
 .mini-stats {
@@ -667,7 +668,7 @@ main {
   background: var(--yellow);
 }
 .mini-stats span {
-  color: #636d6e;
+  color: #606c7a;
   font-size: 12px;
   flex: 1;
 }
@@ -720,11 +721,11 @@ main {
   display: block;
 }
 .visa-main span {
-  color: #636e6f;
+  color: #606d7c;
   font-size: 12px;
 }
 .visa-main strong {
-  font: 600 15px "Brygada 1918 Variable";
+  font: 650 15px "Hanken Grotesk Variable";
   margin-top: 2px;
 }
 .status-pill {
@@ -735,8 +736,8 @@ main {
   gap: 5px;
   padding: 4px 8px;
   border-radius: 6px;
-  background: #e4f5f5;
-  color: #01585c;
+  background: #e3f5f7;
+  color: #035763;
   font-size: 11px;
   font-weight: 700;
 }
@@ -759,8 +760,8 @@ main {
 .status-pill.approved,
 .status-pill.verified,
 .status-pill.online {
-  background: #e6f6f6;
-  color: #04565a;
+  background: #e5f6f8;
+  color: #065561;
 }
 .visa-dates {
   display: grid;
@@ -773,7 +774,7 @@ main {
 .progress-track {
   width: 100%;
   height: 5px;
-  background: #f3f0e9;
+  background: #eff2f4;
   border-radius: 4px;
   overflow: hidden;
 }
@@ -788,7 +789,7 @@ main {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #606f71;
+  color: #5d6e80;
   margin-top: 9px;
   font-size: 11px;
 }
@@ -810,17 +811,17 @@ table {
 }
 th {
   padding: 9px 20px;
-  background: #fcf9f3;
-  color: #6c7374;
+  background: #f8fbfd;
+  color: #69737e;
   text-align: left;
   font-size: 11px;
   letter-spacing: 0.7px;
 }
 td {
-  border-top: 1px solid #f3f0e9;
+  border-top: 1px solid #eff2f4;
   padding: 10px 20px;
   font-size: 12px;
-  color: #506365;
+  color: #4d6177;
 }
 td strong,
 td span {
@@ -832,7 +833,7 @@ td strong {
 }
 td span {
   font-size: 11px;
-  color: #656d6e;
+  color: #626d78;
   margin-top: 1px;
 }
 td b {
@@ -853,7 +854,7 @@ td b {
   position: absolute;
   width: 160px;
   height: 160px;
-  border: 30px solid rgba(101, 210, 206, 0.06);
+  border: 30px solid rgba(76, 212, 219, 0.06);
   border-radius: 50%;
   right: -75px;
   top: 30px;
@@ -869,7 +870,7 @@ td b {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.1px;
-  color: #9fb1b3;
+  color: #9bafc5;
 }
 .id-profile {
   position: relative;
@@ -894,25 +895,25 @@ td b {
   position: absolute;
   width: 12px;
   height: 12px;
-  background: #2b888d;
+  background: #048996;
   border-radius: 50%;
   border: 2px solid var(--navy);
   right: -2px;
   bottom: 3px;
 }
 .id-profile h2 {
-  font: 600 20px "Brygada 1918 Variable";
+  font: 650 19px "Hanken Grotesk Variable";
 }
 .id-profile p {
-  color: #a1b1b2;
+  color: #9db0c3;
   font-size: 12px;
   margin: 1px 0 7px;
 }
 .id-profile span {
   padding: 3px 7px;
   border-radius: 4px;
-  background: rgba(101, 210, 206, 0.13);
-  color: #7fd5d1;
+  background: rgba(76, 212, 219, 0.13);
+  color: #6fd6dc;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.7px;
@@ -928,11 +929,11 @@ td b {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #c5c0b5;
+  color: #bdc2c7;
   font-size: 12px;
 }
 .id-details svg {
-  color: #6acbc7;
+  color: #56ccd3;
 }
 .id-footer {
   display: flex;
@@ -940,7 +941,7 @@ td b {
   align-items: center;
   padding-top: 11px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: #73cfcc;
+  color: #61d1d6;
   font-size: 11px;
 }
 .id-footer span {
@@ -949,7 +950,7 @@ td b {
   gap: 5px;
 }
 .id-footer b {
-  color: #a1b2b4;
+  color: #9db1c5;
   letter-spacing: 0.8px;
 }
 .holiday-card,
@@ -974,7 +975,7 @@ td b {
   color: #976216;
 }
 .date-box b {
-  font: 600 19px "Brygada 1918 Variable";
+  font: 650 18px "Hanken Grotesk Variable";
   line-height: 1.1;
 }
 .date-box span {
@@ -990,7 +991,7 @@ td b {
   font-size: 13px;
 }
 .next-holiday span {
-  color: #646d6e;
+  color: #616c79;
   font-size: 12px;
   margin-top: 3px;
 }
@@ -1001,12 +1002,12 @@ td b {
   padding: 10px 11px;
   margin-bottom: 14px;
   border-radius: 5px;
-  background: #fbf8f0;
+  background: #f7fafc;
   color: var(--aqua-dark);
   font-size: 12px;
 }
 .holiday-countdown span {
-  color: #5f6f71;
+  color: #5c6e81;
 }
 .holiday-countdown b {
   color: var(--ink);
@@ -1035,7 +1036,7 @@ td b {
 }
 .approval-row span {
   font-size: 11px;
-  color: #646e6f;
+  color: #616d7b;
   margin-top: 3px;
 }
 .approved-by {
@@ -1044,7 +1045,7 @@ td b {
   justify-content: space-between;
   padding-top: 11px;
   border-top: 1px solid var(--line);
-  color: #646e6f;
+  color: #616d7b;
   font-size: 11px;
 }
 .manager-stats {
@@ -1074,8 +1075,8 @@ td b {
   width: 21px;
 }
 .stat-icon.aqua {
-  color: #055a5e;
-  background: #e5f5f5;
+  color: #015966;
+  background: #e4f5f7;
 }
 .stat-icon.amber {
   color: #956413;
@@ -1091,18 +1092,18 @@ td b {
 }
 .stat-card span {
   display: block;
-  color: #656d6e;
+  color: #626d78;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.7px;
 }
 .stat-card strong {
   display: block;
-  font: 600 25px "Brygada 1918 Variable";
+  font: 650 23px "Hanken Grotesk Variable";
   margin: 2px 0;
 }
 .stat-card small {
-  color: #626d6e;
+  color: #5f6c7b;
   font-size: 11px;
 }
 .stat-card small i {
@@ -1127,7 +1128,7 @@ td b {
 }
 .request-item {
   min-height: 66px;
-  border-top: 1px solid #f3f0e9;
+  border-top: 1px solid #eff2f4;
   display: grid;
   grid-template-columns: 38px 1.3fr 0.9fr auto;
   align-items: center;
@@ -1147,7 +1148,7 @@ td b {
 }
 .avatar.blue {
   color: #25729c;
-  background: #f6f1e5;
+  background: #f0f3f5;
 }
 .avatar.pink {
   color: #a54b78;
@@ -1159,8 +1160,8 @@ td b {
 }
 .avatar.aqua,
 .avatar.green {
-  color: #02595d;
-  background: #dff4f4;
+  color: #055864;
+  background: #ddf4f7;
 }
 .request-person strong,
 .request-person span,
@@ -1175,7 +1176,7 @@ td b {
 .request-person span,
 .request-dates span {
   font-size: 11px;
-  color: #636d6e;
+  color: #606c7a;
   margin-top: 2px;
 }
 .request-actions {
@@ -1204,7 +1205,7 @@ td b {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #5f6e70;
+  color: #5c6d7f;
   font-size: 11px;
 }
 .team-list {
@@ -1215,7 +1216,7 @@ td b {
   grid-template-columns: 37px 1fr auto;
   align-items: center;
   min-height: 56px;
-  border-top: 1px solid #f3f0e9;
+  border-top: 1px solid #eff2f4;
 }
 .team-list strong,
 .team-list span {
@@ -1226,7 +1227,7 @@ td b {
 }
 .team-list span {
   font-size: 11px;
-  color: #646e6f;
+  color: #616d7b;
   margin-top: 1px;
 }
 .team-status {
@@ -1238,14 +1239,14 @@ td b {
 .team-status small {
   display: block;
   font-size: 11px;
-  color: #666e6f;
+  color: #636e79;
   margin-top: 3px;
 }
 .secondary-button,
 .download-button {
   background: white;
-  color: #506365;
-  border: 1px solid #e7e3d8;
+  color: #4d6177;
+  border: 1px solid #e0e5ea;
 }
 .team-section .secondary-button {
   width: 100%;
@@ -1260,13 +1261,13 @@ td b {
   align-items: flex-end;
   gap: 7px;
   border-bottom: 1px solid var(--line);
-  background: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #f5f2ec 32px);
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #f1f4f6 32px);
 }
 .chart-area i {
   flex: 1;
   min-width: 5px;
   max-width: 14px;
-  background: #addbd8;
+  background: #9ed9e0;
   border-radius: 3px 3px 0 0;
 }
 .chart-area i.today {
@@ -1276,7 +1277,7 @@ td b {
   display: flex;
   justify-content: space-between;
   font-size: 11px;
-  color: #666d6f;
+  color: #626d78;
   margin-top: 7px;
 }
 .alert-count {
@@ -1306,7 +1307,7 @@ td b {
 }
 .visa-alert span {
   font-size: 11px;
-  color: #646d6e;
+  color: #616c79;
   margin-top: 2px;
 }
 .visa-alert > b {
@@ -1327,12 +1328,12 @@ td b {
   margin-bottom: 19px;
 }
 .page-title h1 {
-  font: 600 28px "Brygada 1918 Variable";
-  letter-spacing: -0.3px;
+  font: 650 26px "Hanken Grotesk Variable";
+  letter-spacing: -0.02em;
   margin: 7px 0 3px;
 }
 .page-title p {
-  color: #636e70;
+  color: #5f6d7c;
   font-size: 13px;
 }
 .primary-button.compact {
@@ -1350,14 +1351,14 @@ td b {
 }
 .metric strong {
   display: block;
-  font: 600 23px "Brygada 1918 Variable";
+  font: 650 22px "Hanken Grotesk Variable";
 }
 .metric strong small {
-  color: #676e6f;
+  color: #646e79;
   font-size: 13px;
 }
 .metric p {
-  color: #626e6f;
+  color: #5f6d7c;
   font-size: 11px;
   margin-top: 5px;
 }
@@ -1379,7 +1380,7 @@ td b {
   border: 1px solid var(--line);
   border-radius: 5px;
   padding: 7px 10px;
-  color: #5e6f71;
+  color: #5b6d81;
   font-size: 12px;
 }
 .device-note {
@@ -1388,8 +1389,8 @@ td b {
   align-items: center;
   gap: 11px;
   padding: 13px 16px;
-  border: 1px solid #cde9e9;
-  background: #faf5ea;
+  border: 1px solid #cbe9ed;
+  background: #f5f7f9;
   border-radius: 6px;
   color: var(--aqua-dark);
 }
@@ -1405,7 +1406,7 @@ td b {
 }
 .device-note span {
   font-size: 11px;
-  color: #5f6f71;
+  color: #5c6e81;
   margin-top: 1px;
 }
 .leave-balance-row {
@@ -1427,11 +1428,11 @@ td b {
   height: 80px;
 }
 .leave-balance h3 {
-  font: 600 15px "Brygada 1918 Variable";
+  font: 650 15px "Hanken Grotesk Variable";
 }
 .leave-balance > div > span {
   display: block;
-  color: #636d6e;
+  color: #606c7a;
   font-size: 12px;
   margin: 4px 0 10px;
 }
@@ -1442,7 +1443,7 @@ td b {
   background: var(--yellow);
 }
 .leave-balance p {
-  color: #676e6e;
+  color: #646e78;
   font-size: 11px;
   margin-top: 4px;
 }
@@ -1485,7 +1486,7 @@ td b {
   font-size: 12px;
 }
 .history-row span {
-  color: #646e6f;
+  color: #616d7b;
   font-size: 11px;
 }
 .all-requests {
@@ -1499,7 +1500,7 @@ td b {
 .request-tabs button {
   border: 0;
   background: transparent;
-  color: #636d6e;
+  color: #606c7a;
   padding: 7px 10px;
   border-radius: 5px;
   font-weight: 700;
@@ -1530,7 +1531,7 @@ td b {
 }
 .large-request span,
 .large-request small {
-  color: #656e6f;
+  color: #626d7a;
   font-size: 11px;
   margin-top: 2px;
 }
@@ -1552,7 +1553,7 @@ td b {
   background: white;
   border: 1px solid var(--line);
   border-radius: 5px;
-  color: #5e7173;
+  color: #5b6f85;
 }
 .calendar-nav button svg {
   width: 16px;
@@ -1577,7 +1578,7 @@ td b {
   text-align: center;
   padding: 13px 4px;
   border-bottom: 1px solid var(--line);
-  color: #656e6f;
+  color: #626d7a;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.6px;
@@ -1615,7 +1616,7 @@ td b {
   margin-top: 9px;
   padding: 4px 5px;
   border-radius: 4px;
-  background: #e5f5f5;
+  background: #e4f5f7;
   color: var(--aqua-dark);
   font-size: 10px;
 }
@@ -1651,7 +1652,7 @@ td b {
 }
 .holiday-list-item span {
   font-size: 11px;
-  color: #646d6e;
+  color: #616c79;
   margin-top: 2px;
 }
 .holiday-policy .policy-icon {
@@ -1664,11 +1665,11 @@ td b {
   background: var(--aqua-light);
 }
 .holiday-policy h3 {
-  font: 600 15px "Brygada 1918 Variable";
+  font: 650 15px "Hanken Grotesk Variable";
   margin: 11px 0 5px;
 }
 .holiday-policy p {
-  color: #636e6f;
+  color: #606d7c;
   font-size: 12px;
   line-height: 1.5;
   margin-bottom: 12px;
@@ -1699,10 +1700,10 @@ td b {
   top: 15px;
 }
 .person-card h3 {
-  font: 600 15px "Brygada 1918 Variable";
+  font: 650 15px "Hanken Grotesk Variable";
 }
 .person-card > p {
-  color: #646e6f;
+  color: #616d7b;
   font-size: 12px;
   margin: 2px 0 15px;
 }
@@ -1717,7 +1718,7 @@ td b {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #626f70;
+  color: #5f6e7e;
   font-size: 11px;
 }
 .person-card .secondary-button {
@@ -1757,18 +1758,18 @@ td b {
   font-size: 12px;
 }
 .document-list span {
-  color: #646d6e;
+  color: #616c79;
   font-size: 11px;
   margin-top: 2px;
 }
 footer {
   min-height: 84px;
-  border-top: 1px solid #e9e5db;
+  border-top: 1px solid #e2e7ec;
   margin: 0 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #636d6f;
+  color: #5f6c7a;
   font-size: 11px;
 }
 footer .logo-word {
@@ -1792,14 +1793,14 @@ footer > div:first-child {
 }
 footer > div:first-child > span {
   padding-left: 12px;
-  border-left: 1px solid #e4e0d5;
+  border-left: 1px solid #dde2e7;
 }
 footer > div:last-child {
   display: flex;
   gap: 16px;
 }
 footer a {
-  color: #606f71;
+  color: #5d6e80;
   text-decoration: none;
 }
 .modal-backdrop {
@@ -1809,7 +1810,7 @@ footer a {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(7, 26, 28, 0.55);
+  background: rgba(0, 23, 50, 0.55);
   backdrop-filter: blur(3px);
 }
 .modal {
@@ -1818,7 +1819,7 @@ footer a {
   padding: 28px;
   border-radius: 8px;
   background: white;
-  box-shadow: 0 20px 60px rgba(8, 27, 29, 0.25);
+  box-shadow: 0 20px 60px rgba(1, 24, 51, 0.25);
 }
 .modal-close {
   position: absolute;
@@ -1831,14 +1832,14 @@ footer a {
   border: 1px solid var(--line);
   border-radius: 5px;
   background: white;
-  color: #67787a;
+  color: #63768b;
 }
 .modal h2 {
-  font: 600 24px "Brygada 1918 Variable";
+  font: 650 22px "Hanken Grotesk Variable";
   margin-top: 8px;
 }
 .modal-intro {
-  color: #646e6f;
+  color: #616d7b;
   font-size: 12px;
   margin-top: 3px;
 }
@@ -1850,7 +1851,7 @@ footer a {
 .modal label {
   display: grid;
   gap: 6px;
-  color: #506365;
+  color: #4d6177;
   font-size: 12px;
   font-weight: 700;
 }
@@ -1858,7 +1859,7 @@ footer a {
 .modal select,
 .modal textarea {
   width: 100%;
-  border: 1px solid #e7e3d7;
+  border: 1px solid #e0e5ea;
   border-radius: 5px;
   padding: 10px;
   outline: 0;
@@ -1870,7 +1871,7 @@ footer a {
 .modal select:focus,
 .modal textarea:focus {
   border-color: var(--aqua);
-  box-shadow: 0 0 0 3px #e4f5f5;
+  box-shadow: 0 0 0 3px #e3f5f7;
 }
 .modal textarea {
   min-height: 75px;
@@ -1898,7 +1899,7 @@ footer a {
   font-size: 12px;
 }
 .form-summary span {
-  color: #5d7073;
+  color: #596e84;
   font-size: 11px;
   margin-top: 1px;
 }
@@ -1923,7 +1924,7 @@ footer a {
   background: var(--aqua);
 }
 .success-state p {
-  color: #636f70;
+  color: #606e7d;
   font-size: 12px;
   max-width: 320px;
   margin: 7px auto 19px;
@@ -1976,7 +1977,7 @@ footer a {
     position: fixed;
     inset: 0;
     z-index: 45;
-    background: rgba(7, 24, 26, 0.45);
+    background: rgba(0, 21, 47, 0.45);
     border: 0;
   }
   .mobile-close,

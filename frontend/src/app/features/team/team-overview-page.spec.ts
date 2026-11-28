@@ -57,7 +57,7 @@ describe('TeamOverviewPage', () => {
     const root = await render();
 
     expect(text(root.querySelector('[data-testid=greeting]') as HTMLElement)).toBe('Good morning, Vikram.');
-    expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('Your team is looking good today. 2 of 3 people are checked in.');
+    expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('2 of 3 people on your team are checked in.');
     expect([stat(root, 'members'), stat(root, 'pending'), stat(root, 'attendance'), stat(root, 'away')]).toEqual(['3', '3', '100%', '1']);
     expect(text(root)).toContain('+50 pts on last month');
   });
@@ -122,7 +122,7 @@ describe('TeamOverviewPage', () => {
   it('keeps calm on a day off and when nothing is waiting', async () => {
     const root = await render([{ ...employee({ fullName: 'Solo' }), today: today('weekend') }], []);
 
-    expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('Nobody’s expected in today. Here’s what’s waiting for you.');
+    expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('Nobody’s expected in today.');
     expect(text(root)).toContain('Nothing waiting for you.');
     expect(text(root)).toContain('No visas or passports need attention.');
   });

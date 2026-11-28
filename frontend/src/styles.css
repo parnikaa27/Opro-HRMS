@@ -1,30 +1,29 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/hanken-grotesk/wght.css';
-@import '@fontsource-variable/brygada-1918/wght.css';
 @import './styles/portal.css';
 @import './styles/brand.css';
 @import './styles/dark.css';
 
 /* Tailwind tokens mapped onto the palette in portal.css, for templates that use utilities. */
 @theme {
-  --font-display: 'Brygada 1918 Variable', Georgia, serif;
+  --font-display: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
 
-  --color-canvas: #f9f6ee;
+  --color-canvas: #f5f8fa;
   --color-card: #ffffff;
-  --color-line: #e6e1d5;
-  --color-ink: #142d30;
-  --color-soft: #586768;
-  --color-navy: #0c2a2d;
+  --color-line: #dee3e8;
+  --color-ink: #0b294a;
+  --color-soft: #556678;
+  --color-navy: #072546;
 
-  --color-sea: #0c767b;
-  --color-sea-dark: #02595d;
-  --color-sea-soft: #e6f6f6;
+  --color-sea: #027581;
+  --color-sea-dark: #055864;
+  --color-sea-soft: #e5f6f8;
   --color-on-sea: #ffffff;
   --color-coral: #b8442f;
   --color-coral-soft: #fff0ed;
-  --color-ok: #04565a;
-  --color-ok-soft: #e6f6f6;
+  --color-ok: #065561;
+  --color-ok-soft: #e5f6f8;
   --color-late: #95610e;
   --color-late-soft: #fff4dd;
   --color-danger: #b8442f;
@@ -33,7 +32,7 @@
   --color-leave-soft: #eee8ff;
 
   /* Flat, like print: an edge instead of a soft shadow, and tight corners. */
-  --shadow-lift: 0 1px 0 rgb(20 45 48 / 0.04);
+  --shadow-lift: 0 1px 0 rgb(11 41 74 / 0.04);
   --radius-lg: 5px;
   --radius-xl: 6px;
   --radius-2xl: 8px;
@@ -56,8 +55,8 @@ body {
 }
 
 .status-pill.neutral {
-  background: #f4f1e9;
-  color: #616f70;
+  background: #f0f3f5;
+  color: #5e6e7f;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -105,9 +104,9 @@ body {
   padding: 6px;
   list-style: none;
   background: white;
-  border: 1px solid #edeae0;
+  border: 1px solid #e7ecf1;
   border-radius: 6px;
-  box-shadow: 0 14px 34px rgba(12, 42, 45, 0.12);
+  box-shadow: 0 14px 34px rgba(7, 37, 70, 0.12);
 
   a {
     display: flex;
@@ -231,9 +230,9 @@ body {
   place-items: center;
   border-radius: 6px;
   border: 2px solid rgba(255, 255, 255, 0.2);
-  background: #1d464c;
+  background: #224163;
   color: white;
-  font: 600 24px 'Brygada 1918 Variable';
+  font: 650 22px 'Hanken Grotesk Variable';
 }
 
 .attendance-off {
@@ -244,7 +243,7 @@ body {
     display: block;
     margin-bottom: 4px;
     color: var(--ink);
-    font: 600 16px 'Brygada 1918 Variable';
+    font: 650 16px 'Hanken Grotesk Variable';
   }
 }
 
@@ -276,7 +275,7 @@ dialog.modal {
   color: var(--ink);
 
   &::backdrop {
-    background: rgba(7, 26, 28, 0.55);
+    background: rgba(0, 23, 50, 0.55);
     backdrop-filter: blur(3px);
   }
 
@@ -451,7 +450,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   max-width: none;
 
   &.future {
-    background: #f4f1e9;
+    background: #f0f3f5;
   }
 }
 
@@ -527,7 +526,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
 
   h2 {
     margin: 10px 0 0;
-    font: 600 16px 'Brygada 1918 Variable';
+    font: 650 16px 'Hanken Grotesk Variable';
 
     &:first-child {
       margin-top: 0;
@@ -547,7 +546,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   label {
     display: grid;
     gap: 6px;
-    color: #506365;
+    color: #4d6177;
     font-size: 12px;
     font-weight: 700;
   }
@@ -555,7 +554,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   input,
   select {
     width: 100%;
-    border: 1px solid #e7e3d7;
+    border: 1px solid #e0e5ea;
     border-radius: 5px;
     padding: 10px;
     outline: 0;
@@ -565,7 +564,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
 
     &:focus {
       border-color: var(--aqua);
-      box-shadow: 0 0 0 3px #e4f5f5;
+      box-shadow: 0 0 0 3px #e3f5f7;
     }
   }
 }
@@ -808,14 +807,14 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   margin-block-end: 14px;
   padding: 3px;
   border-radius: 5px;
-  background: #f6f3ec;
+  background: #f2f5f7;
 
   button {
     padding: 6px 11px;
     border: 0;
     border-radius: 4px;
     background: transparent;
-    color: #636f71;
+    color: #5f6e7e;
     font-size: 12px;
     font-weight: 700;
   }
@@ -823,7 +822,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   button[aria-pressed='true'] {
     background: white;
     color: var(--navy);
-    box-shadow: 0 1px 5px rgba(26, 47, 50, 0.12);
+    box-shadow: 0 1px 5px rgba(14, 44, 77, 0.12);
   }
 }
 
@@ -847,7 +846,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   dd {
     margin: 2px 0 0;
     color: var(--ink);
-    font: 600 17px "Brygada 1918 Variable";
+    font: 650 16px "Hanken Grotesk Variable";
     font-variant-numeric: tabular-nums;
   }
 }
@@ -1082,7 +1081,7 @@ app-quota-card > .card {
 
   dd {
     margin: 2px 0 0;
-    font: 600 20px "Brygada 1918 Variable";
+    font: 650 19px "Hanken Grotesk Variable";
     font-variant-numeric: tabular-nums;
   }
 }
@@ -1218,13 +1217,13 @@ label.check-label {
     min-width: 38px;
     padding: 5px 4px;
     border-radius: 5px;
-    background: #e4f5f5;
+    background: #e3f5f7;
     color: var(--aqua-dark);
     font-variant-numeric: tabular-nums;
   }
 
   li.off {
-    background: #f6f3ec;
+    background: #f2f5f7;
     color: var(--muted);
   }
 
@@ -1330,7 +1329,7 @@ label.check-label {
   border-radius: 50%;
   background: var(--aqua-light);
   color: var(--aqua-dark);
-  font: 600 14px "Brygada 1918 Variable";
+  font: 650 14px "Hanken Grotesk Variable";
   font-variant-numeric: tabular-nums;
 }
 
@@ -1376,7 +1375,7 @@ label.check-label {
   }
 
   strong {
-    font: 600 16px "Brygada 1918 Variable";
+    font: 650 16px "Hanken Grotesk Variable";
   }
 }
 
@@ -1473,7 +1472,7 @@ label.check-label {
     align-items: center;
     gap: 10px;
     margin: 0 0 4px;
-    font: 600 15px "Brygada 1918 Variable";
+    font: 650 15px "Hanken Grotesk Variable";
   }
 
   .card-note {

@@ -29,7 +29,6 @@
     "@angular/forms": "22.2.6",
     "@angular/platform-browser": "22.2.6",
     "@angular/router": "22.2.6",
-    "@fontsource-variable/brygada-1918": "5.3.0",
     "@fontsource-variable/hanken-grotesk": "5.3.0",
     "exceljs": "4.4.0",
     "jspdf": "4.2.1",

@@ -22,7 +22,7 @@ import { TeamApi, ViewScope } from './team-api';
         <div>
           <span class="eyebrow">ATTENDANCE RECORDS</span>
           <h1>{{ scope() === 'company' ? 'Company attendance' : 'Team attendance' }}</h1>
-          <p>Monitor attendance, work hours and anomalies across {{ scope() === 'company' ? 'Opro' : 'your team' }}.</p>
+          <p>Days present, late arrivals and hours for {{ scope() === 'company' ? 'everyone at Opro' : 'your team' }}.</p>
         </div>
         <button type="button" class="download-button" (click)="exportReport()" data-testid="export-report"><app-icon name="download" [size]="17" /> Export report</button>
       </div>

@@ -311,7 +311,7 @@ Logo, "People first, always.", "© year Opro Pvt Ltd · Malé, Republic of Maldi
 
 - English only. Dhivehi is not planned.
 - Fully responsive. Phones are a first class target, many staff will check punches and leave on mobile. Checked at 375, 768, 900, 1024 and 1280 px with nothing wider than the screen. On phones, tables turn into stacked rows (each value under its column's name, `class="stacks"` and `data-label` on each cell; a cell says "None" or "Not yet" rather than nothing, and an empty one hides), request rows show their dates, amounts and reasons under the name instead of hiding them, and request tabs scroll on one line. Between 861 and 1100 px the side column sits under the main one.
-- Light and dark. The Figma design has no dark version, so dark is generated from the light stylesheets by `scripts/build-dark-theme.mjs` into `src/styles/dark.css`: light surfaces become deep sea tinted dark ones, text turns light, coloured text is lifted until it reads, and the parts that are dark on purpose (sidebar, staff card, welcome banner, primary buttons) stay as they are. The script reports any text under 4.5:1 against the dark card. Never edit `dark.css` by hand: change the script or the light styles and run `npm run theme:dark`. `npm run check` fails if it is stale.
+- Light and dark. The Figma design has no dark version, so dark is generated from the light stylesheets by `scripts/build-dark-theme.mjs` into `src/styles/dark.css`: light surfaces become ocean tinted dark ones, text turns light, coloured text is lifted until it reads, and the parts that are dark on purpose (sidebar, staff card, welcome banner, primary buttons) stay as they are. The script reports any text under 4.5:1 against the dark card. Never edit `dark.css` by hand: change the script or the light styles and run `npm run theme:dark`. `npm run check` fails if it is stale.
 - The portal follows the device setting. Light, Dark or Auto in the name menu overrides it, remembered per browser. Printing is always light.
 - If a dark design arrives from the designer, it replaces the generated values.
 - WCAG 2.2 AA.
@@ -334,25 +334,26 @@ This is a daily work tool. People open it to check a punch, apply for leave or a
 ### Copy
 - Banned words: "delve", "elevate", "leverage", "utilize", "streamline", "cutting edge", "seamless", "robust", "empower", "unlock", "reimagine", "holistic", "synergy", "game changer", "dive in", "let's explore", "in today's world", "it's worth noting", "at the end of the day".
 - Be specific. "You've got 12 days of annual leave left" beats "Leave balance information".
+- Say the fact and stop. "You punched in on time today." No cheerleading, no "here's everything you need", no sentence that would fit any product.
 - Microcopy has personality but stays respectful. Empty states, errors and confirmations are written, not defaulted.
 - Use real quotation marks (" "), proper ellipses (…), no dashes as punctuation.
 
 ### Visual: the Figma layout, in Opro's own dress
 - **Layout, sections, navigation and class names follow the Figma Make file "Opro HRMS Portal".** Its code is copied into `design/figma-make/`. Before building or changing a page, read the matching component in `App.tsx` and its classes in `index.css`, and reuse those class names.
-- **The look is Opro's own** (November 2026, replacing the Figma file's teal and navy): a resort company in the Maldives, drawn like its own stationery. Flat cards with a fine edge and tight corners instead of soft shadows, a serif for headings, and the depth lines of a nautical chart on the surfaces that are dark on purpose (side rail, welcome banner, staff card, sign in). Malé's coordinates sit beside the chart as a small detail (`COMPANY.coordinates`).
+- **The look is Opro's own** (November 2026, replacing the Figma file's teal and navy): a resort company in the Maldives, in the colours of its water. Deep ocean blue, lagoon turquoise and clean white, with flat cards, a fine edge and tight corners instead of soft shadows. The surfaces that are dark on purpose (side rail, welcome banner, staff card, sign in) carry the depth lines of a nautical chart, and the banner and sign in run from deep ocean to lagoon. Malé's coordinates sit beside the chart as a small detail (`COMPANY.coordinates`).
 - **The logo** is an atoll seen from above: a ring of reef with one channel in, and an island in it (`shared/ui/logo.ts`, drawn in SVG). It sits in the side rail, the footer, the staff card, the sign in page, the opening splash and the favicon. It is a placeholder until Opro's real logo arrives.
 - **Loaders:** the mark draws itself while the app opens (`index.html`), a thin line runs across the top while a slow page loads (`RouteProgress`), and lists show `ListSkeleton` with a slow sweep of light.
 - **Motion is small and quick**: cards rise in, rings and bars fill from empty, dialogs and panels ease in, buttons give under the finger. It lives in `brand.css`, and all of it stops for `prefers-reduced-motion`.
 - `frontend/src/styles/portal.css` is the design layer: the Figma classes, with Opro's palette, type, corners and text sizes. `src/styles/brand.css` holds what is only Opro's: the chart lines, sign in, loaders and motion. Anything else the design doesn't cover (search results, our extra statuses, states the mock design only shows one version of, a phone overflow fix) goes in `src/styles.css` under a comment saying why.
-- Palette: deep sea `#0c2a2d` (still `--navy`), lagoon `#0c767b` (`--aqua`), lagoon dark `#02595d`, sand page `#f9f6ee`, ink `#142d30`, muted `#586768`, marigold `#ffc85a`, coral `#f27f68`. `--aqua-mark` is the lagoon for bars, rings and dots, and `--coral-text` is coral dark enough to read; dark mode lifts both.
+- Palette: ocean blue `#072546` (`--navy`), lagoon `#027581` (`--aqua`), lagoon dark `#055864`, page `#f5f8fa`, ink `#0b294a`, muted `#556678`, sun yellow `#ffc85a`, coral `#f27f68`. `--aqua-mark` is the lagoon for bars, rings and dots, and `--coral-text` is coral dark enough to read; dark mode lifts both.
 - **Every text colour meets 4.5:1** on its own background, in light and dark. Check new colours before using them.
 - Icons are Lucide shapes stored in `shared/ui/icon-shapes.ts`. Add new ones from Lucide the same way, not a new icon library.
 - People without a photo show initials in the same frames.
 - Status colour is never the only signal. Always pair it with text or an icon.
 
 ### Typography
-- Brygada 1918 for headings and big numbers, Hanken Grotesk for everything else. Both self hosted.
-- No text is smaller than 11px, and most small text is 12px. Headings are a touch larger than the Figma file's, because a serif reads smaller at the same size.
+- Hanken Grotesk for everything, self hosted: weight 650 with tight tracking for headings and big numbers, regular for text. One family keeps it plain and professional.
+- No text is smaller than 11px, and most small text is 12px.
 - Times use the design's 12 hour clock ("08:56 AM"). Durations read "6h 14m", table hours "08h 54m".
 - Times, dates and numbers use tabular figures so columns line up.
 
@@ -575,7 +576,7 @@ The full, generated reference is Swagger UI at `http://localhost:8080/swagger-ui
 ### Styling
 - Pages use the design's own classes from `portal.css` (`card`, `card-heading`, `eyebrow`, `status-pill`, `primary-button`, `page-view`, `page-title` and so on), written exactly as the Figma markup uses them.
 - **Tailwind CSS v4** is for small layout gaps the design classes don't cover. Its tokens in `src/styles.css` map onto the Figma palette.
-- Fonts: Brygada 1918 and Hanken Grotesk through `@fontsource-variable`.
+- Font: Hanken Grotesk through `@fontsource-variable`.
 - Component specific CSS goes in the component's own stylesheet when Tailwind can't express it cleanly.
 - No inline `style` attributes except truly dynamic single values (a progress width).
 - More than ~5 utility classes on an element repeated in several places → extract a shared component.

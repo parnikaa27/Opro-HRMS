@@ -7,18 +7,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#0c2a2d">
+  <meta name="theme-color" content="#072546">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
   <!-- The first thing on screen, before the app's own styles arrive: the mark drawing itself. Angular replaces it. -->
   <style>
-    .boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; background: #f9f6ee; color: #6d7d7e; font: 500 13px system-ui, sans-serif; letter-spacing: 0.4px; }
+    .boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; background: #f5f8fa; color: #556678; font: 500 13px system-ui, sans-serif; letter-spacing: 0.4px; }
     .boot svg { width: 56px; height: 56px; overflow: visible; }
-    .boot circle:first-child { fill: none; stroke: #0c2a2d; stroke-width: 5; stroke-dasharray: 84 16; transform: rotate(-16deg); transform-origin: center; animation: boot-reef 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    .boot circle:first-child { fill: none; stroke: #072546; stroke-width: 5; stroke-dasharray: 84 16; transform: rotate(-16deg); transform-origin: center; animation: boot-reef 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
     .boot circle:last-child { fill: #ffc85a; transform-origin: 23.4px 8.6px; animation: boot-isle 1.6s ease-in-out infinite; }
     @keyframes boot-reef { 0% { stroke-dasharray: 0 100; } 60%, 100% { stroke-dasharray: 84 16; } }
     @keyframes boot-isle { 0%, 45% { transform: scale(0); } 65%, 100% { transform: scale(1); } }
-    @media (prefers-color-scheme: dark) { .boot { background: #131a1b; color: #9fb0b1; } .boot circle:first-child { stroke: #e9eeed; } }
+    @media (prefers-color-scheme: dark) { .boot { background: #07121f; color: #9fb0c2; } .boot circle:first-child { stroke: #e8eef5; } }
     @media (prefers-reduced-motion: reduce) { .boot circle { animation: none !important; } }
   </style>
 </head>
@@ -26,7 +26,7 @@
   <app-root>
     <div class="boot" role="status" data-testid="boot-splash">
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10.5" pathLength="100" /><circle cx="23.4" cy="8.6" r="2.6" /></svg>
-      <span>Opening Opro…</span>
+      <span>Loading</span>
     </div>
   </app-root>
 </body>

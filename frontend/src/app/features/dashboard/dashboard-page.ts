@@ -25,14 +25,14 @@ const RECENT_DAYS = 4;
 export const greetingFor = (hour: number) => (hour < NOON ? 'Good morning' : hour < EVENING ? 'Good afternoon' : 'Good evening');
 
 const LINES: Partial<Record<AttendanceStatus, string>> = {
-  present: 'You’re right on time. Here’s everything you need for the day.',
-  late: 'You came in a little late today. Here’s everything you need for the day.',
-  'half-day': 'Short day today. Here’s everything you need.',
-  weekend: 'Enjoy the weekend. Here’s what’s coming up.',
-  holiday: 'Enjoy the holiday. Here’s what’s coming up.',
-  'on-leave': 'You’re on leave today. Enjoy the break.',
+  present: 'You punched in on time today.',
+  late: 'You punched in late today.',
+  'half-day': 'Today counts as a half day.',
+  weekend: 'It’s the weekend. No punch needed.',
+  holiday: 'Public holiday today. No punch needed.',
+  'on-leave': 'You’re on leave today.',
 };
-const DEFAULT_LINE = 'Here’s everything you need for the day.';
+const DEFAULT_LINE = 'Your attendance, leave and visa for today.';
 
 @Component({
   selector: 'app-dashboard-page',

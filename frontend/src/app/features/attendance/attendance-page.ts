@@ -26,7 +26,7 @@ import { SummaryRow } from './summary-row';
         <div>
           <span class="eyebrow">ATTENDANCE RECORDS</span>
           <h1>My attendance</h1>
-          <p>Review your punches, work hours and monthly attendance record.</p>
+          <p>Your punches and hours, month by month.</p>
         </div>
         <div class="title-actions">
           <button type="button" class="secondary-button" (click)="isFixing.set(true)" data-testid="open-fix">Fix a punch</button>

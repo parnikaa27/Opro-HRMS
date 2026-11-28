@@ -29,7 +29,7 @@ interface CalendarCell {
         <div>
           <span class="eyebrow">COMPANY CALENDAR</span>
           <h1>Holidays &amp; events</h1>
-          <p>{{ showsTeamLeave() ? 'Public holidays, company dates and who ' + (scope() === 'company' ? 'at Opro' : 'on your team') + ' is away.' : 'Public holidays and important company dates in the Maldives.' }}</p>
+          <p>{{ showsTeamLeave() ? 'Public holidays, company dates and who ' + (scope() === 'company' ? 'at Opro' : 'on your team') + ' is away.' : 'Public holidays and company events.' }}</p>
         </div>
         <div class="calendar-nav">
           <button type="button" [attr.aria-label]="'Show ' + formatMonth(previous())" (click)="month.set(previous())" data-testid="previous-month"><app-icon name="chevronLeft" /></button>

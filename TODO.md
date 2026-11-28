@@ -13,7 +13,7 @@ What's left before Opro HRMS can go live, and what's waiting on someone. Kept up
 
 ## The new look (28 November)
 
-- [ ] **Opro's real logo.** The atoll mark and the serif "opro" are placeholders drawn for this portal. When the real logo arrives it replaces `shared/ui/logo.ts`, `public/favicon.svg` and the splash in `index.html`.
+- [ ] **Opro's real logo.** The atoll mark and the "opro" wordmark are placeholders drawn for this portal. When the real logo arrives it replaces `shared/ui/logo.ts`, `public/favicon.svg` and the splash in `index.html`.
 - [ ] **Screenshot comparisons in CI.** `npm run test:visual` is not in CI: the saved pictures come from Linux Chrome and may differ a little on the CI browser. Save pictures there, then add the job.
 - [ ] **Old favicon.** `public/favicon.ico` is still the Angular default, kept only as a fallback for browsers without SVG icons. Replace it with the real logo.
 

@@ -219,10 +219,9 @@ export class TeamOverviewPage {
   protected readonly line = computed(() => {
     const total = this.members().length;
     if (total > 0 && this.members().every((member) => OFF.includes(statusOf(member)))) {
-      return 'Nobody’s expected in today. Here’s what’s waiting for you.';
+      return 'Nobody’s expected in today.';
     }
-    const opener = total > 0 && this.checkedIn() === total ? 'Your whole team is in.' : 'Your team is looking good today.';
-    return `${opener} ${this.checkedIn()} of ${plural(total, 'person', 'people')} are checked in.`;
+    return `${this.checkedIn()} of ${plural(total, 'person', 'people')} on your team ${this.checkedIn() === 1 ? 'is' : 'are'} checked in.`;
   });
 
   private readonly leaveWaiting = computed(() =>

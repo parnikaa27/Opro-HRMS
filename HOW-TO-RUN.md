@@ -23,7 +23,7 @@ HRMS/
   frontend/                Angular 22 app
     src/
       index.html           Page shell, carries the noindex tag
-      styles.css           Tailwind, self hosted fonts (Hanken Grotesk, Brygada 1918), tokens, and our additions to the design
+      styles.css           Tailwind, self hosted font (Hanken Grotesk), tokens, and our additions to the design
       styles/portal.css    The design layer: the Figma file's classes and layout, in Opro's palette and type
       styles/brand.css     The chart lines, the sign in page, loaders and motion
       styles/dark.css      Generated dark theme. Never edit by hand

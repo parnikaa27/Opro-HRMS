@@ -33,7 +33,7 @@ describe('DashboardPage', () => {
 
     expect(text(root.querySelector('[data-testid=greeting]') as HTMLElement)).toBe('Good morning, Arjun.');
     expect(text(root.querySelector('.welcome p') as HTMLElement)).toBe('THURSDAY, 12 NOVEMBER');
-    expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('You came in a little late today. Here’s everything you need for the day.');
+    expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('You punched in late today.');
   });
 
   it('lists the last four days, skipping weekends and reaching back into last month', async () => {
@@ -59,7 +59,7 @@ describe('DashboardPage', () => {
   it('falls back to a plain line when today has no record', async () => {
     const root = await render([]);
 
-    expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('Here’s everything you need for the day.');
+    expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('Your attendance, leave and visa for today.');
   });
 
   it.each([

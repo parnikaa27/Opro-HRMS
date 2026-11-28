@@ -23,7 +23,7 @@ const PERCENT = 100;
         <div>
           <span class="eyebrow">EXECUTIVE DASHBOARD</span>
           <h1>Opro at a glance</h1>
-          <p>Who works here, who's in today, leave, papers and what's coming up. Every number comes from the records behind it.</p>
+          <p>Headcount, attendance, leave, papers and upcoming dates.</p>
         </div>
         <a class="secondary-button" [routerLink]="reportsLink()" data-testid="open-reports"><app-icon name="download" [size]="17" /> Reports</a>
       </div>

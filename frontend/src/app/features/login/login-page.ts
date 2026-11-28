@@ -22,11 +22,12 @@ const ROLE_LABELS: readonly [EmployeeSummary['roles'][number], string][] = [['SU
       <section class="login-brand">
         <app-logo />
         <div>
-          <p class="login-coords">{{ company.coordinates }} · {{ company.address }}</p>
-          <h1>Your punches, your leave, your team. All in one place.</h1>
-          <p class="login-note">This is a test sign in. Pick anyone to see the portal the way they would. The real one will use your work account.</p>
+          <p class="login-coords">{{ company.coordinates }}</p>
+          <h1>Staff portal</h1>
+          <p class="login-lead">Attendance, leave and approvals for everyone at Opro.</p>
+          <p class="login-note">Test sign in. Pick a person to open the portal as them. The live portal will use your work account.</p>
         </div>
-        <p class="login-foot">{{ company.tagline }}</p>
+        <p class="login-foot">{{ company.legalName }} · {{ company.address }}</p>
       </section>
 
       <section class="login-pick" aria-labelledby="pick-heading">

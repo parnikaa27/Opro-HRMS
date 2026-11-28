@@ -153,7 +153,7 @@ test('a slow page shows the loading line, and it goes once the page is there', a
   await expect(page.getByTestId('route-progress')).toHaveCount(0);
 });
 
-test('headings and text use Opro’s own typefaces, loaded from this site', async ({ page }) => {
+test('headings and text use Opro’s typeface, loaded from this site', async ({ page }) => {
   const fontHosts = new Set<string>();
   page.on('request', (request) => {
     if (request.resourceType() === 'font') {
@@ -163,9 +163,9 @@ test('headings and text use Opro’s own typefaces, loaded from this site', asyn
   await signInAs(page, 'OPR-0018');
   await page.evaluate(() => document.fonts.ready);
 
-  await expect(page.getByTestId('greeting')).toHaveCSS('font-family', /Brygada 1918/);
+  await expect(page.getByTestId('greeting')).toHaveCSS('font-family', /Hanken Grotesk/);
   await expect(page.locator('body')).toHaveCSS('font-family', /Hanken Grotesk/);
-  expect(await page.evaluate(() => document.fonts.check('600 20px "Brygada 1918 Variable"') && document.fonts.check('14px "Hanken Grotesk Variable"'))).toBe(true);
+  expect(await page.evaluate(() => document.fonts.check('650 20px "Hanken Grotesk Variable"') && document.fonts.check('14px "Hanken Grotesk Variable"'))).toBe(true);
   expect([...fontHosts]).toEqual([new URL(page.url()).host]);
 });
 

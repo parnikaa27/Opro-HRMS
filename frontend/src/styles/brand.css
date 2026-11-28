@@ -38,7 +38,7 @@ h3,
 /* ---- Surfaces: pills are pills, icon tiles are round stamps ---- */
 /* Rows style every span inside them as a grey note, which washed out the plain pill. A pill keeps its own colour. */
 span.status-pill {
-  color: #01585c;
+  color: #035763;
 }
 
 /* White numbers on the count badges need a deeper coral behind them than the design's. */
@@ -135,7 +135,8 @@ main > :not(div) > * + .contents > .card:first-child,
   justify-content: space-between;
   gap: 48px;
   padding: clamp(28px, 5vw, 64px);
-  background: var(--navy);
+  /* The water off Malé: deep ocean at the top, running to lagoon. */
+  background: #072546 linear-gradient(165deg, #072546 35%, #0a4a73 80%, #05808c 125%);
   color: white;
 
   &::before {
@@ -150,8 +151,8 @@ main > :not(div) > * + .contents > .card:first-child,
 
   h1 {
     max-width: 15ch;
-    font: 500 clamp(34px, 4.4vw, 58px) / 1.04 'Brygada 1918 Variable';
-    letter-spacing: -0.8px;
+    font: 650 clamp(30px, 3.6vw, 46px) / 1.08 'Hanken Grotesk Variable';
+    letter-spacing: -0.025em;
   }
 
   .logo-mark {
@@ -167,13 +168,21 @@ main > :not(div) > * + .contents > .card:first-child,
 .login-coords {
   margin-bottom: 18px;
   color: var(--yellow);
-  font: italic 500 14px 'Brygada 1918 Variable';
-  letter-spacing: 0.3px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.login-lead {
+  max-width: 30ch;
+  margin-top: 14px;
+  font-size: 19px;
+  line-height: 1.4;
 }
 
 .login-note {
   max-width: 44ch;
-  margin-top: 20px;
+  margin-top: 28px;
   color: rgba(255, 255, 255, 0.72);
   font-size: 15px;
   line-height: 1.55;
@@ -280,7 +289,13 @@ main > :not(div) > * + .contents > .card:first-child,
 /* Placeholder lines with a slow sweep of light, like sun over shallow water. */
 .skeleton-line {
   border-radius: 4px;
-  background: linear-gradient(100deg, var(--color-line) 30%, color-mix(in oklab, var(--color-line) 35%, var(--color-card)) 50%, var(--color-line) 70%) 0 0 / 300% 100%;
+  background: linear-gradient(
+      100deg,
+      var(--color-line) 30%,
+      color-mix(in oklab, var(--color-line) 35%, var(--color-card)) 50%,
+      var(--color-line) 70%
+    )
+    0 0 / 300% 100%;
   animation: shimmer 1.6s linear infinite;
 }
 
@@ -394,6 +409,101 @@ tbody tr {
   }
 }
 
+/* The header picks up an edge once the page has scrolled under it. Browsers without scroll timelines, and people who
+   ask for less motion, keep the plain line. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .topbar {
+      animation: header-edge linear both;
+      animation-timeline: scroll();
+      animation-range: 0 80px;
+    }
+  }
+}
+
+/* The design counts on plain divs inside a person card. Ours holds components, so its rules for the status pill and the
+   contact lines never matched: the pill sat under the photo and the lines ran into the name. */
+.person-card {
+  display: flex;
+  flex-direction: column;
+
+  > app-status-pill {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+
+  > div {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-line);
+    text-align: left;
+  }
+
+  > div span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .secondary-button {
+    margin-top: auto;
+  }
+}
+
+/* Cards you can open lift a little under the pointer. */
+.person-card {
+  transition:
+    transform 0.25s var(--ease-out),
+    border-color 0.2s,
+    box-shadow 0.25s var(--ease-out);
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-soft);
+    box-shadow: 0 10px 24px -14px rgba(7, 37, 70, 0.35);
+  }
+}
+
+/* The chart drifts very slowly behind the greeting, like water. */
+.welcome-art {
+  animation: chart-drift 50s ease-in-out infinite alternate;
+}
+
+/* The phone menu slides in on the same curve as everything else, over a backdrop that fades. */
+@media (max-width: 860px) {
+  .sidebar {
+    transition: transform 0.32s var(--ease-out);
+  }
+
+  .sidebar-backdrop {
+    animation: fade-in 0.2s ease-out;
+  }
+}
+
+/* People on the sign in list arrive one after another. */
+.login-pick li {
+  animation: rise 0.45s var(--ease-out) backwards;
+  animation-delay: calc(220ms + var(--row, 0) * 35ms);
+}
+
+.login-pick li:nth-child(2) {
+  --row: 1;
+}
+.login-pick li:nth-child(3) {
+  --row: 2;
+}
+.login-pick li:nth-child(4) {
+  --row: 3;
+}
+.login-pick li:nth-child(5) {
+  --row: 4;
+}
+.login-pick li:nth-child(n + 6) {
+  --row: 5;
+}
+
 /* Rings and bars fill from empty, so the number reads as a measure and not a decoration. */
 .circle-progress {
   transition: --progress 0.6s var(--ease-out);
@@ -455,6 +565,12 @@ textarea {
   .circle-progress,
   .progress-track i {
     animation: none;
+  }
+}
+
+@keyframes header-edge {
+  to {
+    box-shadow: 0 6px 18px -12px rgba(7, 37, 70, 0.35);
   }
 }
 
