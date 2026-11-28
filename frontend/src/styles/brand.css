@@ -512,6 +512,31 @@ input[type='radio'] {
 }
 
 /* ---- Buttons and rows ---- */
+/* The file picker shows the portal's button and the file's name, without the box a text field has. */
+.modal input[type='file'] {
+  padding: 0;
+  border: 0;
+  color: var(--color-soft);
+  font-size: 13px;
+}
+
+input[type='file']::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 14px;
+  border: 1px solid #d5d8de;
+  border-radius: 6px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+input[type='file']:hover::file-selector-button {
+  border-color: var(--color-soft);
+}
+
 .primary-button,
 .secondary-button,
 .download-button {

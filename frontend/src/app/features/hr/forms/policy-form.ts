@@ -5,6 +5,7 @@ import { FieldError } from '../../../shared/ui/field-error';
 import { ModalHeading } from '../../../shared/ui/modal-heading';
 import { serverReason } from '../../../shared/utils/form-submit';
 import { HrApi } from '../hr-api';
+import { inSentence } from '../../../shared/utils/text';
 
 const MAX_DAYS = 365;
 const FAILED = "That didn't save. Try again in a moment.";
@@ -14,7 +15,7 @@ const FAILED = "That didn't save. Try again in a moment.";
   selector: 'app-policy-form',
   imports: [FieldError, FormField, ModalHeading],
   template: `
-    <app-modal-heading [heading]="type() ? 'Edit ' + type()?.name?.toLowerCase() : 'Add a leave type'" [intro]="intro()" />
+    <app-modal-heading [heading]="type() ? 'Edit ' + inSentence(type()?.name ?? '') : 'Add a leave type'" [intro]="intro()" />
     <form novalidate (submit)="save($event)">
       <label>Name <input [formField]="policyForm.name" placeholder="Marriage leave" data-testid="policy-name" aria-describedby="policy-name-error" /></label>
       <app-field-error id="policy-name-error" [errors]="policyForm.name().errors()" [isTouched]="policyForm.name().touched()" />
@@ -87,6 +88,7 @@ const FAILED = "That didn't save. Try again in a moment.";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PolicyForm {
+  protected readonly inSentence = inSentence;
   private readonly api = inject(HrApi);
   readonly type = input<LeaveType>();
   readonly saved = output();

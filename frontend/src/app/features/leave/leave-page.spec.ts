@@ -50,7 +50,7 @@ describe('LeavePage', () => {
 
     fixture.debugElement.query(By.directive(LeaveForm)).componentInstance.applied.emit(false);
     TestBed.tick();
-    expect(text(root.querySelector('[data-testid=success-state]') as HTMLElement)).toContain('Request submitted Your manager has been notified. You can track the status');
+    expect(text(root.querySelector('[data-testid=success-state]') as HTMLElement)).toContain('Request submitted Your manager has been notified. It shows in My leave requests below.');
     expect(http.match('/api/leave/requests')).toHaveLength(1);
     expect(http.match('/api/leave/balances')).toHaveLength(1);
 

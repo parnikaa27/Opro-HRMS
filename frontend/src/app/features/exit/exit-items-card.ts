@@ -7,6 +7,7 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { serverReason } from '../../shared/utils/form-submit';
 import { valueOr } from '../../shared/utils/resource';
 import { ExitApi } from './exit-api';
+import { inSentence } from '../../shared/utils/text';
 
 const MAX_NAME = 60;
 
@@ -27,7 +28,7 @@ const MAX_NAME = 60;
             <div><strong>{{ item.name }}</strong></div>
             <span></span>
             <span class="row-actions">
-              <app-confirm-button label="Remove" [question]="'Remove ' + item.name.toLowerCase() + '?'" yes="Yes, remove it" testId="remove-exit-item" (confirmed)="remove(item)" />
+              <app-confirm-button label="Remove" [question]="'Remove ' + inSentence(item.name) + '?'" yes="Yes, remove it" testId="remove-exit-item" (confirmed)="remove(item)" />
             </span>
           </div>
         } @empty {
@@ -52,6 +53,7 @@ const MAX_NAME = 60;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExitItemsCard {
+  protected readonly inSentence = inSentence;
   private readonly api = inject(ExitApi);
   protected readonly items = this.api.items();
   protected readonly list = computed(() => valueOr(this.items, []));

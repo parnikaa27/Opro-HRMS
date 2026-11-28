@@ -455,6 +455,18 @@
   box-shadow: -12px 0 0 #313541,
     12px 0 0 #313541;
 }
+:root[data-theme='dark'] .modal input[type='file'] {
+  color: #bdbfc2;
+}
+:root[data-theme='dark'] input[type='file']::file-selector-button {
+  border: 1px solid #282c37;
+}
+:root[data-theme='dark'] input[type='file']::file-selector-button {
+  background: #1f222e;
+}
+:root[data-theme='dark'] input[type='file']::file-selector-button {
+  color: #e5ecfb;
+}
 :root[data-theme='dark'] .secondary-button:hover:enabled,
 :root[data-theme='dark'] .download-button:hover,
 :root[data-theme='dark'] .icon-button:hover,
@@ -1104,6 +1116,18 @@
 :root:not([data-theme='light']) .document-list > div:hover {
   box-shadow: -12px 0 0 #313541,
     12px 0 0 #313541;
+}
+:root:not([data-theme='light']) .modal input[type='file'] {
+  color: #bdbfc2;
+}
+:root:not([data-theme='light']) input[type='file']::file-selector-button {
+  border: 1px solid #282c37;
+}
+:root:not([data-theme='light']) input[type='file']::file-selector-button {
+  background: #1f222e;
+}
+:root:not([data-theme='light']) input[type='file']::file-selector-button {
+  color: #e5ecfb;
 }
 :root:not([data-theme='light']) .secondary-button:hover:enabled,
 :root:not([data-theme='light']) .download-button:hover,

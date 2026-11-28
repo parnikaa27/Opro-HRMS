@@ -9,6 +9,7 @@ import { addDays, maldivesToday } from '../../shared/utils/date-time';
 import { serverReason } from '../../shared/utils/form-submit';
 import { HrApi } from '../hr/hr-api';
 import { CERTIFICATE_ACCEPT, certificateProblem } from '../leave/leave-api';
+import { inSentence } from '../../shared/utils/text';
 
 const FAILED = "That didn't upload. Check your connection and try again.";
 const KILOBYTE = 1024;
@@ -22,7 +23,7 @@ const sizeOf = ({ size }: File) => (size < KILOBYTE * KILOBYTE ? `${Math.max(1, 
   selector: 'app-document-upload-form',
   imports: [FieldError, FormField, Icon, ModalHeading],
   template: `
-    <app-modal-heading [heading]="'Upload ' + document().name.toLowerCase()" [intro]="intro()" />
+    <app-modal-heading [heading]="'Upload ' + inSentence(document().name)" [intro]="intro()" />
     <form novalidate (submit)="save($event)">
       <label>
         {{ files().length ? 'Add more files' : 'Files' }}
@@ -66,6 +67,7 @@ const sizeOf = ({ size }: File) => (size < KILOBYTE * KILOBYTE ? `${Math.max(1, 
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocumentUploadForm {
+  protected readonly inSentence = inSentence;
   private readonly company = inject(CompanyApi);
   private readonly hr = inject(HrApi);
   readonly document = input.required<DocumentEntry>();

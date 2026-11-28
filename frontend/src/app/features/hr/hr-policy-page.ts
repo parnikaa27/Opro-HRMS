@@ -4,7 +4,7 @@ import { ConfirmButton } from '../../shared/ui/confirm-button';
 import { Dialog } from '../../shared/ui/dialog';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { valueOr } from '../../shared/utils/resource';
-import { plural } from '../../shared/utils/text';
+import { inSentence, plural } from '../../shared/utils/text';
 import { ApprovalStepsCard } from './approval-steps-card';
 import { DocumentTypesCard } from './document-types-card';
 import { ExchangeRatesCard } from './exchange-rates-card';
@@ -58,7 +58,7 @@ type Editing = LeaveType | 'new' | undefined;
                     <td class="row-actions">
                       @if (type.code !== compOff) {
                         <button type="button" class="text-link" (click)="editing.set(type)" data-testid="edit-policy">Edit</button>
-                        <app-confirm-button label="Remove" [question]="'Remove ' + type.name.toLowerCase() + '?'" yes="Yes, remove it" testId="remove-policy" (confirmed)="remove(type)" />
+                        <app-confirm-button label="Remove" [question]="'Remove ' + inSentence(type.name) + '?'" yes="Yes, remove it" testId="remove-policy" (confirmed)="remove(type)" />
                       }
                     </td>
                   </tr>
@@ -90,6 +90,7 @@ type Editing = LeaveType | 'new' | undefined;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HrPolicyPage {
+  protected readonly inSentence = inSentence;
   private readonly api = inject(HrApi);
   protected readonly types = this.api.leaveTypes();
   protected readonly editing = signal<Editing>(undefined);

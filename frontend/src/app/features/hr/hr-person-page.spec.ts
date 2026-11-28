@@ -121,7 +121,7 @@ describe('HrPersonPage', () => {
     expect(texts(root, 'exit-item')).toEqual(['Laptop Returned Undo', 'ID card Still with them Returned Never given']);
     click(root, 'person-menu');
     expect((root.querySelector('[data-testid=mark-leaving]') as HTMLButtonElement).disabled).toBe(true);
-    expect(text(root.querySelector('#still-out') as HTMLElement)).toBe('Tick off first: id card');
+    expect(text(root.querySelector('#still-out') as HTMLElement)).toBe('Tick off first: ID card');
   });
 
   it('opens the photo dialog from the menu', async () => {

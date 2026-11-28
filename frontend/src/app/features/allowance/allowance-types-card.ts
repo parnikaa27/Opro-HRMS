@@ -7,6 +7,7 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { serverReason } from '../../shared/utils/form-submit';
 import { valueOr } from '../../shared/utils/resource';
 import { AllowanceApi } from './allowance-api';
+import { inSentence } from '../../shared/utils/text';
 
 const MAX_NAME = 60;
 
@@ -27,7 +28,7 @@ const MAX_NAME = 60;
             <div><strong>{{ type.name }}</strong></div>
             <span></span>
             <span class="row-actions">
-              <app-confirm-button label="Remove" [question]="'Remove ' + type.name.toLowerCase() + '?'" yes="Yes, remove it" testId="remove-allowance-type" (confirmed)="remove(type)" />
+              <app-confirm-button label="Remove" [question]="'Remove ' + inSentence(type.name) + '?'" yes="Yes, remove it" testId="remove-allowance-type" (confirmed)="remove(type)" />
             </span>
           </div>
         } @empty {
@@ -52,6 +53,7 @@ const MAX_NAME = 60;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AllowanceTypesCard {
+  protected readonly inSentence = inSentence;
   private readonly api = inject(AllowanceApi);
   protected readonly types = this.api.types();
   protected readonly list = computed(() => valueOr(this.types, []).filter(({ retiredOn }) => !retiredOn));

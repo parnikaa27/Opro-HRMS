@@ -333,6 +333,7 @@ This is a daily work tool. People open it to check a punch, apply for leave or a
 
 ### Copy
 - Banned words: "delve", "elevate", "leverage", "utilize", "streamline", "cutting edge", "seamless", "robust", "empower", "unlock", "reimagine", "holistic", "synergy", "game changer", "dive in", "let's explore", "in today's world", "it's worth noting", "at the end of the day".
+- A name HR typed (a document, leave type, allowance or exit item) goes into a sentence through `inSentence` (`shared/utils/text.ts`), never `toLowerCase()`: "Upload national ID", not "Upload national id".
 - Be specific. "You've got 12 days of annual leave left" beats "Leave balance information".
 - Say the fact and stop. "You punched in on time today." No cheerleading, no "here's everything you need", no sentence that would fit any product.
 - Microcopy has personality but stays respectful. Empty states, errors and confirmations are written, not defaulted.
@@ -347,7 +348,8 @@ This is a daily work tool. People open it to check a punch, apply for leave or a
 - **What to avoid**, because it makes a page look generated: gradients, a dark side rail, a coloured icon in a tinted circle on every card, a small uppercase label above a heading that says the same thing, a different pastel for every avatar, pills around every status. A heading says what the card is on its own ("Documents to check", not "To check" under a DOCUMENTS label).
 - `frontend/src/styles/portal.css` is the design layer: the Figma classes, with Opro's palette, type, corners and text sizes. `src/styles/brand.css` holds what is only Opro's: the chart lines, sign in, loaders and motion. Anything else the design doesn't cover (search results, our extra statuses, states the mock design only shows one version of, a phone overflow fix) goes in `src/styles.css` under a comment saying why.
 - Palette, taken from the logo: blue `#4057a8` (`--aqua`, the action colour: buttons, links, what's active), its dark `#314383`, green `#4c9f3a` (`--aqua-mark`: bars, rings and dots) and `#2c7421` (`--ok-text`: a status that's fine), page `#f6f7fa`, ink `#222837`, muted `#626467`, line `#e1e2e5`, staff card `#1e2d6b`, coral `#f27f68`. The variable names are the Figma file's.
-- **Every text colour meets 4.5:1** on its own background, in light and dark. Check new colours before using them.
+- **Every text colour meets 4.5:1** on its own background, in light and dark (3:1 for large text). `e2e/design.spec.ts` checks it on the main pages and inside their dialogs and menus, working out the colour actually painted behind each piece of text, faded parents included. Don't fade text to show it's less important: a new notification gets a dot, a read one stays readable.
+- A button that does something final (decline, mark as leaving) is the deep coral `#b8442f` in both themes. Never build a background from a text colour variable: dark mode lightens those for reading.
 - Icons are Lucide shapes stored in `shared/ui/icon-shapes.ts`. Add new ones from Lucide the same way, not a new icon library.
 - People without a photo show initials in the same frames.
 - Status colour is never the only signal. Always pair it with text or an icon.

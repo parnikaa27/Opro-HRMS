@@ -11,6 +11,7 @@ import { DocumentUploadForm } from '../documents/document-upload-form';
 import { DecisionState } from '../team/decision-state';
 import { DeclineForm } from '../team/decline-form';
 import { HrApi } from './hr-api';
+import { inSentence } from '../../shared/utils/text';
 
 // One person's documents on their HR page: open any copy, upload one for them, and check what they sent.
 @Component({
@@ -79,7 +80,7 @@ import { HrApi } from './hr-api';
 
     <app-dialog heading="Send back" [isOpen]="declining() !== undefined" (isOpenChange)="$event || declining.set(undefined)">
       @if (declining(); as document) {
-        <app-decline-form [heading]="'Send back the ' + document.name.toLowerCase() + '?'" confirmLabel="Send back" placeholder="The photo page is cut off. Could you scan it again?" [name]="name()" (declined)="sendBack(document, $event)" (cancelled)="declining.set(undefined)" />
+        <app-decline-form [heading]="'Send back the ' + inSentence(document.name) + '?'" confirmLabel="Send back" placeholder="The photo page is cut off. Could you scan it again?" [name]="name()" (declined)="sendBack(document, $event)" (cancelled)="declining.set(undefined)" />
       }
     </app-dialog>
   `,
@@ -87,6 +88,7 @@ import { HrApi } from './hr-api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HrDocumentsCard {
+  protected readonly inSentence = inSentence;
   private readonly api = inject(HrApi);
   readonly employeeId = input.required<string>();
   readonly name = input.required<string>();

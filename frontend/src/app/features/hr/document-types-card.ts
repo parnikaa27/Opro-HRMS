@@ -6,6 +6,7 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { valueOr } from '../../shared/utils/resource';
 import { DocumentTypeForm } from './forms/document-type-form';
 import { HrApi } from './hr-api';
+import { inSentence } from '../../shared/utils/text';
 
 // Editing means a type is open in the form. "new" means adding one.
 type Editing = DocumentType | 'new' | undefined;
@@ -44,7 +45,7 @@ type Editing = DocumentType | 'new' | undefined;
                   <td data-label="NEEDED FROM">{{ !type.isForEveryone ? 'People HR asks' : type.isForExpatriatesOnly ? 'Expatriates only' : 'Everyone' }}</td>
                   <td class="row-actions">
                     <button type="button" class="text-link" (click)="editing.set(type)" data-testid="edit-doc-type">Edit</button>
-                    <app-confirm-button label="Remove" [question]="'Remove ' + type.name.toLowerCase() + '?'" yes="Yes, remove it" testId="remove-doc-type" (confirmed)="remove(type)" />
+                    <app-confirm-button label="Remove" [question]="'Remove ' + inSentence(type.name) + '?'" yes="Yes, remove it" testId="remove-doc-type" (confirmed)="remove(type)" />
                   </td>
                 </tr>
               } @empty {
@@ -70,6 +71,7 @@ type Editing = DocumentType | 'new' | undefined;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocumentTypesCard {
+  protected readonly inSentence = inSentence;
   private readonly api = inject(HrApi);
   protected readonly types = this.api.documentTypes();
   protected readonly editing = signal<Editing>(undefined);

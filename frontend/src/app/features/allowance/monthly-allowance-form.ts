@@ -6,6 +6,7 @@ import { ModalHeading } from '../../shared/ui/modal-heading';
 import { addMonths, maldivesToday, monthOf } from '../../shared/utils/date-time';
 import { serverReason } from '../../shared/utils/form-submit';
 import { AllowanceApi } from './allowance-api';
+import { inSentence } from '../../shared/utils/text';
 
 const MIN_AMOUNT = 0.01;
 const MAX_AMOUNT = 1_000_000;
@@ -17,7 +18,7 @@ const FAILED = "That didn't save. Try again in a moment.";
   selector: 'app-monthly-allowance-form',
   imports: [FieldError, FormField, ModalHeading],
   template: `
-    <app-modal-heading [heading]="current() ? 'Change ' + current()?.typeName?.toLowerCase() + ' allowance' : 'Add a monthly allowance'" intro="The old amount ends the month before the new one starts. They're told." />
+    <app-modal-heading [heading]="current() ? 'Change ' + inSentence(current()?.typeName ?? '') + ' allowance' : 'Add a monthly allowance'" intro="The old amount ends the month before the new one starts. They're told." />
     <form novalidate (submit)="save($event)">
       @if (!current()) {
         <label>
@@ -56,6 +57,7 @@ const FAILED = "That didn't save. Try again in a moment.";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MonthlyAllowanceForm {
+  protected readonly inSentence = inSentence;
   private readonly api = inject(AllowanceApi);
   readonly employeeId = input.required<string>();
   readonly types = input.required<readonly AllowanceType[]>();

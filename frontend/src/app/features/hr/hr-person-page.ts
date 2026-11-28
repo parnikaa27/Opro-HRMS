@@ -9,7 +9,7 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { SuccessState } from '../../shared/ui/success-state';
 import { addDays, formatFullDate, formatShortDate, maldivesToday, monthOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
-import { plural } from '../../shared/utils/text';
+import { inSentence, plural } from '../../shared/utils/text';
 import { toAttendanceRow } from '../attendance/attendance-rows';
 import { AttendanceTable } from '../attendance/attendance-table';
 import { VisaCard } from '../dashboard/visa-card';
@@ -101,7 +101,7 @@ const LOG_DAYS = 7;
                 <div class="history-row" data-testid="adjustment">
                   <div class="leave-type-icon"><app-icon name="file" [size]="18" /></div>
                   <div>
-                    <strong>{{ change.days > 0 ? '+' : '' }}{{ plural(change.days, 'day') }} {{ typeName(change.type).toLowerCase() }}</strong>
+                    <strong>{{ change.days > 0 ? '+' : '' }}{{ plural(change.days, 'day') }} {{ inSentence(typeName(change.type)) }}</strong>
                     <span>{{ change.reason }} · {{ change.byName ?? change.by }}, {{ formatShortDate(change.on) }}</span>
                   </div>
                   <span></span>
@@ -158,6 +158,7 @@ const LOG_DAYS = 7;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HrPersonPage {
+  protected readonly inSentence = inSentence;
   private readonly hr = inject(HrApi);
   private readonly session = inject(Session);
   protected readonly myId = computed(() => this.session.user()?.id);

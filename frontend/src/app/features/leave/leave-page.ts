@@ -45,7 +45,7 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
 
     <app-dialog heading="Request leave" [(isOpen)]="isApplying">
       @if (wasApplied()) {
-        <app-success-state [heading]="isSuperAdmin() ? 'Leave booked' : 'Request submitted'" [body]="(isSuperAdmin() ? 'It’s approved, as yours need nobody’s sign off.' : 'Your manager has been notified.') + (isCertificateMissing() ? ' Add your medical certificate from your request history when you have it.' : ' You can track the status from the Leave page.')" (done)="closeForm()" />
+        <app-success-state [heading]="isSuperAdmin() ? 'Leave booked' : 'Request submitted'" [body]="(isSuperAdmin() ? 'It’s approved, as yours need nobody’s sign off.' : 'Your manager has been notified.') + (isCertificateMissing() ? ' Add your medical certificate from your request history when you have it.' : ' It shows in My leave requests below.')" (done)="closeForm()" />
       } @else {
         <app-leave-form [types]="typeList()" [balances]="balanceList()" [holidays]="holidayDates()" [requests]="requestList()" [joinedOn]="joinedOn()" (applied)="onApplied($event)" (cancelled)="closeForm()" />
       }

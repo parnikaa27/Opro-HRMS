@@ -11,6 +11,7 @@ import { DecisionState } from '../team/decision-state';
 import { DeclineForm } from '../team/decline-form';
 import { submittedAgo } from '../team/request-row';
 import { HrApi } from './hr-api';
+import { inSentence } from '../../shared/utils/text';
 
 // Documents people uploaded, waiting for HR to check, oldest first. Part of the inbox.
 @Component({
@@ -55,7 +56,7 @@ import { HrApi } from './hr-api';
 
     <app-dialog heading="Send back" [isOpen]="declining() !== undefined" (isOpenChange)="$event || declining.set(undefined)">
       @if (declining(); as document) {
-        <app-decline-form [heading]="'Send back ' + firstName(document) + '’s ' + document.name.toLowerCase() + '?'" confirmLabel="Send back" placeholder="The photo page is cut off. Could you scan it again?" [name]="document.employeeName ?? ''" (declined)="sendBack(document, $event)" (cancelled)="declining.set(undefined)" />
+        <app-decline-form [heading]="'Send back ' + firstName(document) + '’s ' + inSentence(document.name) + '?'" confirmLabel="Send back" placeholder="The photo page is cut off. Could you scan it again?" [name]="document.employeeName ?? ''" (declined)="sendBack(document, $event)" (cancelled)="declining.set(undefined)" />
       }
     </app-dialog>
   `,
@@ -63,6 +64,7 @@ import { HrApi } from './hr-api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocumentsToCheck {
+  protected readonly inSentence = inSentence;
   private readonly api = inject(HrApi);
   protected readonly waiting = this.api.waitingDocuments();
   protected readonly list = computed(() => valueOr(this.waiting, []));

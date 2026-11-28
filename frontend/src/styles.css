@@ -197,8 +197,16 @@ body {
     color: var(--coral-text);
   }
 
-  p.is-read {
-    opacity: 0.7;
+  /* A new note has a dot by its title. Read ones stay at full strength: fading them made them hard to read again. */
+  p.is-new b::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--coral);
+    vertical-align: 1px;
   }
 }
 
@@ -361,11 +369,13 @@ dialog.modal {
   }
 }
 
+/* White on the design's light coral reads at 2.6:1, so a button that does something final uses the deep coral, in both
+   themes. (The coral text colour lightens in dark mode, so it can't double as this background.) */
 .primary-button.danger {
-  background: var(--coral);
+  background: #b8442f;
 
   &:hover {
-    background: #d66552;
+    background: #9c3826;
   }
 }
 
@@ -772,7 +782,9 @@ app-punch-button {
     background: none;
     color: var(--ink);
     text-align: start;
-    transition: border-color 0.15s, background-color 0.15s;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
 
     &:hover:not(:disabled) {
       border-color: var(--aqua);
@@ -863,7 +875,7 @@ app-punch-button {
   dd {
     margin: 2px 0 0;
     color: var(--ink);
-    font: 650 16px "Hanken Grotesk Variable";
+    font: 650 16px 'Hanken Grotesk Variable';
     font-variant-numeric: tabular-nums;
   }
 }
@@ -1098,7 +1110,7 @@ app-quota-card > .card {
 
   dd {
     margin: 2px 0 0;
-    font: 650 19px "Hanken Grotesk Variable";
+    font: 650 19px 'Hanken Grotesk Variable';
     font-variant-numeric: tabular-nums;
   }
 }
@@ -1346,7 +1358,7 @@ label.check-label {
   border-radius: 50%;
   background: var(--aqua-light);
   color: var(--aqua-dark);
-  font: 650 14px "Hanken Grotesk Variable";
+  font: 650 14px 'Hanken Grotesk Variable';
   font-variant-numeric: tabular-nums;
 }
 
@@ -1392,7 +1404,7 @@ label.check-label {
   }
 
   strong {
-    font: 650 16px "Hanken Grotesk Variable";
+    font: 650 16px 'Hanken Grotesk Variable';
   }
 }
 
@@ -1489,7 +1501,7 @@ label.check-label {
     align-items: center;
     gap: 10px;
     margin: 0 0 4px;
-    font: 650 15px "Hanken Grotesk Variable";
+    font: 650 15px 'Hanken Grotesk Variable';
   }
 
   .card-note {

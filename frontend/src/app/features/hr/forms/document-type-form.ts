@@ -5,6 +5,7 @@ import { FieldError } from '../../../shared/ui/field-error';
 import { ModalHeading } from '../../../shared/ui/modal-heading';
 import { serverReason } from '../../../shared/utils/form-submit';
 import { HrApi } from '../hr-api';
+import { inSentence } from '../../../shared/utils/text';
 
 const MAX_NAME = 60;
 const DEFAULT_REMIND_DAYS = 30;
@@ -16,7 +17,7 @@ const FAILED = "That didn't save. Try again in a moment.";
   selector: 'app-document-type-form',
   imports: [FieldError, FormField, ModalHeading],
   template: `
-    <app-modal-heading [heading]="type() ? 'Edit ' + type()?.name?.toLowerCase() : 'Add a document'" intro="Everyone it applies to sees it on their Documents page straight away. One for people HR asks is given from each person's page." />
+    <app-modal-heading [heading]="type() ? 'Edit ' + inSentence(type()?.name ?? '') : 'Add a document'" intro="Everyone it applies to sees it on their Documents page straight away. One for people HR asks is given from each person's page." />
     <form novalidate (submit)="save($event)">
       <label>Name <input [formField]="typeForm.name" placeholder="Police clearance" data-testid="doc-type-name" aria-describedby="doc-type-name-error" /></label>
       <app-field-error id="doc-type-name-error" [errors]="typeForm.name().errors()" [isTouched]="typeForm.name().touched()" />
@@ -62,6 +63,7 @@ const FAILED = "That didn't save. Try again in a moment.";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocumentTypeForm {
+  protected readonly inSentence = inSentence;
   private readonly api = inject(HrApi);
   readonly type = input<DocumentType>();
   readonly saved = output();

@@ -45,7 +45,7 @@ const TITLES: Record<AppNotification['kind'], string> = {
           }
         </div>
         @for (item of items(); track item.id) {
-          <p [class.is-read]="item.isRead"><b>{{ titles[item.kind] }}</b>{{ item.text }}</p>
+          <p [class.is-new]="!item.isRead"><b>{{ titles[item.kind] }}</b>{{ item.text }}</p>
         } @empty {
           <p><b>All caught up</b>We'll tell you when something needs you.</p>
         }

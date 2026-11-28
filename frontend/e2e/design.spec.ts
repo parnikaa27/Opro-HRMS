@@ -81,6 +81,68 @@ const measure = (page: Page) =>
     return { overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, touching, clipped };
   }, CARD_GAP);
 
+// Every piece of text on screen against what is painted behind it: the first solid background up the tree, with any
+// see-through layers and faded parents in between. WCAG AA asks 4.5:1, or 3:1 for large text. Text that is hidden,
+// disabled, still loading or saving is left out, as WCAG leaves it out.
+const weakText = (page: Page) =>
+  page.evaluate(() => {
+    const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    if (!canvas) {
+      return ['No canvas to read colours with'];
+    }
+    // The browser's own colour parser, so every way CSS writes a colour comes back as the same four numbers.
+    const rgba = (css: string) => {
+      canvas.clearRect(0, 0, 1, 1);
+      canvas.fillStyle = '#000';
+      canvas.fillStyle = css;
+      canvas.fillRect(0, 0, 1, 1);
+      const [red, green, blue, alpha] = canvas.getImageData(0, 0, 1, 1).data;
+      return [red, green, blue, alpha / 255];
+    };
+    const over = (top: number[], under: number[]) => [0, 1, 2].map((index) => top[index] * top[3] + under[index] * (1 - top[3])).concat(1);
+    const channel = (value: number) => {
+      const share = value / 255;
+      return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
+    };
+    const luminance = (colour: number[]) => 0.2126 * channel(colour[0]) + 0.7152 * channel(colour[1]) + 0.0722 * channel(colour[2]);
+
+    const found = new Set<string>();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const element = node.parentElement;
+      const words = node.textContent?.trim();
+      const isSkipped =
+        !words ||
+        !element ||
+        /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|OPTION)$/.test(element.tagName) ||
+        element.getClientRects().length === 0 ||
+        element.closest('[aria-hidden=true], :disabled, [aria-disabled=true], [aria-busy=true], .is-loading, .sr-only') !== null ||
+        getComputedStyle(element).visibility !== 'visible';
+      if (isSkipped || !element || !words) {
+        continue;
+      }
+      const ancestors: Element[] = [];
+      for (let each: Element | null = element; each; each = each.parentElement) {
+        ancestors.push(each);
+      }
+      const opacity = ancestors.reduce((product, each) => product * Number(getComputedStyle(each).opacity), 1);
+      const fills = ancestors.map((each) => rgba(getComputedStyle(each).backgroundColor)).filter((fill) => fill[3] > 0);
+      const solid = fills.findIndex((fill) => fill[3] >= 1);
+      const background = (solid === -1 ? fills : fills.slice(0, solid + 1)).reverse().reduce((under, top) => over(top, under), [255, 255, 255, 1]);
+      const style = getComputedStyle(element);
+      const ink = rgba(style.color);
+      const text = over([ink[0], ink[1], ink[2], ink[3] * opacity], background);
+      const [lighter, darker] = [luminance(text), luminance(background)].sort((first, second) => second - first);
+      const ratio = (lighter + 0.05) / (darker + 0.05);
+      const size = parseFloat(style.fontSize);
+      const isLarge = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
+      if (ratio < (isLarge ? 3 : 4.5)) {
+        found.add(`${ratio.toFixed(2)}:1 "${words.slice(0, 40)}"`);
+      }
+    }
+    return [...found];
+  });
+
 for (const { role, id, routes } of ROLES) {
   test(`every page ${role} opens fits the screen, keeps its spacing and logs no errors`, async ({ page }) => {
     test.slow();
@@ -179,6 +241,67 @@ for (const { role, id, routes } of ROLES) {
       expect.soft(shown.figures, `${route} shows figures the server never sent`).toEqual([]);
     }
     await page.unrouteAll({ behavior: 'ignoreErrors' });
+  });
+}
+
+const SCHEMES: readonly ('light' | 'dark')[] = ['light', 'dark'];
+
+for (const colorScheme of SCHEMES) {
+  test(`text reads clearly on the main pages, their dialogs and menus, in ${colorScheme}`, async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    const weak: string[] = [];
+    const check = async (where: string) => {
+      weak.push(...(await weakText(page)).map((line) => `${where} ${line}`));
+    };
+    const visit = async (routes: readonly string[]) => {
+      for (const route of routes) {
+        await page.goto(route);
+        await settle(page);
+        await check(route);
+      }
+    };
+    const open = async (button: string, shown: string, where: string) => {
+      await page.getByTestId(button).first().click();
+      await expect(page.getByTestId(shown)).toBeVisible();
+      await check(where);
+    };
+    const as = async (employeeId: string) => {
+      await page.context().clearCookies();
+      await signInAs(page, employeeId);
+    };
+
+    await page.goto('/login');
+    await expect(page.getByTestId('login-as-OPR-0018')).toBeVisible();
+    await check('/login');
+
+    await as('OPR-0018');
+    await visit(['/', '/attendance', '/leave', '/calendar', '/documents', '/performance', '/profile']);
+    await visit(['/']);
+    await open('notifications-button', 'notifications-panel', 'notifications');
+    await page.keyboard.press('Escape');
+    await open('account-button', 'sign-out', 'name menu');
+    await page.keyboard.press('Escape');
+    await visit(['/leave']);
+    await open('apply-leave', 'leave-submit', 'leave form');
+    await page.getByTestId('leave-submit').click();
+    await check('leave form with its errors');
+    await page.keyboard.press('Escape');
+    await visit(['/documents']);
+    await open('upload-document', 'document-submit', 'upload form');
+    await page.keyboard.press('Escape');
+
+    await as('OPR-0004');
+    await visit(['/team', '/team/approvals', '/team/people', '/team/performance']);
+
+    await as('OPR-0002');
+    await visit(['/hr', '/hr/dashboard', '/hr/inbox', '/hr/policy', '/hr/visas', '/hr/reports', '/hr/calendar', '/hr/announcements', '/hr/people/OPR-0018']);
+    // Marking someone as leaving is final, so its button is the red one.
+    await open('person-menu', 'mark-leaving', 'person menu');
+    await open('mark-leaving', 'leaving-submit', 'leaving form');
+    await page.keyboard.press('Escape');
+
+    expect(weak).toEqual([]);
   });
 }
 

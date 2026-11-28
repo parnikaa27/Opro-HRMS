@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { LeaveBalance } from '../../models/leave';
 import { Icon } from '../../shared/ui/icon';
 import { valueOr } from '../../shared/utils/resource';
-import { plural } from '../../shared/utils/text';
+import { inSentence, plural } from '../../shared/utils/text';
 import { LeaveApi } from '../leave/leave-api';
 
 const OTHER_TYPES = 2;
@@ -65,7 +65,7 @@ export class LeaveBalanceCard {
   protected readonly headlineLabel = computed(() => {
     const first = this.headline();
     const days = this.headlineDays() === 1 ? 'day' : 'days';
-    return first ? `${days} of ${this.nameOf(first.type).toLowerCase()} left` : 'days of leave left';
+    return first ? `${days} of ${inSentence(this.nameOf(first.type))} left` : 'days of leave left';
   });
 
   protected readonly nameOf = (code: string) => valueOr(this.types, []).find((type) => type.code === code)?.name ?? code;
