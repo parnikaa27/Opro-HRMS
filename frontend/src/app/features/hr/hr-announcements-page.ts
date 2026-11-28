@@ -32,7 +32,7 @@ import { HrApi } from './hr-api';
         } @else {
           @for (note of list(); track note.id) {
             <div class="history-row" data-testid="announcement-row">
-              <div class="leave-type-icon"><app-icon name="sparkles" [size]="18" /></div>
+              <div class="leave-type-icon"><app-icon name="megaphone" [size]="18" /></div>
               <div>
                 <strong>{{ note.title }}</strong>
                 <span>{{ note.body }}</span>

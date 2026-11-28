@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 
 const DEGREES_PER_PERCENT = 3.6;
 const FULL = 100;
-const COLOURS = { aqua: '#15b8a6', amber: '#fdba4a' } as const;
+const COLOURS = { aqua: 'var(--aqua-mark)', amber: '#fdba4a' } as const;
 
 @Component({
   selector: 'app-circle-progress',

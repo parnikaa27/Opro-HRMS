@@ -1,52 +1,52 @@
 import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { COMPANY } from '../../core/config';
 import { Session } from '../../core/session';
 import { EmployeeSummary } from '../../models/employee';
 import { Avatar } from '../../shared/ui/avatar';
+import { ListSkeleton } from '../../shared/ui/list-skeleton';
+import { Logo } from '../../shared/ui/logo';
 import { StatusPill } from '../../shared/ui/status-pill';
 import { valueOr } from '../../shared/utils/resource';
 
+const LOADING_ROWS = 6;
 // The badge for each person: their most senior role. Someone with no extra role gets none.
 const ROLE_LABELS: readonly [EmployeeSummary['roles'][number], string][] = [['SUPER_ADMIN', 'Super admin'], ['HR', 'HR'], ['MANAGER', 'HOD']];
 
 // Development only. Real sign in arrives with the Spring backend.
 @Component({
   selector: 'app-login-page',
-  imports: [Avatar, StatusPill],
+  imports: [Avatar, ListSkeleton, Logo, StatusPill],
   template: `
-    <main class="mx-auto grid min-h-dvh max-w-5xl content-center gap-12 px-4 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-20">
-      <div class="self-center">
-        <p class="font-display text-5xl font-medium tracking-tight sm:text-6xl">opro</p>
-        <h1 class="mt-6 max-w-md font-display text-3xl leading-tight sm:text-4xl">Your punches, your leave, your team. All in one place.</h1>
-        <p class="mt-4 max-w-sm text-soft">
-          This is a test sign in. Pick anyone below to see the portal the way they would. The real one will use your work account.
-        </p>
-      </div>
+    <main class="login">
+      <section class="login-brand">
+        <app-logo />
+        <div>
+          <p class="login-coords">{{ company.coordinates }} · {{ company.address }}</p>
+          <h1>Your punches, your leave, your team. All in one place.</h1>
+          <p class="login-note">This is a test sign in. Pick anyone to see the portal the way they would. The real one will use your work account.</p>
+        </div>
+        <p class="login-foot">{{ company.tagline }}</p>
+      </section>
 
-      <section class="rounded-2xl border border-line bg-card p-2 shadow-lift" aria-labelledby="pick-heading">
-        <h2 id="pick-heading" class="eyebrow px-3 pt-3 pb-2">Sign in as</h2>
+      <section class="login-pick" aria-labelledby="pick-heading">
+        <h2 id="pick-heading" class="eyebrow">Sign in as</h2>
         @if (people.isLoading()) {
-          <p class="px-3 pb-3 text-sm text-soft">Finding everyone…</p>
+          <app-list-skeleton [count]="loadingRows" />
         } @else if (people.error()) {
-          <p class="px-3 pb-3 text-sm text-danger" data-testid="login-load-error">Can't reach the server. Is the mock API running?</p>
+          <p class="text-sm text-danger" data-testid="login-load-error">Can't reach the server. Is the mock API running?</p>
         } @else {
           <ul>
             @for (person of sortedPeople(); track person.id) {
               <li>
-                <button
-                  type="button"
-                  class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start transition-colors hover:bg-canvas disabled:opacity-60"
-                  [disabled]="signingInAs() !== undefined"
-                  [attr.data-testid]="'login-as-' + person.id"
-                  (click)="signIn(person.id)"
-                >
+                <button type="button" [disabled]="signingInAs() !== undefined" [attr.data-testid]="'login-as-' + person.id" (click)="signIn(person.id)">
                   <app-avatar [name]="person.fullName" />
                   <span class="min-w-0 flex-1">
-                    <span class="block truncate font-medium">{{ person.fullName }}</span>
-                    <span class="block truncate text-sm text-soft">{{ person.designation }}</span>
+                    <strong class="block truncate">{{ person.fullName }}</strong>
+                    <span class="block truncate text-soft">{{ person.designation }}</span>
                   </span>
                   @if (signingInAs() === person.id) {
-                    <span class="text-sm text-soft">Signing in…</span>
+                    <span class="login-busy" role="status">Signing in…</span>
                   } @else if (roleLabel(person); as label) {
                     <app-status-pill tone="sea">{{ label }}</app-status-pill>
                   }
@@ -56,7 +56,7 @@ const ROLE_LABELS: readonly [EmployeeSummary['roles'][number], string][] = [['SU
           </ul>
         }
         @if (signInFailed()) {
-          <p class="px-3 pb-3 text-sm text-danger" role="alert">That didn't work. Try again in a moment.</p>
+          <p class="mt-3 text-sm text-danger" role="alert">That didn't work. Try again in a moment.</p>
         }
       </section>
     </main>
@@ -65,6 +65,8 @@ const ROLE_LABELS: readonly [EmployeeSummary['roles'][number], string][] = [['SU
 })
 export class LoginPage {
   private readonly session = inject(Session);
+  protected readonly company = COMPANY;
+  protected readonly loadingRows = LOADING_ROWS;
 
   protected readonly people = httpResource<EmployeeSummary[]>(() => '/api/session/users', { defaultValue: [] });
   protected readonly sortedPeople = computed(() =>

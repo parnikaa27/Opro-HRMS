@@ -98,5 +98,5 @@ test('dark mode can be chosen from the name menu and sticks after a reload', asy
   await page.reload();
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(10, 21, 29)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(7, 23, 24)');
 });

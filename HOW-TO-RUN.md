@@ -23,8 +23,9 @@ HRMS/
   frontend/                Angular 22 app
     src/
       index.html           Page shell, carries the noindex tag
-      styles.css           Tailwind, self hosted fonts (DM Sans, Manrope), tokens, and our additions to the design
-      styles/portal.css    The Figma stylesheet, ported as is
+      styles.css           Tailwind, self hosted fonts (Hanken Grotesk, Brygada 1918), tokens, and our additions to the design
+      styles/portal.css    The design layer: the Figma file's classes and layout, in Opro's palette and type
+      styles/brand.css     The chart lines, the sign in page, loaders and motion
       styles/dark.css      Generated dark theme. Never edit by hand
       main.ts              Boots the app
       app/
@@ -49,7 +50,7 @@ HRMS/
           hr/              HR pages: overview, one person (leave days, adjust balance, visa, documents, photo, leaving, flight allowance), add and edit a person, holiday calendar, visas, inbox with documents to check, announcements, policies with the work schedule, document list and exchange rates. HR decides no leave or punch fixes
             forms/         The HR dialogs' forms
       testing/             Test helpers, fixtures and setup.ts (a dialog shim, since jsdom has none). Never shipped
-    public/                Static files served as is (favicon, robots.txt)
+    public/                Static files served as is (favicon.svg, atoll-chart.svg for the chart lines, robots.txt)
     e2e/                   Playwright tests
     netlify/functions/     The Netlify demo's function, wrapping the mock
     dev-server/            Mock API that stands in for Spring
@@ -58,7 +59,7 @@ HRMS/
       data/                JSON fixtures: employees, visas, leave, flight allowances and claims, exchange rates, holidays, events, corrections, announcements, notifications, change requests, balance adjustments, work schedules, document types, records (insurance, bank details, education, experience, expatriate quota), and the dashboard and reports as Spring's dev profile served them (`dashboard.json`, `reports.json`; save them again from Spring if their shape changes). Uploaded files stay in memory until restart
     proxy.conf.mjs         Sends /api to the mock or to Spring
     scripts/
-      build-dark-theme.mjs Writes src/styles/dark.css from portal.css and styles.css (see theme:dark)
+      build-dark-theme.mjs Writes src/styles/dark.css from portal.css, brand.css and styles.css (see theme:dark)
     playwright.config.ts   Starts a fresh backend (the mock, or Spring with E2E_BACKEND=spring) and the app, then runs e2e tests in Chrome
     eslint.config.js       Lint rules
     .postcssrc.json        Plugs Tailwind into the Angular build
@@ -182,13 +183,15 @@ Things to know:
 | `npm run mock` | Mock API on port 4300 |
 | `npm run build` | Production build into `dist/` |
 | `npm run lint` / `lint:fix` | ESLint for TypeScript and templates |
-| `npm run theme:dark` | Regenerates the dark theme after changing colours in `portal.css` or `styles.css`, and lists any text under 4.5:1 contrast |
+| `npm run theme:dark` | Regenerates the dark theme after changing colours in `portal.css`, `brand.css` or `styles.css`, and lists any text under 4.5:1 contrast |
 | `npm run theme:check` | Fails if `dark.css` is out of date. Part of `npm run check` |
 | `npm run check:type` | Type checks app code, templates, unit tests and e2e tests |
 | `npm run test:unit` / `test:unit:watch` | Vitest |
 | `npm run test:coverage` | Vitest with coverage. Fails under 80% |
 | `npm run test:e2e` | Playwright. Starts its own fresh mock on 4310 and app on 4210, so it never clashes with your dev servers or their state |
 | `npm run test:e2e:spring` | The same journeys against Spring on 8090, on a throwaway PostgreSQL, with the app on 4220. Needs Docker Desktop. The first run takes a minute or two to compile. It runs 3 Chrome workers so Spring and Chrome don't starve each other |
+| `npm run test:visual` | Compares 27 screens with the pictures saved in `e2e/visual.spec.ts-snapshots/` (light, dark, phone, the leave form, the phone menu, notifications). The mock's clock is pinned to 12 November 2026 so the data never drifts. Not part of `npm run check` or CI: the saved pictures are from Linux Chrome, and fonts render a little differently elsewhere |
+| `npm run test:visual:update` | Saves new pictures after a change that is meant to move things. Look at them before committing |
 | `npm run check` | Dark theme freshness, lint, types, coverage and e2e in one go |
 
 ## CI
@@ -223,6 +226,7 @@ Everyone has an Indian name. Sneha and Karan are Maldivian nationals, so they se
 | `MOCK_PORT` | `4300` | Port for the mock API |
 | `SPRING_PORT` | `8080` | Port the proxy sends `/api` to, unless `USE_MOCK_BACKEND=true` |
 | `E2E_BACKEND` | unset | `spring` runs the e2e journeys against Spring instead of the mock (`npm run test:e2e:spring` sets it) |
+| `VISUAL` | unset | `1` runs only the screenshot comparisons, on a mock with a pinned clock (`npm run test:visual` sets it) |
 | `MOCK_NOW` | unset | Pins the mock's clock, for example `MOCK_NOW=2026-11-12T15:10:00+05:00 npm run mock`. Handy on weekends, when every screen shows days off |
 
 ## Version notes

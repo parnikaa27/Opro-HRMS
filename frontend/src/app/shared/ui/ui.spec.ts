@@ -21,7 +21,7 @@ import { WelcomeBanner } from './welcome-banner';
     <app-icon name="help" data-testid="circle" />
     <app-icon name="calendar" [size]="18" data-testid="rect" />
     <app-icon name="mapPin" data-testid="mixed" />
-    <app-icon name="sparkles" data-testid="lines" />
+    <app-icon name="megaphone" data-testid="lines" />
     <app-logo data-testid="logo" />
     <app-logo [isCompact]="true" data-testid="compact-logo" />
     <app-circle-progress [percent]="150" label="9h" sub="of 8 hours" colour="amber" />
@@ -69,8 +69,10 @@ describe('shared UI', () => {
   it('shows the full or compact logo', async () => {
     const element = await render();
 
-    expect(text(element.querySelector('[data-testid=logo]') as HTMLElement)).toBe('O opro');
-    expect(text(element.querySelector('[data-testid=compact-logo]') as HTMLElement)).toBe('O');
+    expect(text(element.querySelector('[data-testid=logo]') as HTMLElement)).toBe('opro');
+    expect(text(element.querySelector('[data-testid=compact-logo]') as HTMLElement)).toBe('');
+    // The mark is decoration beside the name, so screen readers skip it.
+    expect(element.querySelectorAll('svg.logo-mark[aria-hidden=true]')).toHaveLength(2);
   });
 
   it('caps the ring at full and labels it for screen readers', async () => {
@@ -84,7 +86,8 @@ describe('shared UI', () => {
   it('renders the welcome banner and a loading skeleton', async () => {
     const element = await render();
 
-    expect(text(element.querySelector('.welcome') as HTMLElement)).toBe('THURSDAY, 12 NOVEMBER Good morning, Arjun. Here’s your day.');
+    expect(text(element.querySelector('.welcome') as HTMLElement)).toBe('THURSDAY, 12 NOVEMBER Good morning, Arjun. Here’s your day. 4.1755° N, 73.5093° E');
+    expect(element.querySelector('.welcome-art')?.getAttribute('aria-hidden')).toBe('true');
     expect(element.querySelectorAll('[data-testid=list-loading] li')).toHaveLength(2);
   });
 });

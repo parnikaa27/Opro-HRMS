@@ -1,37 +1,42 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/dm-sans/wght.css';
-@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+@import '@fontsource-variable/brygada-1918/wght.css';
 @import './styles/portal.css';
+@import './styles/brand.css';
 @import './styles/dark.css';
 
-/* Tailwind tokens mapped onto the Figma palette, for templates that use utilities. */
+/* Tailwind tokens mapped onto the palette in portal.css, for templates that use utilities. */
 @theme {
-  --font-display: 'Manrope Variable', system-ui, sans-serif;
-  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font-display: 'Brygada 1918 Variable', Georgia, serif;
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
 
-  --color-canvas: #f3f7f6;
+  --color-canvas: #f9f6ee;
   --color-card: #ffffff;
-  --color-line: #e6ecee;
-  --color-ink: #16313f;
-  --color-soft: #71828c;
-  --color-navy: #102d3f;
+  --color-line: #e6e1d5;
+  --color-ink: #142d30;
+  --color-soft: #586768;
+  --color-navy: #0c2a2d;
 
-  --color-sea: #11ae9e;
-  --color-sea-dark: #078e83;
-  --color-sea-soft: #e5f7f3;
+  --color-sea: #0c767b;
+  --color-sea-dark: #02595d;
+  --color-sea-soft: #e6f6f6;
   --color-on-sea: #ffffff;
-  --color-coral: #d66552;
+  --color-coral: #b8442f;
   --color-coral-soft: #fff0ed;
-  --color-ok: #148b7b;
-  --color-ok-soft: #e6f7f3;
-  --color-late: #bc7b12;
+  --color-ok: #04565a;
+  --color-ok-soft: #e6f6f6;
+  --color-late: #95610e;
   --color-late-soft: #fff4dd;
-  --color-danger: #d66552;
+  --color-danger: #b8442f;
   --color-danger-soft: #fff0ed;
   --color-leave: #6543a5;
   --color-leave-soft: #eee8ff;
 
-  --shadow-lift: 0 2px 4px rgb(31 54 64 / 0.025);
+  /* Flat, like print: an edge instead of a soft shadow, and tight corners. */
+  --shadow-lift: 0 1px 0 rgb(20 45 48 / 0.04);
+  --radius-lg: 5px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
   --ease-spring: linear(0, 0.25 7%, 0.7 18%, 1.02 31%, 1.08 39%, 1.03 52%, 0.99 66%, 1);
 }
 
@@ -41,7 +46,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--aqua);
+  outline: 2px solid var(--aqua-mark);
   outline-offset: 2px;
 }
 
@@ -51,16 +56,20 @@ body {
 }
 
 .status-pill.neutral {
-  background: #eef2f3;
-  color: #71828c;
+  background: #f4f1e9;
+  color: #616f70;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
+  *::before,
+  *::after,
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0s !important;
   }
 }
@@ -96,9 +105,9 @@ body {
   padding: 6px;
   list-style: none;
   background: white;
-  border: 1px solid #e5ebed;
-  border-radius: 12px;
-  box-shadow: 0 14px 34px rgba(16, 45, 63, 0.12);
+  border: 1px solid #edeae0;
+  border-radius: 6px;
+  box-shadow: 0 14px 34px rgba(12, 42, 45, 0.12);
 
   a {
     display: flex;
@@ -106,7 +115,7 @@ body {
     justify-content: space-between;
     gap: 12px;
     padding: 9px 10px;
-    border-radius: 8px;
+    border-radius: 5px;
     color: var(--ink);
     font-weight: 600;
 
@@ -185,7 +194,7 @@ body {
   }
 
   .popover-error {
-    color: var(--coral);
+    color: var(--coral-text);
   }
 
   p.is-read {
@@ -206,7 +215,7 @@ body {
     text-align: left;
     color: var(--ink);
     font-weight: 600;
-    border-radius: 8px;
+    border-radius: 5px;
 
     &:hover {
       background: var(--aqua-light);
@@ -220,11 +229,11 @@ body {
   height: 73px;
   display: grid;
   place-items: center;
-  border-radius: 11px;
+  border-radius: 6px;
   border: 2px solid rgba(255, 255, 255, 0.2);
-  background: #1e4a5e;
+  background: #1d464c;
   color: white;
-  font: 700 22px 'Manrope Variable';
+  font: 600 24px 'Brygada 1918 Variable';
 }
 
 .attendance-off {
@@ -235,18 +244,18 @@ body {
     display: block;
     margin-bottom: 4px;
     color: var(--ink);
-    font: 700 15px 'Manrope Variable';
+    font: 600 16px 'Brygada 1918 Variable';
   }
 }
 
 .approval-icon.pending {
   background: #fff4dd;
-  color: #bc7b12;
+  color: #98640f;
 }
 
 .approval-icon.declined {
   background: #fff0ed;
-  color: #d66552;
+  color: #ad5242;
 }
 
 /* Fixes a phone overflow in the Figma CSS: a plain 1fr column can't shrink below the 600px tables. */
@@ -267,7 +276,7 @@ dialog.modal {
   color: var(--ink);
 
   &::backdrop {
-    background: rgba(9, 30, 41, 0.55);
+    background: rgba(7, 26, 28, 0.55);
     backdrop-filter: blur(3px);
   }
 
@@ -278,7 +287,7 @@ dialog.modal {
   }
 
   [role='alert'] {
-    color: var(--coral);
+    color: var(--coral-text);
     font-size: 12px;
   }
 }
@@ -308,7 +317,7 @@ dialog.modal {
   align-items: center;
   gap: 10px;
   margin-top: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 
   .text-link {
@@ -316,17 +325,17 @@ dialog.modal {
     padding: 0;
     border: 0;
     background: none;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .danger {
-    color: var(--coral);
+    color: var(--coral-text);
   }
 }
 
 .history-row .row-error {
-  color: var(--coral);
-  font-size: 11px;
+  color: var(--coral-text);
+  font-size: 12px;
 }
 
 /* Calendar chips for things the design's mock calendar doesn't have: holidays and team leave. */
@@ -337,7 +346,7 @@ dialog.modal {
 
   &.holiday {
     background: #fff4dd;
-    color: #a26a10;
+    color: #98640f;
   }
 
   &.leave {
@@ -364,22 +373,22 @@ dialog.modal {
 .large-request {
   .overlap {
     margin-top: 3px;
-    color: #bc7b12;
-    font-size: 10px;
+    color: #95610e;
+    font-size: 11px;
     font-weight: 600;
   }
 
   .row-error {
     grid-column: 1 / -1;
-    color: var(--coral);
-    font-size: 11px;
+    color: var(--coral-text);
+    font-size: 12px;
   }
 }
 
 .request-list .row-error {
   margin: -4px 0 6px;
-  color: var(--coral);
-  font-size: 11px;
+  color: var(--coral-text);
+  font-size: 12px;
 }
 
 /* A person cell in the team attendance table, which the design shows as a single person's log. */
@@ -442,7 +451,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   max-width: none;
 
   &.future {
-    background: #edf2f2;
+    background: #f4f1e9;
   }
 }
 
@@ -505,7 +514,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   display: block;
   margin-top: 4px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -518,7 +527,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
 
   h2 {
     margin: 10px 0 0;
-    font: 700 15px 'Manrope Variable';
+    font: 600 16px 'Brygada 1918 Variable';
 
     &:first-child {
       margin-top: 0;
@@ -538,16 +547,16 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   label {
     display: grid;
     gap: 6px;
-    color: #526972;
-    font-size: 11px;
+    color: #506365;
+    font-size: 12px;
     font-weight: 700;
   }
 
   input,
   select {
     width: 100%;
-    border: 1px solid #dce5e7;
-    border-radius: 8px;
+    border: 1px solid #e7e3d7;
+    border-radius: 5px;
     padding: 10px;
     outline: 0;
     color: var(--ink);
@@ -556,7 +565,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
 
     &:focus {
       border-color: var(--aqua);
-      box-shadow: 0 0 0 3px #e3f6f2;
+      box-shadow: 0 0 0 3px #e4f5f5;
     }
   }
 }
@@ -584,7 +593,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   gap: 8px;
   margin: -6px 0 18px;
   padding: 11px 14px;
-  border-radius: 10px;
+  border-radius: 6px;
   background: #fff4dd;
   color: #7a5a1c;
   font-size: 13px;
@@ -607,7 +616,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   }
 
   [role='alert'] {
-    color: var(--coral);
+    color: var(--coral-text);
   }
 }
 
@@ -616,7 +625,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   inset-inline-start: auto;
 
   .danger {
-    color: var(--coral);
+    color: var(--coral-text);
   }
 }
 
@@ -645,7 +654,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   .portrait-initials {
     width: 96px;
     height: 120px;
-    border-radius: 12px;
+    border-radius: 6px;
     object-fit: cover;
   }
 
@@ -681,7 +690,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
 
 .history-row .row-actions label.text-link {
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
 
   &:has(:focus-visible) {
     outline: 2px solid var(--aqua);
@@ -726,7 +735,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
 
 .punch-error {
   max-inline-size: 260px;
-  color: var(--coral);
+  color: var(--coral-text);
   font-size: 12px;
   text-align: end;
 }
@@ -743,7 +752,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
     justify-items: start;
     padding: 18px;
     border: 1px solid var(--line);
-    border-radius: 13px;
+    border-radius: 8px;
     background: none;
     color: var(--ink);
     text-align: start;
@@ -798,15 +807,15 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   display: inline-flex;
   margin-block-end: 14px;
   padding: 3px;
-  border-radius: 8px;
-  background: #f0f4f4;
+  border-radius: 5px;
+  background: #f6f3ec;
 
   button {
     padding: 6px 11px;
     border: 0;
-    border-radius: 6px;
+    border-radius: 4px;
     background: transparent;
-    color: #7a8c94;
+    color: #636f71;
     font-size: 12px;
     font-weight: 700;
   }
@@ -814,7 +823,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   button[aria-pressed='true'] {
     background: white;
     color: var(--navy);
-    box-shadow: 0 1px 5px rgba(27, 52, 63, 0.12);
+    box-shadow: 0 1px 5px rgba(26, 47, 50, 0.12);
   }
 }
 
@@ -827,7 +836,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   div {
     padding: 10px 12px;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 6px;
   }
 
   dt {
@@ -838,7 +847,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   dd {
     margin: 2px 0 0;
     color: var(--ink);
-    font: 800 16px "Manrope Variable";
+    font: 600 17px "Brygada 1918 Variable";
     font-variant-numeric: tabular-nums;
   }
 }
@@ -918,7 +927,7 @@ td.row-actions {
       display: block;
       margin-bottom: 2px;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.06em;
     }
@@ -965,7 +974,7 @@ td.row-actions {
   padding: 0;
   border: 0;
   background: none;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* The inbox's documents and bank details to check sit under its detail changes, with the design's 19px gap between cards. */
@@ -1007,7 +1016,7 @@ app-quota-card > .card {
 .insight-label {
   margin: 16px 0 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1031,7 +1040,7 @@ app-quota-card > .card {
 
   i {
     height: 7px;
-    border-radius: 7px;
+    border-radius: 5px;
     background: var(--aqua-light);
     overflow: hidden;
   }
@@ -1040,7 +1049,7 @@ app-quota-card > .card {
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: var(--aqua-dark);
+    background: var(--aqua-mark);
   }
 
   strong {
@@ -1063,17 +1072,17 @@ app-quota-card > .card {
   div {
     padding: 10px 12px;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 6px;
   }
 
   dt {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
   }
 
   dd {
     margin: 2px 0 0;
-    font: 700 18px "Manrope Variable";
+    font: 600 20px "Brygada 1918 Variable";
     font-variant-numeric: tabular-nums;
   }
 }
@@ -1124,7 +1133,7 @@ a.insight-row:hover span {
   margin: 0 0 14px;
   padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 6px;
 
   legend {
     padding: 0 6px;
@@ -1155,7 +1164,7 @@ a.insight-row:hover span {
   font-size: 13px;
 
   &.is-off {
-    color: var(--coral);
+    color: var(--coral-text);
     font-weight: 600;
   }
 }
@@ -1208,19 +1217,19 @@ label.check-label {
     justify-items: center;
     min-width: 38px;
     padding: 5px 4px;
-    border-radius: 8px;
-    background: #e3f6f3;
+    border-radius: 5px;
+    background: #e4f5f5;
     color: var(--aqua-dark);
     font-variant-numeric: tabular-nums;
   }
 
   li.off {
-    background: #f1f4f5;
+    background: #f6f3ec;
     color: var(--muted);
   }
 
   small {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   strong {
@@ -1228,7 +1237,7 @@ label.check-label {
   }
 
   span {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
   }
 }
@@ -1252,7 +1261,7 @@ label.check-label {
 .icon-button.small {
   width: 24px;
   height: 24px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 /* A small select in a card heading, like HR asking someone for one more document. */
@@ -1260,7 +1269,7 @@ label.check-label {
   width: auto;
   padding: 7px 10px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 5px;
   background: white;
   color: var(--ink);
   font-size: 13px;
@@ -1321,7 +1330,7 @@ label.check-label {
   border-radius: 50%;
   background: var(--aqua-light);
   color: var(--aqua-dark);
-  font: 800 13px "Manrope Variable";
+  font: 600 14px "Brygada 1918 Variable";
   font-variant-numeric: tabular-nums;
 }
 
@@ -1355,7 +1364,7 @@ label.check-label {
   height: 100%;
   padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 8px;
   background: white;
   color: var(--ink);
   text-align: left;
@@ -1367,7 +1376,7 @@ label.check-label {
   }
 
   strong {
-    font: 700 15px "Manrope Variable";
+    font: 600 16px "Brygada 1918 Variable";
   }
 }
 
@@ -1436,7 +1445,7 @@ label.check-label {
   .plan-row .request-actions.labeled button {
     width: auto;
     padding: 0 10px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .plan-steps {
@@ -1464,7 +1473,7 @@ label.check-label {
     align-items: center;
     gap: 10px;
     margin: 0 0 4px;
-    font: 700 14px "Manrope Variable";
+    font: 600 15px "Brygada 1918 Variable";
   }
 
   .card-note {
@@ -1494,7 +1503,7 @@ label.check-label {
   margin: 0 0 12px;
   padding: 12px 44px 14px 14px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 6px;
 
   legend {
     padding: 0 6px;
@@ -1519,7 +1528,7 @@ label.check-label {
   &:hover,
   &:focus-visible {
     background: #fde9e4;
-    color: #c2472f;
+    color: #b8432d;
   }
 }
 
@@ -1537,7 +1546,7 @@ label.check-label {
     gap: 2px;
     padding: 8px 44px 8px 12px;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 6px;
     font-size: 14px;
     overflow-wrap: anywhere;
   }

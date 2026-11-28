@@ -11,6 +11,12 @@ What's left before Opro HRMS can go live, and what's waiting on someone. Kept up
 - [ ] **Domain and HTTPS.** The session cookie is `Secure`, so the portal only works over HTTPS.
 - [ ] **Turn the Netlify demo off**, or put it behind a password, once real people use the real portal.
 
+## The new look (28 November)
+
+- [ ] **Opro's real logo.** The atoll mark and the serif "opro" are placeholders drawn for this portal. When the real logo arrives it replaces `shared/ui/logo.ts`, `public/favicon.svg` and the splash in `index.html`.
+- [ ] **Screenshot comparisons in CI.** `npm run test:visual` is not in CI: the saved pictures come from Linux Chrome and may differ a little on the CI browser. Save pictures there, then add the job.
+- [ ] **Old favicon.** `public/favicon.ico` is still the Angular default, kept only as a fallback for browsers without SVG icons. Replace it with the real logo.
+
 ## Gaps found testing every journey (19 November)
 
 Walked through by hand as Arjun (expatriate employee), Vikram (HOD), Ananya (HR) and Rajesh (super admin), against Spring on a fresh database, and every page at phone width. The 48 automated journeys pass on the mock and on Spring; these are what they don't catch.

@@ -34,6 +34,19 @@ describe('LoginPage', () => {
     expect(buttons.map((button) => button.querySelector('app-status-pill')?.textContent?.trim())).toEqual(['HOD', 'HR', 'Super admin', undefined]);
   });
 
+  it('shows the logo, and placeholder rows until the list arrives', async () => {
+    const fixture = TestBed.createComponent(LoginPage);
+    TestBed.tick();
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('.login-brand [data-testid=logo]')).not.toBeNull();
+    expect(element.querySelector('[data-testid=list-loading]')).not.toBeNull();
+
+    await respond(http, { '/api/session/users': people });
+
+    expect(element.querySelector('[data-testid=list-loading]')).toBeNull();
+  });
+
   it('signs in as the chosen person', async () => {
     const signIn = vi.spyOn(TestBed.inject(Session), 'signIn').mockResolvedValue();
     const element = await render();

@@ -1,0 +1,203 @@
+import { expect, Page, test } from '@playwright/test';
+
+// The look, checked on every page: nothing errors, nothing is wider than the screen, cards keep their gap, the fonts load
+// and the logo is where people expect it. These read the layout itself, so a few look at the design's class names.
+
+const WIDTHS = [375, 768, 900, 1024, 1280];
+const HEIGHT = 900;
+const CARD_GAP = 8;
+
+const ROLES = [
+  { role: 'an employee', id: 'OPR-0018', routes: ['/', '/attendance', '/leave', '/calendar', '/documents', '/performance', '/profile'] },
+  { role: 'an HOD', id: 'OPR-0004', routes: ['/team', '/team/people', '/team/approvals', '/team/attendance', '/team/performance', '/team/calendar', '/team/OPR-0018'] },
+  {
+    role: 'HR',
+    id: 'OPR-0002',
+    routes: ['/hr', '/hr/dashboard', '/hr/people', '/hr/people/new', '/hr/people/OPR-0018', '/hr/calendar', '/hr/visas', '/hr/inbox', '/hr/announcements', '/hr/performance', '/hr/policy', '/hr/reports'],
+  },
+  {
+    role: 'a super admin',
+    id: 'OPR-0001',
+    routes: ['/company', '/company/dashboard', '/company/attendance', '/company/leave', '/company/performance', '/company/calendar', '/company/reports', '/company/OPR-0018'],
+  },
+];
+
+const signInAs = async (page: Page, employeeId: string) => {
+  await page.goto('/login');
+  await page.getByTestId(`login-as-${employeeId}`).click();
+  await expect(page.getByTestId('logo').first()).toBeVisible();
+  await expect(page).not.toHaveURL(/\/login$/);
+  // Let the page change finish. Resizing the window halfway through one makes the browser drop it with an error.
+  await page.waitForLoadState('networkidle');
+};
+
+// Everything the browser complains about while a test runs.
+const collectErrors = (page: Page) => {
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') {
+      errors.push(`${page.url()}: ${message.text()}`);
+    }
+  });
+  page.on('pageerror', (error) => errors.push(`${page.url()}: ${error.message}`));
+  page.on('response', (response) => {
+    if (response.status() >= 500) {
+      errors.push(`${response.status()} ${response.url()}`);
+    }
+  });
+  return errors;
+};
+
+const settle = async (page: Page) => {
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByTestId('list-loading')).toHaveCount(0);
+  await expect(page.getByTestId('route-progress')).toHaveCount(0);
+};
+
+// How far the page spills past the screen, and every pair of cards that sit closer than the design's gap.
+const measure = (page: Page) =>
+  page.evaluate((gap) => {
+    const cards = [...document.querySelectorAll('main .card, main .stat-card, main .welcome, main .id-card')]
+      .filter((card) => card.getClientRects().length > 0)
+      .map((card) => ({ card, box: card.getBoundingClientRect() }));
+    const label = ({ card }: (typeof cards)[number]) => card.getAttribute('data-testid') ?? card.className;
+    const touching = cards.flatMap((first) =>
+      cards
+        .filter((second) => second !== first && !first.card.contains(second.card) && !second.card.contains(first.card))
+        .filter((second) => second.box.left < first.box.right && first.box.left < second.box.right)
+        .filter((second) => second.box.top >= first.box.bottom - 1 && second.box.top - first.box.bottom < gap)
+        .map((second) => `${label(first)} | ${label(second)}`),
+    );
+    const clipped = [...document.querySelectorAll('.circle-progress')]
+      .filter((ring) => {
+        const outer = ring.getBoundingClientRect();
+        return [...ring.querySelectorAll('strong, span')].some((text) => {
+          const inner = text.getBoundingClientRect();
+          return inner.width > 0 && (inner.left < outer.left || inner.right > outer.right);
+        });
+      })
+      .map((ring) => ring.getAttribute('aria-label') ?? 'ring');
+    return { overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, touching, clipped };
+  }, CARD_GAP);
+
+for (const { role, id, routes } of ROLES) {
+  test(`every page ${role} opens fits the screen, keeps its spacing and logs no errors`, async ({ page }) => {
+    test.slow();
+    const errors = collectErrors(page);
+    await signInAs(page, id);
+
+    for (const route of routes) {
+      await page.setViewportSize({ width: WIDTHS[WIDTHS.length - 1], height: HEIGHT });
+      await page.goto(route);
+      await settle(page);
+      await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: HEIGHT });
+        const { overflow, touching, clipped } = await measure(page);
+
+        expect.soft(overflow, `${route} is wider than a ${width}px screen`).toBeLessThanOrEqual(0);
+        expect.soft(touching, `cards touching on ${route} at ${width}px`).toEqual([]);
+        expect.soft(clipped, `ring text spills out on ${route} at ${width}px`).toEqual([]);
+      }
+    }
+
+    expect(errors).toEqual([]);
+  });
+}
+
+test('the sign in page shows the logo, fits a phone and logs no errors', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 375, height: 812 });
+
+  await page.goto('/login');
+  await expect(page.getByTestId('login-as-OPR-0018')).toBeVisible();
+
+  await expect(page.getByTestId('logo')).toBeVisible();
+  expect((await measure(page)).overflow).toBeLessThanOrEqual(0);
+  expect(errors).toEqual([]);
+});
+
+test('the opening splash shows the mark first, then makes way for the app', async ({ page }) => {
+  // Hold the app's scripts back, so the page is still the splash when we look.
+  let release: () => void = () => undefined;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/*.js', async (route) => {
+    await held;
+    await route.continue();
+  });
+
+  await page.goto('/login', { waitUntil: 'commit' });
+  await expect(page.getByTestId('boot-splash')).toBeVisible();
+
+  release();
+  await expect(page.getByTestId('login-as-OPR-0018')).toBeVisible();
+  await expect(page.getByTestId('boot-splash')).toHaveCount(0);
+});
+
+test('a slow page shows the loading line, and it goes once the page is there', async ({ page }) => {
+  await signInAs(page, 'OPR-0018');
+  let release: () => void = () => undefined;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  // The next page's own code, held back like a slow connection would.
+  await page.route(/chunk-.*\.js/, async (route) => {
+    await held;
+    await route.continue();
+  });
+
+  await page.getByTestId('nav-leave').click();
+  await expect(page.getByTestId('route-progress')).toBeVisible();
+
+  release();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Leave & time off');
+  await expect(page.getByTestId('route-progress')).toHaveCount(0);
+});
+
+test('headings and text use Opro’s own typefaces, loaded from this site', async ({ page }) => {
+  const fontHosts = new Set<string>();
+  page.on('request', (request) => {
+    if (request.resourceType() === 'font') {
+      fontHosts.add(new URL(request.url()).host);
+    }
+  });
+  await signInAs(page, 'OPR-0018');
+  await page.evaluate(() => document.fonts.ready);
+
+  await expect(page.getByTestId('greeting')).toHaveCSS('font-family', /Brygada 1918/);
+  await expect(page.locator('body')).toHaveCSS('font-family', /Hanken Grotesk/);
+  expect(await page.evaluate(() => document.fonts.check('600 20px "Brygada 1918 Variable"') && document.fonts.check('14px "Hanken Grotesk Variable"'))).toBe(true);
+  expect([...fontHosts]).toEqual([new URL(page.url()).host]);
+});
+
+test('the logo sits in the side rail, the footer and on the staff card', async ({ page }) => {
+  await signInAs(page, 'OPR-0018');
+
+  await expect(page.getByRole('complementary').getByTestId('logo')).toBeVisible();
+  await expect(page.getByRole('contentinfo').getByTestId('logo')).toBeVisible();
+  await expect(page.getByTestId('employee-card').getByTestId('logo')).toBeVisible();
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', 'favicon.svg');
+});
+
+test('someone who asks for less motion gets none', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await signInAs(page, 'OPR-0018');
+
+  const durations = await page.evaluate(() => document.getAnimations().map((animation) => animation.effect?.getComputedTiming().duration ?? 0));
+
+  expect(durations.every((duration) => duration === 0)).toBe(true);
+});
+
+test('dark mode keeps every page free of errors and inside the screen', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await signInAs(page, 'OPR-0002');
+
+  for (const route of ['/', '/hr', '/hr/dashboard', '/hr/policy']) {
+    await page.goto(route);
+    await settle(page);
+    expect((await measure(page)).overflow, `${route} in dark`).toBeLessThanOrEqual(0);
+  }
+
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+  expect(errors).toEqual([]);
+});

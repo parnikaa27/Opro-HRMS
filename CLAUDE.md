@@ -7,8 +7,8 @@ Opro is a company based in the Maldives. This repo holds its HR portal: attendan
 
 | Part | Stack | Status |
 |---|---|---|
-| `frontend/` | Angular 22, Tailwind CSS v4, Vitest, Playwright | Employee, manager and HR views built. Employee and manager pages match the Figma design; HR pages reuse its classes |
-| `design/figma-make/` | `App.tsx` and `index.css` copied from the Figma Make file "Opro HRMS Portal" | The visual source of truth |
+| `frontend/` | Angular 22, Tailwind CSS v4, Vitest, Playwright | Employee, manager and HR views built. Pages keep the Figma design's layout and class names, in Opro's own palette and type (see Design) |
+| `design/figma-make/` | `App.tsx` and `index.css` copied from the Figma Make file "Opro HRMS Portal" | The source for layout, sections and class names. Colour, type and motion are Opro's own now |
 | `frontend/dev-server/` | Plain Node mock API serving JSON fixtures | For the Netlify demo and the second e2e run only. Development runs on Spring |
 | `backend/` | Java 25, Spring Boot 4.1, PostgreSQL 18, Flyway, Maven | Every endpoint is live: session, profile with photo, holidays and events, attendance, leave with medical certificates, documents, announcements, change requests, notifications, the team view, the HR view, punching from the office or home, daily visa reminders, leave types HR manages with carry forward, compensatory off and flight allowances. The mock stays for frontend work, and the e2e tests run against both |
 
@@ -311,7 +311,7 @@ Logo, "People first, always.", "© year Opro Pvt Ltd · Malé, Republic of Maldi
 
 - English only. Dhivehi is not planned.
 - Fully responsive. Phones are a first class target, many staff will check punches and leave on mobile. Checked at 375, 768, 900, 1024 and 1280 px with nothing wider than the screen. On phones, tables turn into stacked rows (each value under its column's name, `class="stacks"` and `data-label` on each cell; a cell says "None" or "Not yet" rather than nothing, and an empty one hides), request rows show their dates, amounts and reasons under the name instead of hiding them, and request tabs scroll on one line. Between 861 and 1100 px the side column sits under the main one.
-- Light and dark. The Figma design has no dark version, so dark is generated from the light stylesheets by `scripts/build-dark-theme.mjs` into `src/styles/dark.css`: light surfaces become navy tinted dark ones, text turns light, coloured text is lifted until it reads, and the parts that are dark on purpose (sidebar, staff card, welcome banner, primary buttons) stay as they are. The script reports any text under 4.5:1 against the dark card. Never edit `dark.css` by hand: change the script or the light styles and run `npm run theme:dark`. `npm run check` fails if it is stale.
+- Light and dark. The Figma design has no dark version, so dark is generated from the light stylesheets by `scripts/build-dark-theme.mjs` into `src/styles/dark.css`: light surfaces become deep sea tinted dark ones, text turns light, coloured text is lifted until it reads, and the parts that are dark on purpose (sidebar, staff card, welcome banner, primary buttons) stay as they are. The script reports any text under 4.5:1 against the dark card. Never edit `dark.css` by hand: change the script or the light styles and run `npm run theme:dark`. `npm run check` fails if it is stale.
 - The portal follows the device setting. Light, Dark or Auto in the name menu overrides it, remembered per browser. Printing is always light.
 - If a dark design arrives from the designer, it replaces the generated values.
 - WCAG 2.2 AA.
@@ -337,17 +337,22 @@ This is a daily work tool. People open it to check a punch, apply for leave or a
 - Microcopy has personality but stays respectful. Empty states, errors and confirmations are written, not defaulted.
 - Use real quotation marks (" "), proper ellipses (…), no dashes as punctuation.
 
-### Visual: the Figma design is the source of truth
-- **Match the Figma Make file "Opro HRMS Portal" exactly**: layout, sections, navigation, colours, type and spacing. Its code is copied into `design/figma-make/`. Before building or changing a page, read the matching component in `App.tsx` and its classes in `index.css`, and reuse those class names.
-- `frontend/src/styles/portal.css` is that stylesheet, ported verbatim. Only font names differ, and sidebar rules also cover links. Don't restyle its classes. Anything the design doesn't cover (search results, our extra statuses, states the mock design only shows one version of, a phone overflow fix) goes in `src/styles.css` under a comment saying why.
-- Palette: navy `#102d3f`, aqua `#11ae9e`, aqua dark `#078e83`, page `#f3f7f6`, ink `#16313f`, muted `#71828c`, yellow `#ffc85a`, coral `#f27f68`.
+### Visual: the Figma layout, in Opro's own dress
+- **Layout, sections, navigation and class names follow the Figma Make file "Opro HRMS Portal".** Its code is copied into `design/figma-make/`. Before building or changing a page, read the matching component in `App.tsx` and its classes in `index.css`, and reuse those class names.
+- **The look is Opro's own** (November 2026, replacing the Figma file's teal and navy): a resort company in the Maldives, drawn like its own stationery. Flat cards with a fine edge and tight corners instead of soft shadows, a serif for headings, and the depth lines of a nautical chart on the surfaces that are dark on purpose (side rail, welcome banner, staff card, sign in). Malé's coordinates sit beside the chart as a small detail (`COMPANY.coordinates`).
+- **The logo** is an atoll seen from above: a ring of reef with one channel in, and an island in it (`shared/ui/logo.ts`, drawn in SVG). It sits in the side rail, the footer, the staff card, the sign in page, the opening splash and the favicon. It is a placeholder until Opro's real logo arrives.
+- **Loaders:** the mark draws itself while the app opens (`index.html`), a thin line runs across the top while a slow page loads (`RouteProgress`), and lists show `ListSkeleton` with a slow sweep of light.
+- **Motion is small and quick**: cards rise in, rings and bars fill from empty, dialogs and panels ease in, buttons give under the finger. It lives in `brand.css`, and all of it stops for `prefers-reduced-motion`.
+- `frontend/src/styles/portal.css` is the design layer: the Figma classes, with Opro's palette, type, corners and text sizes. `src/styles/brand.css` holds what is only Opro's: the chart lines, sign in, loaders and motion. Anything else the design doesn't cover (search results, our extra statuses, states the mock design only shows one version of, a phone overflow fix) goes in `src/styles.css` under a comment saying why.
+- Palette: deep sea `#0c2a2d` (still `--navy`), lagoon `#0c767b` (`--aqua`), lagoon dark `#02595d`, sand page `#f9f6ee`, ink `#142d30`, muted `#586768`, marigold `#ffc85a`, coral `#f27f68`. `--aqua-mark` is the lagoon for bars, rings and dots, and `--coral-text` is coral dark enough to read; dark mode lifts both.
+- **Every text colour meets 4.5:1** on its own background, in light and dark. Check new colours before using them.
 - Icons are Lucide shapes stored in `shared/ui/icon-shapes.ts`. Add new ones from Lucide the same way, not a new icon library.
 - People without a photo show initials in the same frames.
 - Status colour is never the only signal. Always pair it with text or an icon.
 
 ### Typography
-- Manrope for headings and big numbers, DM Sans for everything else, as the design specifies. Both self hosted.
-- Every text size of 12px and under is 1px larger than the Figma file (Parnika's call, for reading). Headings and big numbers keep the design's sizes.
+- Brygada 1918 for headings and big numbers, Hanken Grotesk for everything else. Both self hosted.
+- No text is smaller than 11px, and most small text is 12px. Headings are a touch larger than the Figma file's, because a serif reads smaller at the same size.
 - Times use the design's 12 hour clock ("08:56 AM"). Durations read "6h 14m", table hours "08h 54m".
 - Times, dates and numbers use tabular figures so columns line up.
 
@@ -366,7 +371,8 @@ HRMS/
   design/figma-make/   # App.tsx and index.css from the Figma Make file. Reference only, not built
   frontend/
     src/styles.css     # Tailwind, fonts, tokens and our additions to the design
-    src/styles/portal.css  # The Figma stylesheet, ported
+    src/styles/portal.css  # The design layer: Figma classes in Opro's palette and type
+    src/styles/brand.css   # Chart lines, sign in, loaders and motion
     src/app/
       core/            # App wide singletons: auth, layout shell (header, nav, footer), guards, interceptors, config
       shared/ui/       # Pure presentational pieces (logo, icon, status pill, avatar, welcome banner, dialog, month switcher)
@@ -569,7 +575,7 @@ The full, generated reference is Swagger UI at `http://localhost:8080/swagger-ui
 ### Styling
 - Pages use the design's own classes from `portal.css` (`card`, `card-heading`, `eyebrow`, `status-pill`, `primary-button`, `page-view`, `page-title` and so on), written exactly as the Figma markup uses them.
 - **Tailwind CSS v4** is for small layout gaps the design classes don't cover. Its tokens in `src/styles.css` map onto the Figma palette.
-- Fonts: Manrope and DM Sans through `@fontsource-variable`.
+- Fonts: Brygada 1918 and Hanken Grotesk through `@fontsource-variable`.
 - Component specific CSS goes in the component's own stylesheet when Tailwind can't express it cleanly.
 - No inline `style` attributes except truly dynamic single values (a progress width).
 - More than ~5 utility classes on an element repeated in several places → extract a shared component.
@@ -663,6 +669,8 @@ The full, generated reference is Swagger UI at `http://localhost:8080/swagger-ui
 - Playwright selectors use `data-testid`, never CSS classes or copy text.
 - Coverage target: **80%** lines and branches minimum.
 - The e2e journeys run against the mock and against Spring on a throwaway database. A difference between them is a bug in the mock.
+- `e2e/design.spec.ts` opens every page for every role at 375, 768, 900, 1024 and 1280 px and fails on a browser error, anything wider than the screen, or two cards without the design's gap. Add a new route to its list.
+- `e2e/visual.spec.ts` compares pictures of the main screens with saved ones. It runs on its own (`npm run test:visual`), with the mock's clock pinned.
 - GitHub Actions (`.github/workflows/ci.yml`) runs the backend build, the frontend checks and both e2e runs on every pull request and push to `main`.
 
 ### Commands (run inside `frontend/`)
@@ -677,6 +685,7 @@ The full, generated reference is Swagger UI at `http://localhost:8080/swagger-ui
 | Coverage | `npm run test:coverage` |
 | E2E (Playwright) | `npm run test:e2e` |
 | E2E against Spring | `npm run test:e2e:spring` (throwaway database, needs Docker) |
+| Screenshot comparisons | `npm run test:visual` (`npm run test:visual:update` saves new pictures) |
 | All checks | `npm run check` |
 
 ---
