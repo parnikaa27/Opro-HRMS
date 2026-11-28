@@ -18,7 +18,6 @@ type Editing = DocumentType | 'new' | undefined;
     <section class="card full-table" data-testid="document-types">
       <div class="card-heading">
         <div>
-          <span class="eyebrow">EMPLOYEE FILES</span>
           <h2>Documents</h2>
         </div>
         <button type="button" class="primary-button compact" (click)="editing.set('new')" data-testid="add-doc-type">Add document</button>

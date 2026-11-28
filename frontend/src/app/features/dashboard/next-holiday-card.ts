@@ -25,7 +25,6 @@ const longWeekendStart = ({ date }: Holiday) =>
     <section class="card holiday-card">
       <div class="card-heading">
         <div>
-          <span class="eyebrow">UP NEXT</span>
           <h2>Holiday calendar</h2>
         </div>
         <a routerLink="/calendar" class="small-calendar" aria-label="Open the holiday calendar"><app-icon name="calendar" [size]="18" /></a>

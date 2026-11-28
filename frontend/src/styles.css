@@ -49,11 +49,7 @@ body {
   outline-offset: 2px;
 }
 
-/* Additions the Figma file doesn't cover: our extra statuses and uppercase labels from data. */
-.eyebrow {
-  text-transform: uppercase;
-}
-
+/* An addition the Figma file doesn't cover: a status that is neither good nor bad. */
 .status-pill.neutral {
   color: #626467;
 }
@@ -731,10 +727,21 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   gap: 6px;
 }
 
+/* Why a punch didn't go through, under the punch button so it never squeezes the row. */
+app-punch-button {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+
+.title-actions:has(.punch-error) {
+  align-items: flex-start;
+}
+
 .punch-error {
-  max-inline-size: 260px;
+  max-inline-size: 300px;
   color: var(--coral-text);
-  font-size: 12px;
+  font-size: 13px;
   text-align: end;
 }
 

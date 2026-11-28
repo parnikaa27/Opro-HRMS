@@ -33,7 +33,6 @@ const TABS: { value: Status; label: string; empty: string }[] = [
     <div class="page-view">
       <div class="page-title">
         <div>
-          <span class="eyebrow">PEOPLE &amp; CULTURE</span>
           <h1>Inbox</h1>
           <p>Detail changes people send HR from their profile, requests their HOD approved that HR approves too, and the documents and bank details they send for you to check.</p>
         </div>
@@ -91,7 +90,7 @@ const TABS: { value: Status; label: string; empty: string }[] = [
 
     <app-dialog heading="Decline change" [isOpen]="declining() !== undefined" (isOpenChange)="$event || declining.set(undefined)">
       @if (declining(); as target) {
-        <app-decline-form eyebrow="PEOPLE & CULTURE" placeholder="We need a copy of the new passport first. Could you send it over?" [name]="target.employeeName ?? ''" (declined)="decline(target, $event)" (cancelled)="declining.set(undefined)" />
+        <app-decline-form placeholder="We need a copy of the new passport first. Could you send it over?" [name]="target.employeeName ?? ''" (declined)="decline(target, $event)" (cancelled)="declining.set(undefined)" />
       }
     </app-dialog>
   `,

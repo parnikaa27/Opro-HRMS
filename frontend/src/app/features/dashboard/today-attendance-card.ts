@@ -40,7 +40,6 @@ const HOME_NOTE = {
     <section class="attendance-hero card" data-testid="today-card">
       <div class="card-heading">
         <div>
-          <span class="eyebrow">TODAY’S ATTENDANCE</span>
           <h2 data-testid="today-heading">{{ heading() }}</h2>
         </div>
         @if (day() && !hasFailed()) {

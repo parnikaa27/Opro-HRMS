@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Icon } from '../../shared/ui/icon';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { MonthPicker } from '../../shared/ui/month-picker';
-import { formatMonth, maldivesToday, monthOf } from '../../shared/utils/date-time';
+import { maldivesToday, monthOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { toAttendanceRow } from '../attendance/attendance-rows';
 import { AttendanceTable } from '../attendance/attendance-table';
@@ -28,7 +28,6 @@ const LOG_DAYS = 7;
       @if (isNotFound()) {
         <div class="page-title">
           <div>
-            <span class="eyebrow">{{ eyebrow() }}</span>
             <h1>{{ scope() === 'company' ? 'Nobody by that ID' : 'Not on your team' }}</h1>
             <p>{{ scope() === 'company' ? 'They may have left Opro. Find them on the People page.' : 'You can only see people who report to you.' }}</p>
           </div>
@@ -40,7 +39,6 @@ const LOG_DAYS = 7;
       } @else if (person(); as employee) {
         <div class="page-title">
           <div>
-            <span class="eyebrow">{{ eyebrow() }}</span>
             <h1>{{ employee.fullName }}</h1>
             <p>{{ employee.designation }}, {{ employee.workLocation }}</p>
           </div>
@@ -53,7 +51,6 @@ const LOG_DAYS = 7;
             <section class="card full-table">
               <div class="card-heading">
                 <div>
-                  <span class="eyebrow">{{ monthLabel() }}</span>
                   <h2>Attendance log</h2>
                 </div>
                 <app-month-picker [(month)]="month" [latest]="currentMonth" />
@@ -85,8 +82,6 @@ export class TeamMemberPage {
 
   protected readonly currentMonth = monthOf(this.today);
   protected readonly month = signal(this.currentMonth);
-  protected readonly monthLabel = computed(() => (this.month() === this.currentMonth ? 'THIS MONTH' : formatMonth(this.month()).toUpperCase()));
-  protected readonly eyebrow = computed(() => (this.scope() === 'company' ? 'PEOPLE' : 'TEAM MEMBER'));
   protected readonly member = this.api.member(this.employeeId, this.scope);
   private readonly attendance = this.api.attendance(this.month, this.scope);
   private readonly leave = this.api.leaveRequests({ scope: this.scope });

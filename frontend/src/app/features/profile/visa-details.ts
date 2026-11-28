@@ -28,7 +28,6 @@ interface DocumentRow {
     <section class="card request-history">
       <div class="card-heading">
         <div>
-          <span class="eyebrow">WORK VISA</span>
           <h2>Visa and work permit</h2>
         </div>
       </div>

@@ -26,7 +26,6 @@ const NO_RECORD = Number.MIN_SAFE_INTEGER;
     <div class="page-view">
       <div class="page-title">
         <div>
-          <span class="eyebrow">COMPLIANCE</span>
           <h1>Visas</h1>
           <p>Everyone who needs a work visa, soonest expiry first, and the quota their slots come from. Maldivian nationals aren't listed.</p>
         </div>

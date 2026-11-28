@@ -83,19 +83,13 @@
   width: auto;
   height: 34px;
 }
-.workspace-label,
-.eyebrow {
+.workspace-label {
+  padding: 0 10px 8px;
+  color: var(--muted);
   font-size: 12px;
   line-height: 1;
   font-weight: 600;
   letter-spacing: 0.4px;
-}
-.workspace-label {
-  padding: 0 10px 8px;
-  color: var(--muted);
-}
-.eyebrow {
-  color: var(--muted);
 }
 .sidebar nav {
   display: flex;
@@ -423,9 +417,9 @@ main {
 .live-dot i {
   width: 6px;
   height: 6px;
-  background: #4057a8;
+  background: var(--aqua-mark);
   border-radius: 50%;
-  box-shadow: 0 0 0 3px #ebedf1;
+  box-shadow: 0 0 0 3px #dcefd7;
 }
 .attendance-body {
   min-height: 127px;
@@ -1160,7 +1154,7 @@ td b {
   flex: 1;
   min-width: 5px;
   max-width: 14px;
-  background: #b9ccff;
+  background: #bfe3b6;
   border-radius: 3px 3px 0 0;
 }
 .chart-area i.today {
@@ -1630,7 +1624,7 @@ td b {
 .document-list > div {
   min-height: 72px;
   display: grid;
-  grid-template-columns: 44px 1fr auto 38px;
+  grid-template-columns: 44px 1fr auto;
   align-items: center;
   gap: 11px;
   border-top: 1px solid var(--line);
@@ -1662,7 +1656,7 @@ td b {
   font-size: 11px;
   margin-top: 2px;
 }
-footer {
+.site-footer {
   min-height: 84px;
   border-top: 1px solid #e5e6e9;
   margin: 0 32px;
@@ -1672,23 +1666,23 @@ footer {
   color: #696a6e;
   font-size: 11px;
 }
-footer .logo-image {
+.site-footer .logo-image {
   height: 24px;
 }
-footer > div:first-child {
+.site-footer > div:first-child {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-footer > div:first-child > span {
+.site-footer > div:first-child > span {
   padding-left: 12px;
   border-left: 1px solid #e0e1e4;
 }
-footer > div:last-child {
+.site-footer > div:last-child {
   display: flex;
   gap: 16px;
 }
-footer a {
+.site-footer a {
   color: #6a6c6f;
   text-decoration: none;
 }
@@ -1741,8 +1735,8 @@ footer a {
   display: grid;
   gap: 6px;
   color: #5d5f62;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
 }
 .modal input,
 .modal select,
@@ -1750,11 +1744,12 @@ footer a {
   width: 100%;
   border: 1px solid #e3e4e7;
   border-radius: 5px;
-  padding: 10px;
+  padding: 9px 10px;
   outline: 0;
   color: var(--ink);
   background: white;
-  font-size: 12px;
+  font-size: 14px;
+  font-weight: 400;
 }
 .modal input:focus,
 .modal select:focus,
@@ -2015,13 +2010,13 @@ footer a {
   .form-row {
     grid-template-columns: 1fr;
   }
-  footer {
+  .site-footer {
     margin: 0 14px;
     padding: 20px 0;
     flex-direction: column;
     gap: 13px;
   }
-  footer > p {
+  .site-footer > p {
     order: 3;
   }
   .notification-popover {

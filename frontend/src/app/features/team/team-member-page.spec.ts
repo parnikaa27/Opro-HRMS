@@ -57,7 +57,6 @@ describe('TeamMemberPage', () => {
     });
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('.back-link')?.getAttribute('href')).toBe('/company');
-    expect(text(root.querySelector('.eyebrow') as HTMLElement)).toBe('PEOPLE');
 
     const picker = root.querySelector('[data-testid=month-picker]') as HTMLSelectElement;
     picker.value = '2026-10';
@@ -67,7 +66,7 @@ describe('TeamMemberPage', () => {
     });
 
     expect(texts(root, 'attendance-row')).toEqual(['Monday 5 Oct, Mon — — — Present']);
-    expect(text(root)).toContain('OCTOBER 2026');
+    expect(picker.value).toBe('2026-10');
   });
 
   it('says so when the person is not on the team', async () => {

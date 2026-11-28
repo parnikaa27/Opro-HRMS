@@ -7,7 +7,7 @@ import { MonthPicker } from '../../shared/ui/month-picker';
 import { StatusPill } from '../../shared/ui/status-pill';
 import { statusToday } from '../../shared/utils/attendance-status';
 import { downloadCsv } from '../../shared/utils/csv';
-import { formatHours, formatMonth, maldivesToday, monthOf } from '../../shared/utils/date-time';
+import { formatHours, maldivesToday, monthOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { summarise } from '../attendance/attendance-summary';
 import { SummaryRow } from '../attendance/summary-row';
@@ -20,7 +20,6 @@ import { TeamApi, ViewScope } from './team-api';
     <div class="page-view">
       <div class="page-title">
         <div>
-          <span class="eyebrow">ATTENDANCE RECORDS</span>
           <h1>{{ scope() === 'company' ? 'Company attendance' : 'Team attendance' }}</h1>
           <p>Days present, late arrivals and hours for {{ scope() === 'company' ? 'everyone at Opro' : 'your team' }}.</p>
         </div>
@@ -34,7 +33,6 @@ import { TeamApi, ViewScope } from './team-api';
         <section class="card full-table">
           <div class="card-heading">
             <div>
-              <span class="eyebrow">{{ monthLabel() }}</span>
               <h2>Attendance log</h2>
             </div>
             <app-month-picker [(month)]="month" [latest]="currentMonth" />
@@ -96,7 +94,6 @@ export class TeamAttendancePage {
   protected readonly currentMonth = monthOf(this.today);
   protected readonly month = signal(this.currentMonth);
   protected readonly isCurrentMonth = computed(() => this.month() === this.currentMonth);
-  protected readonly monthLabel = computed(() => formatMonth(this.month()).toUpperCase());
   protected readonly attendance = inject(TeamApi).attendance(this.month, this.scope);
 
   private readonly days = computed(() => valueOr(this.attendance, []).filter(({ date }) => date <= this.today));

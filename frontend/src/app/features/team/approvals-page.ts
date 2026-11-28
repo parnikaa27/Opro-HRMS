@@ -42,7 +42,6 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
     <div class="page-view">
       <div class="page-title">
         <div>
-          <span class="eyebrow">{{ scope() === 'company' ? 'ACROSS OPRO' : 'TEAM MANAGEMENT' }}</span>
           <h1>Leave requests</h1>
           <p>{{ scope() === 'company' ? 'Every request at Opro. Step in when an HOD is away.' : 'Review leave, punch fixes, home days, comp off, overtime and resignations for your team.' }}</p>
         </div>

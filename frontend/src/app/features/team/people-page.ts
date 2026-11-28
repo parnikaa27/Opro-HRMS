@@ -17,7 +17,6 @@ import { RequestScope, TeamApi, TeamMember } from './team-api';
     <div class="page-view">
       <div class="page-title">
         <div>
-          <span class="eyebrow">DIRECTORY</span>
           <h1>People</h1>
           <p>{{ scope() === 'team' ? 'Your direct reports and where they are today.' : 'Everyone at Opro and where they are today.' }}</p>
         </div>

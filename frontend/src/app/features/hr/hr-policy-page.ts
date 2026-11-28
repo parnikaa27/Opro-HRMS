@@ -25,7 +25,6 @@ type Editing = LeaveType | 'new' | undefined;
     <div class="page-view">
       <div class="page-title">
         <div>
-          <span class="eyebrow">PEOPLE &amp; CULTURE</span>
           <h1>Policies</h1>
           <p>Leave each person gets a year, who approves what, the hours everyone works, the documents Opro keeps, and the rates for flight allowances. To change one person's leave, go to their page.</p>
         </div>

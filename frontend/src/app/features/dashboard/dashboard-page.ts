@@ -51,7 +51,6 @@ const DEFAULT_LINE = 'Your attendance, leave and visa for today.';
           <section class="card recent-section">
             <div class="card-heading">
               <div>
-                <span class="eyebrow">THIS WEEK</span>
                 <h2>Recent attendance</h2>
               </div>
               <a routerLink="/attendance" class="text-link">View report <app-icon name="arrow" [size]="15" /></a>

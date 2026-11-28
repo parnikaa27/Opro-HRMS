@@ -78,7 +78,6 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
       <section class="card requests-section">
         <div class="card-heading">
           <div>
-            <span class="eyebrow">ACTION NEEDED</span>
             <h2>Leave requests</h2>
           </div>
           <a routerLink="/team/approvals" class="text-link">View all <app-icon name="arrow" [size]="15" /></a>
@@ -112,7 +111,6 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
       <section class="card team-section">
         <div class="card-heading">
           <div>
-            <span class="eyebrow">LIVE STATUS</span>
             <h2>Team today</h2>
           </div>
           <span class="live-dot"><i></i> Live</span>
@@ -142,7 +140,6 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
       <section class="card team-attendance">
         <div class="card-heading">
           <div>
-            <span class="eyebrow">THIS MONTH</span>
             <h2>Attendance overview</h2>
           </div>
           <button type="button" class="download-button" (click)="exportReport()" data-testid="export-report"><app-icon name="download" [size]="16" /> Export report</button>
@@ -162,7 +159,6 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
       <section class="card visa-alerts">
         <div class="card-heading">
           <div>
-            <span class="eyebrow">COMPLIANCE</span>
             <h2>Visa alerts</h2>
           </div>
           @if (visaAlerts().length) {

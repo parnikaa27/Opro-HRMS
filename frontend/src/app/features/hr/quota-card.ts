@@ -21,7 +21,6 @@ type Editing = Quota | 'new' | undefined;
     <section class="card full-table" data-testid="quota-card">
       <div class="card-heading">
         <div>
-          <span class="eyebrow">EXPATRIATE QUOTA</span>
           <h2>Quota approvals</h2>
         </div>
         <button type="button" class="primary-button compact" (click)="editing.set('new')" data-testid="add-quota">Add quota</button>

@@ -65,7 +65,6 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
       <section class="card requests-section">
         <div class="card-heading">
           <div>
-            <span class="eyebrow">ACROSS OPRO</span>
             <h2>On leave today</h2>
           </div>
           <a routerLink="/hr/people" class="text-link">People <app-icon name="arrow" [size]="15" /></a>
@@ -88,7 +87,6 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
       <section class="card visa-alerts">
         <div class="card-heading">
           <div>
-            <span class="eyebrow">COMPLIANCE</span>
             <h2>Visa alerts</h2>
           </div>
           @if (visaAlerts().length) {
@@ -114,7 +112,6 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
     <section class="card card-pad hr-confirm">
       <div class="card-heading">
         <div>
-          <span class="eyebrow">COMING UP</span>
           <h2>Holiday dates to confirm</h2>
         </div>
         <a routerLink="/hr/calendar" class="text-link">Holiday calendar <app-icon name="arrow" [size]="15" /></a>

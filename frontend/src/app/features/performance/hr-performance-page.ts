@@ -19,7 +19,6 @@ import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-ap
     <div class="page-view">
       <div class="page-title">
         <div>
-          <span class="eyebrow">PEOPLE &amp; CULTURE</span>
           <h1>Performance</h1>
           <p>People write a plan in five parts, their HOD approves it and then you. HODs appraise their own people; recommendations for promotions and increments land here for you to act on.</p>
         </div>
@@ -31,7 +30,7 @@ import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-ap
       } @else {
         <section class="card card-pad" data-testid="cycle-card">
           <div class="card-heading">
-            <div><span class="eyebrow">APPRAISAL CYCLE</span><h2>{{ cycle()?.name ?? 'None yet' }}</h2></div>
+            <div><h2>{{ cycle()?.name ?? 'No appraisal cycle yet' }}</h2></div>
             @if (cycle() && !cycle()?.closedOn) {
               <app-confirm-button label="Close cycle" [question]="'Close ' + cycle()?.name + '? Appraisals not done stay undone.'" yes="Yes, close it" testId="close-cycle" (confirmed)="close()" />
             }
@@ -47,7 +46,7 @@ import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-ap
           }
         </section>
         <section class="card all-requests" data-testid="plans-for-hr">
-          <div class="card-heading"><div><span class="eyebrow">PLANS</span><h2>Waiting for you</h2></div></div>
+          <div class="card-heading"><div><h2>Plans waiting for you</h2></div></div>
           @for (row of plansForHr(); track row.employeeId) {
             <div class="large-request plan-row" data-testid="plan-for-hr-row">
               <div><strong>{{ row.fullName }}</strong><span>{{ row.department }}</span></div>
@@ -82,7 +81,7 @@ import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-ap
           </section>
         }
         <section class="card all-requests" data-testid="probation-reviews">
-          <div class="card-heading"><div><span class="eyebrow">PROBATION</span><h2>Reviews</h2></div></div>
+          <div class="card-heading"><div><h2>Probation reviews</h2></div></div>
           @for (review of data()?.probationReviews; track review.id) {
             <div class="large-request" data-testid="probation-review">
               <div><strong>{{ review.employeeName }}</strong><span>by {{ review.reviewedByName }}, {{ formatShortDate(review.reviewedOn) }}</span></div>

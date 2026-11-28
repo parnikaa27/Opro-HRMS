@@ -24,7 +24,6 @@ const byDate = <T extends { date: string }>(items: readonly T[]) => [...items].s
     <div class="page-view">
       <div class="page-title">
         <div>
-          <span class="eyebrow">COMPANY CALENDAR</span>
           <h1>Holidays &amp; events</h1>
           <p>Everyone sees these on their calendar. Leave never counts a public holiday.</p>
         </div>
@@ -38,7 +37,7 @@ const byDate = <T extends { date: string }>(items: readonly T[]) => [...items].s
       <div class="employee-grid">
         <section class="card request-history">
           <div class="card-heading">
-            <div><span class="eyebrow">{{ year() }}</span><h2>Public holidays</h2></div>
+            <div><h2>Public holidays in {{ year() }}</h2></div>
             <button type="button" class="primary-button compact" (click)="editing.set({ kind: 'holiday' })" data-testid="add-holiday"><app-icon name="plus" [size]="17" /> Add holiday</button>
           </div>
           @if (holidays.error()) {
@@ -83,7 +82,7 @@ const byDate = <T extends { date: string }>(items: readonly T[]) => [...items].s
 
         <section class="card request-history">
           <div class="card-heading">
-            <div><span class="eyebrow">{{ year() }}</span><h2>Company events</h2></div>
+            <div><h2>Company events in {{ year() }}</h2></div>
             <button type="button" class="secondary-button" (click)="editing.set({ kind: 'event' })" data-testid="add-event">Add event</button>
           </div>
           @for (event of eventList(); track event.id) {

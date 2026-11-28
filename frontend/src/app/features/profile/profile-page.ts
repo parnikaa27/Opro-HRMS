@@ -20,7 +20,6 @@ import { AllowancesCard } from '../allowance/allowances-card';
       <div class="page-view">
         <div class="page-title no-print">
           <div>
-            <span class="eyebrow">YOUR PROFILE</span>
             <h1>Profile</h1>
             <p>Your staff ID and the papers that let you work here.</p>
           </div>
@@ -32,7 +31,6 @@ import { AllowancesCard } from '../allowance/allowances-card';
             <section class="card card-pad print-plain" aria-labelledby="card-heading">
               <div class="card-heading no-print">
                 <div>
-                  <span class="eyebrow">STAFF ID</span>
                   <h2 id="card-heading">Printable ID card</h2>
                 </div>
               </div>
@@ -56,7 +54,6 @@ import { AllowancesCard } from '../allowance/allowances-card';
             <section class="card card-pad">
               <div class="card-heading">
                 <div>
-                  <span class="eyebrow">SOMETHING WRONG?</span>
                   <h2>Update your details</h2>
                 </div>
               </div>

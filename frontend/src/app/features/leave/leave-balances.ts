@@ -30,8 +30,7 @@ const RINGS = 2;
     <section class="card full-table" data-testid="balance-table">
       <div class="card-heading">
         <div>
-          <span class="eyebrow">LEAVE BALANCE</span>
-          <h2>{{ yearLabel() }}</h2>
+          <h2>Leave balance, {{ yearLabel() }}</h2>
         </div>
       </div>
       <div class="table-wrap">

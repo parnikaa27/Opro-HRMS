@@ -27,7 +27,6 @@ interface CalendarCell {
     <div class="page-view">
       <div class="page-title">
         <div>
-          <span class="eyebrow">COMPANY CALENDAR</span>
           <h1>Holidays &amp; events</h1>
           <p>{{ showsTeamLeave() ? 'Public holidays, company dates and who ' + (scope() === 'company' ? 'at Opro' : 'on your team') + ' is away.' : 'Public holidays and company events.' }}</p>
         </div>
@@ -64,7 +63,6 @@ interface CalendarCell {
           <section class="card">
             <div class="card-heading">
               <div>
-                <span class="eyebrow">UPCOMING</span>
                 <h2>Public holidays</h2>
               </div>
             </div>

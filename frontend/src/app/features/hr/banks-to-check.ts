@@ -19,8 +19,7 @@ import { HrApi } from './hr-api';
     <section class="card all-requests" data-testid="banks-to-check">
       <div class="card-heading">
         <div>
-          <span class="eyebrow">BANK DETAILS</span>
-          <h2>To check</h2>
+          <h2>Bank details to check</h2>
         </div>
       </div>
       @if (waiting.error()) {
@@ -52,7 +51,7 @@ import { HrApi } from './hr-api';
 
     <app-dialog heading="Send back" [isOpen]="declining() !== undefined" (isOpenChange)="$event || declining.set(undefined)">
       @if (declining(); as bank) {
-        <app-decline-form eyebrow="BANK DETAILS" [heading]="'Send back ' + firstName(bank) + '’s bank details?'" confirmLabel="Send back" placeholder="The account name doesn't match the bank letter." [name]="bank.employeeName ?? ''" (declined)="sendBack(bank, $event)" (cancelled)="declining.set(undefined)" />
+        <app-decline-form [heading]="'Send back ' + firstName(bank) + '’s bank details?'" confirmLabel="Send back" placeholder="The account name doesn't match the bank letter." [name]="bank.employeeName ?? ''" (declined)="sendBack(bank, $event)" (cancelled)="declining.set(undefined)" />
       }
     </app-dialog>
   `,

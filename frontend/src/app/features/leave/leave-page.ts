@@ -20,7 +20,6 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
     <div class="page-view">
       <div class="page-title">
         <div>
-          <span class="eyebrow">TIME OFF</span>
           <h1>Leave &amp; time off</h1>
           <p>Your balances and every request you’ve made.</p>
         </div>

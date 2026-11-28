@@ -14,7 +14,6 @@ const NONE: ApprovalRules = { punchFixes: false, homeDays: false, compOff: false
     <section class="card card-pad" data-testid="approval-steps-card">
       <div class="card-heading">
         <div>
-          <span class="eyebrow">APPROVALS</span>
           <h2>HR after the HOD</h2>
         </div>
       </div>

@@ -7,7 +7,7 @@ import { maldivesToday, yearOf } from '../../shared/utils/date-time';
   selector: 'app-site-footer',
   imports: [Logo],
   template: `
-    <footer class="no-print">
+    <footer class="site-footer no-print">
       <div>
         <app-logo />
         <span>{{ company.tagline }}</span>

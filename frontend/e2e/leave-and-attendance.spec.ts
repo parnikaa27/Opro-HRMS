@@ -90,7 +90,7 @@ test('attendance can look at last month and export it', async ({ page }) => {
   await expect(picker.locator('option')).toHaveCount(6);
   const lastMonth = (await picker.locator('option').nth(1).textContent())?.trim() ?? '';
   await picker.selectOption({ label: lastMonth });
-  await expect(page.locator('.full-table .eyebrow')).toHaveText(lastMonth.toUpperCase());
+  await expect(picker.locator('option:checked')).toHaveText(lastMonth);
   await expect(page.getByTestId('attendance-row').first()).toBeVisible();
 
   const download = page.waitForEvent('download');

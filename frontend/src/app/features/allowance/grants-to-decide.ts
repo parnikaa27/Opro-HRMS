@@ -16,7 +16,7 @@ import { AllowanceApi, money } from './allowance-api';
   imports: [Avatar, DeclineForm, Dialog, Icon, ListSkeleton, RouterLink],
   template: `
     <section class="card all-requests" data-testid="grants-to-decide">
-      <div class="card-heading"><div><span class="eyebrow">ALLOWANCES</span><h2>One-off grants</h2></div></div>
+      <div class="card-heading"><div><h2>One-off grants</h2></div></div>
       @if (waiting.error()) {
         <p class="attendance-off">Grants didn't load. Refresh the page to try again.</p>
       } @else if (waiting.isLoading() && list().length === 0) {

@@ -17,7 +17,6 @@ import { HrApi } from './hr-api';
     <div class="page-view">
       <div class="page-title">
         <div>
-          <span class="eyebrow">FROM HR</span>
           <h1>Announcements</h1>
           <p>Short notes everyone sees on their overview. A new one also lands in their notifications.</p>
         </div>

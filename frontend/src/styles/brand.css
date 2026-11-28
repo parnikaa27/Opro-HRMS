@@ -22,12 +22,6 @@ h3,
   text-wrap: balance;
 }
 
-/* A small label above a heading says the same thing twice. The heading stays, the label goes. Labels that stand alone
-   (a section inside a card, a table's group) stay. */
-.eyebrow:has(+ h1, + h2, + h3) {
-  display: none;
-}
-
 /* ---- Surfaces ---- */
 .synced {
   border-radius: 999px;
@@ -291,6 +285,77 @@ main > :not(div) > * + .contents > .card:first-child,
     )
     0 0 / 300% 100%;
   animation: shimmer 1.6s linear infinite;
+}
+
+/* ---- The small things that make it feel finished ---- */
+::selection {
+  background: rgba(64, 87, 168, 0.18);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9ccd3 transparent;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: #4057a8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The page you're on gets a short bar on the rail's edge, which grows in as you arrive. */
+.sidebar nav a {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 9px auto 9px -14px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: #4057a8;
+    transform: scaleY(0);
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  &.active::before {
+    transform: scaleY(1);
+  }
+}
+
+/* Rows in a list answer the pointer, so it's clear which one a button belongs to. */
+.request-item,
+.large-request,
+.history-row,
+.team-list > div,
+.visa-alert,
+.document-list > div {
+  transition: background-color 0.12s;
+}
+
+.large-request:hover,
+.history-row:hover,
+.document-list > div:hover {
+  background: var(--color-canvas);
+  box-shadow:
+    -12px 0 0 var(--color-canvas),
+    12px 0 0 var(--color-canvas);
+}
+
+/* Tabs sit a line below the card's title, not against it. */
+.card-heading + .request-tabs {
+  margin-top: 12px;
+}
+
+/* A list that changes (another tab, another month) fades in instead of snapping. */
+.request-tabs ~ *,
+.calendar-days {
+  animation: fade-in 0.22s ease-out;
 }
 
 /* ---- Buttons and rows ---- */

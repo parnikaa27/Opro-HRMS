@@ -6,7 +6,7 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { MonthPicker } from '../../shared/ui/month-picker';
 import { SuccessState } from '../../shared/ui/success-state';
 import { downloadCsv } from '../../shared/utils/csv';
-import { formatMonth, maldivesToday, monthOf } from '../../shared/utils/date-time';
+import { maldivesToday, monthOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { AttendanceApi } from './attendance-api';
 import { toAttendanceRow } from './attendance-rows';
@@ -24,7 +24,6 @@ import { SummaryRow } from './summary-row';
     <div class="page-view">
       <div class="page-title">
         <div>
-          <span class="eyebrow">ATTENDANCE RECORDS</span>
           <h1>My attendance</h1>
           <p>Your punches and hours, month by month.</p>
         </div>
@@ -44,7 +43,6 @@ import { SummaryRow } from './summary-row';
         <section class="card full-table">
           <div class="card-heading">
             <div>
-              <span class="eyebrow">{{ monthLabel() }}</span>
               <h2>Attendance log</h2>
             </div>
             <app-month-picker [(month)]="month" [latest]="currentMonth" />
@@ -85,7 +83,6 @@ export class AttendancePage {
   protected readonly today = maldivesToday();
   protected readonly currentMonth = monthOf(this.today);
   protected readonly month = signal(this.currentMonth);
-  protected readonly monthLabel = computed(() => formatMonth(this.month()).toUpperCase());
   private readonly overtime = this.api.overtime();
   protected readonly monthOvertime = computed(() => valueOr(this.overtime, []).filter(({ date }) => date.startsWith(this.month())));
 

@@ -37,8 +37,7 @@ interface Row {
     <section class="card all-requests" data-testid="approvals-to-decide">
       <div class="card-heading">
         <div>
-          <span class="eyebrow">AFTER THE HOD</span>
-          <h2>Approvals</h2>
+          <h2>Approvals after the HOD</h2>
         </div>
       </div>
       @if (waiting.error()) {
@@ -70,7 +69,7 @@ interface Row {
 
     <app-dialog heading="Decline request" [isOpen]="declining() !== undefined" (isOpenChange)="$event || declining.set(undefined)">
       @if (declining(); as row) {
-        <app-decline-form eyebrow="PEOPLE & CULTURE" placeholder="Two people in the team are already off that week." [name]="row.employeeName" (declined)="decline(row, $event)" (cancelled)="declining.set(undefined)" />
+        <app-decline-form placeholder="Two people in the team are already off that week." [name]="row.employeeName" (declined)="decline(row, $event)" (cancelled)="declining.set(undefined)" />
       }
     </app-dialog>
   `,

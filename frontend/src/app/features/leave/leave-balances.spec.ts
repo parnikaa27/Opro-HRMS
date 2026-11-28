@@ -50,6 +50,6 @@ describe('LeaveBalances', () => {
   it('names the leave year from their joining date', async () => {
     const root = await render('2023-12-20');
 
-    expect(text(root.querySelector('[data-testid=balance-table] h2') as HTMLElement)).toBe('20 Dec 2025 to 19 Dec 2026');
+    expect(text(root.querySelector('[data-testid=balance-table] h2') as HTMLElement)).toBe('Leave balance, 20 Dec 2025 to 19 Dec 2026');
   });
 });

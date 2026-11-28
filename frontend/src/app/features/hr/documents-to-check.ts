@@ -20,8 +20,7 @@ import { HrApi } from './hr-api';
     <section class="card all-requests" data-testid="documents-to-check">
       <div class="card-heading">
         <div>
-          <span class="eyebrow">DOCUMENTS</span>
-          <h2>To check</h2>
+          <h2>Documents to check</h2>
         </div>
       </div>
       @if (waiting.error()) {
@@ -56,7 +55,7 @@ import { HrApi } from './hr-api';
 
     <app-dialog heading="Send back" [isOpen]="declining() !== undefined" (isOpenChange)="$event || declining.set(undefined)">
       @if (declining(); as document) {
-        <app-decline-form eyebrow="DOCUMENTS" [heading]="'Send back ' + firstName(document) + '’s ' + document.name.toLowerCase() + '?'" confirmLabel="Send back" placeholder="The photo page is cut off. Could you scan it again?" [name]="document.employeeName ?? ''" (declined)="sendBack(document, $event)" (cancelled)="declining.set(undefined)" />
+        <app-decline-form [heading]="'Send back ' + firstName(document) + '’s ' + document.name.toLowerCase() + '?'" confirmLabel="Send back" placeholder="The photo page is cut off. Could you scan it again?" [name]="document.employeeName ?? ''" (declined)="sendBack(document, $event)" (cancelled)="declining.set(undefined)" />
       }
     </app-dialog>
   `,
