@@ -35,16 +35,11 @@ h3,
 }
 
 /* ---- Surfaces ---- */
-.synced {
-  border-radius: 999px;
-}
-
 .visa-icon,
 .approval-icon,
 .leave-type-icon,
 .doc-icon,
-.policy-icon,
-.special-icon {
+.policy-icon {
   border-radius: 6px;
 }
 
