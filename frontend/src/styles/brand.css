@@ -83,6 +83,17 @@ main > :not(div) > * + .contents > .card:first-child,
   height: 24px;
 }
 
+/* The printable ID card is a picture of a printed card, so it stays white with dark ink in dark mode too. */
+.id-side {
+  color-scheme: light;
+  --color-card: #ffffff;
+  --color-ink: #222837;
+  --color-soft: #626467;
+  --color-line: #e1e2e5;
+  --color-coral: #b8442f;
+  --color-coral-soft: #fff0ed;
+}
+
 /* The staff card carries the depth lines of a nautical chart, faintly. It is the one dark surface in the portal. */
 .id-card {
   isolation: isolate;
@@ -348,10 +359,10 @@ input[type='radio'] {
   accent-color: #4057a8;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+/* The search boxes hide the field's own outline, so the box around it shows where the keyboard is. */
+.header-search:focus-within {
+  border-color: #4057a8;
+  box-shadow: 0 0 0 3px rgba(64, 87, 168, 0.16);
 }
 
 /* The page you're on gets a short bar on the rail's edge, which grows in as you arrive. */

@@ -673,6 +673,7 @@ The full, generated reference is Swagger UI at `http://localhost:8080/swagger-ui
 - The e2e journeys run against the mock and against Spring on a throwaway database. A difference between them is a bug in the mock.
 - `e2e/design.spec.ts` opens every page for every role at 375, 768, 900, 1024 and 1280 px and fails on a browser error, anything wider than the screen, or two cards without the design's gap. Add a new route to its list.
 - The same spec holds every answer back and opens each page while it loads: an empty state (`attendance-off`) or a figure not marked `is-loading` fails it. A page says "nobody" or shows a zero only once the server has said so.
+- It also fails every answer and opens each page: a note may only say that something didn't load, and no figure may show. A failed overview hides its figure strip and says what didn't load.
 - A submit button carries `aria-busy` while its form saves, which swaps its words for a spinner (`brand.css`). Add it to any new submit button.
 - `e2e/visual.spec.ts` compares pictures of the main screens with saved ones. It runs on its own (`npm run test:visual`), with the mock's clock pinned.
 - GitHub Actions (`.github/workflows/ci.yml`) runs the backend build, the frontend checks and both e2e runs on every pull request and push to `main`.

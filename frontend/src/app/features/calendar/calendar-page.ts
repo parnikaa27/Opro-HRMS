@@ -81,6 +81,8 @@ interface CalendarCell {
             } @empty {
               @if (isUpcomingLoading()) {
                 <app-list-skeleton />
+              } @else if (hasUpcomingFailed()) {
+                <p class="attendance-off" role="alert">The holiday calendar didn't load. Refresh the page to try again.</p>
               } @else {
                 <p class="attendance-off">No more holidays on the calendar yet.</p>
               }
@@ -149,6 +151,7 @@ export class CalendarPage {
       .slice(0, UPCOMING_COUNT),
   );
 
+  protected readonly hasUpcomingFailed = computed(() => !!this.thisYearHolidays.error() || !!this.nextYearHolidays.error());
   protected readonly isUpcomingLoading = computed(() => this.thisYearHolidays.isLoading() && this.upcoming().length === 0);
 
   protected readonly company = COMPANY;

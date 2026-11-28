@@ -148,6 +148,40 @@ for (const { role, id, routes } of ROLES) {
   });
 }
 
+for (const { role, id, routes } of ROLES) {
+  test(`when the server fails, every page ${role} opens says so, with no "nothing here" and no zeros`, async ({ page }) => {
+    test.slow();
+    await signInAs(page, id);
+    await page.route('**/api/**', async (route) => {
+      if (/\/api\/(me|session)/.test(route.request().url())) {
+        await route.continue();
+      } else {
+        await route.fulfill({ status: 500, contentType: 'application/json', body: '{"message":"Something broke"}' });
+      }
+    });
+
+    for (const route of routes) {
+      await page.goto(route);
+      await expect(page.getByTestId('boot-splash')).toHaveCount(0);
+      await expect(page.getByRole('main')).toBeVisible();
+      await expect(page.getByTestId('list-loading')).toHaveCount(0);
+
+      // With nothing from the server, a note may only say that something didn't load, and no figure has anything to show.
+      const shown = await page.evaluate(() => ({
+        claims: [...document.querySelectorAll('main .attendance-off')]
+          .filter((note) => note.getClientRects().length > 0 && !/didn.t load/.test(note.textContent ?? ''))
+          .map((note) => note.textContent?.trim()),
+        figures: [...document.querySelectorAll('main :is([data-testid^=stat-], [data-testid^=metric-], [data-testid=days-available])')]
+          .filter((figure) => figure.getClientRects().length > 0 && !figure.closest('.is-loading'))
+          .map((figure) => `${figure.getAttribute('data-testid')}: ${figure.textContent?.trim()}`),
+      }));
+      expect.soft(shown.claims, `${route} makes a claim the server never backed`).toEqual([]);
+      expect.soft(shown.figures, `${route} shows figures the server never sent`).toEqual([]);
+    }
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+  });
+}
+
 test('the sign in page shows the logo, fits a phone and logs no errors', async ({ page }) => {
   const errors = collectErrors(page);
   await page.setViewportSize({ width: 375, height: 812 });

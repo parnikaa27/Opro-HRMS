@@ -105,6 +105,8 @@ const byDate = <T extends { date: string }>(items: readonly T[]) => [...items].s
           } @empty {
             @if (isEventsLoading()) {
               <app-list-skeleton />
+            } @else if (events.error()) {
+              <p class="attendance-off" role="alert">Events didn't load. Refresh the page to try again.</p>
             } @else {
               <p class="attendance-off">No company events in {{ year() }}.</p>
             }
@@ -132,7 +134,7 @@ export class HrCalendarPage {
 
   protected readonly year = signal(yearOf(maldivesToday()));
   protected readonly holidays = this.api.forYear(() => String(this.year()));
-  private readonly events = this.api.eventsForYear(() => String(this.year()));
+  protected readonly events = this.api.eventsForYear(() => String(this.year()));
   protected readonly rows = new DecisionState();
   protected readonly editing = signal<Editing | undefined>(undefined);
   protected readonly isStarting = signal(false);

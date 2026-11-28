@@ -41,7 +41,7 @@ import { RequestScope, TeamApi, TeamMember } from './team-api';
         </p>
       }
       @if (members().error()) {
-        <p class="attendance-off">Your team didn't load. Refresh the page to try again.</p>
+        <p class="attendance-off" role="alert">{{ scope() === 'team' ? 'Your team' : 'People' }} didn't load. Refresh the page to try again.</p>
       } @else if (members().isLoading() && list().length === 0) {
         <app-list-skeleton [count]="4" />
       } @else {

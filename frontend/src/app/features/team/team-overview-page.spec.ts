@@ -2,7 +2,7 @@ import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Session } from '../../core/session';
 import { AttendanceDay } from '../../models/attendance';
-import { click, employee, fill, manager, NOW, respond, setupHttp, settle, text, texts, TODAY } from '../../../testing/fixtures';
+import { click, employee, fail, fill, manager, NOW, respond, setupHttp, settle, text, texts, TODAY } from '../../../testing/fixtures';
 import { TeamOverviewPage } from './team-overview-page';
 
 const today = (status: AttendanceDay['status'], first?: string): AttendanceDay => ({
@@ -68,6 +68,18 @@ describe('TeamOverviewPage', () => {
 
     expect(root.querySelector('.manager-stats')?.getAttribute('aria-busy')).toBe('false');
     expect(root.querySelector('[data-testid=list-loading]')).toBeNull();
+  });
+
+  it('says the team didn’t load when the server fails, with no zeros and no "nobody"', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const fixture = TestBed.createComponent(TeamOverviewPage);
+    await fail(http, '/api/team');
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('Your team didn’t load. Refresh the page to try again.');
+    expect(root.querySelector('.manager-stats')).toBeNull();
+    expect(text(root)).not.toContain('Nobody reports to you yet.');
+    expect(text(root)).toContain('Your team didn\'t load. Refresh the page to try again.');
   });
 
   it('greets the manager and sums up the team', async () => {

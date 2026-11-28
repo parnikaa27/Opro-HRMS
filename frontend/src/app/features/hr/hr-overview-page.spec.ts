@@ -1,7 +1,7 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Session } from '../../core/session';
-import { employee, NOW, respond, setupHttp, text, texts } from '../../../testing/fixtures';
+import { employee, fail, NOW, respond, setupHttp, text, texts } from '../../../testing/fixtures';
 import { HrOverviewPage } from './hr-overview-page';
 import { PEOPLE } from './hr-pages.fixtures';
 
@@ -46,6 +46,17 @@ describe('HrOverviewPage', () => {
     await respond(http, { '/api/hr/employees': PEOPLE });
 
     expect(root.querySelector('.manager-stats')?.getAttribute('aria-busy')).toBe('false');
+  });
+
+  it('says people didn’t load when the server fails, with no zeros and no "nobody"', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const fixture = TestBed.createComponent(HrOverviewPage);
+    await fail(http, '/api/hr/employees');
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('People didn’t load. Refresh the page to try again.');
+    expect(root.querySelector('.manager-stats')).toBeNull();
+    expect(text(root)).not.toContain("Nobody's on leave today.");
   });
 
   it('greets HR with the company at a glance', async () => {

@@ -27,36 +27,39 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
   template: `
     <app-welcome-banner [dateLabel]="dateLabel" [heading]="greeting + ', ' + firstName() + '.'" [line]="line()" />
 
-    <div class="manager-stats" [class.is-loading]="isLoading()" [attr.aria-busy]="isLoading()">
-      <a class="stat-card" routerLink="/hr/people">
-        <div>
-          <span>PEOPLE</span>
-          <strong data-testid="stat-people">{{ people().length }}</strong>
-          <small>{{ inToday() }} in today</small>
-        </div>
-      </a>
-      <a class="stat-card" routerLink="/hr/people">
-        <div>
-          <span>ON LEAVE TODAY</span>
-          <strong data-testid="stat-on-leave">{{ onLeave().length }}</strong>
-          <small>Approved by their HODs</small>
-        </div>
-      </a>
-      <a class="stat-card" routerLink="/hr/visas">
-        <div>
-          <span>VISAS TO ACT ON</span>
-          <strong data-testid="stat-visas">{{ visaAlerts().length }}</strong>
-          <small>Expiring or expired</small>
-        </div>
-      </a>
-      <a class="stat-card" routerLink="/hr/inbox">
-        <div>
-          <span>INBOX</span>
-          <strong data-testid="stat-inbox">{{ inbox.count() }}</strong>
-          <small>Waiting for you</small>
-        </div>
-      </a>
-    </div>
+    <!-- Figures the server never sent would only be zeros, so the strip stays away when people didn't load. -->
+    @if (!hasFailed()) {
+      <div class="manager-stats" [class.is-loading]="isLoading()" [attr.aria-busy]="isLoading()">
+        <a class="stat-card" routerLink="/hr/people">
+          <div>
+            <span>PEOPLE</span>
+            <strong data-testid="stat-people">{{ people().length }}</strong>
+            <small>{{ inToday() }} in today</small>
+          </div>
+        </a>
+        <a class="stat-card" routerLink="/hr/people">
+          <div>
+            <span>ON LEAVE TODAY</span>
+            <strong data-testid="stat-on-leave">{{ onLeave().length }}</strong>
+            <small>Approved by their HODs</small>
+          </div>
+        </a>
+        <a class="stat-card" routerLink="/hr/visas">
+          <div>
+            <span>VISAS TO ACT ON</span>
+            <strong data-testid="stat-visas">{{ visaAlerts().length }}</strong>
+            <small>Expiring or expired</small>
+          </div>
+        </a>
+        <a class="stat-card" routerLink="/hr/inbox">
+          <div>
+            <span>INBOX</span>
+            <strong data-testid="stat-inbox">{{ inbox.count() }}</strong>
+            <small>Waiting for you</small>
+          </div>
+        </a>
+      </div>
+    }
 
     <div class="manager-grid">
       <section class="card requests-section">
@@ -78,6 +81,8 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
           } @empty {
             @if (isLoading()) {
               <app-list-skeleton />
+            } @else if (hasFailed()) {
+              <p class="attendance-off" role="alert">People didn't load. Refresh the page to try again.</p>
             } @else {
               <p class="attendance-off">Nobody's on leave today.</p>
             }
@@ -106,6 +111,8 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
         } @empty {
           @if (isLoading()) {
             <app-list-skeleton />
+          } @else if (hasFailed()) {
+            <p class="attendance-off" role="alert">People didn't load. Refresh the page to try again.</p>
           } @else {
             <p class="attendance-off">Every visa and passport is in date.</p>
           }
@@ -134,6 +141,8 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
       } @empty {
         @if (isCalendarLoading()) {
           <app-list-skeleton />
+        } @else if (hasCalendarFailed()) {
+          <p class="attendance-off" role="alert">The holiday calendar didn't load. Refresh the page to try again.</p>
         } @else {
           <p class="attendance-off">No tentative holidays in the next two months.</p>
         }
@@ -163,9 +172,11 @@ export class HrOverviewPage {
   protected readonly people = computed(() => valueOr(this.everyone, []));
   // While the first answer is on its way the page shows placeholders, never "nobody" or a row of zeros.
   protected readonly isLoading = computed(() => this.everyone.isLoading() && this.people().length === 0);
+  protected readonly hasFailed = computed(() => !!this.everyone.error());
+  protected readonly hasCalendarFailed = computed(() => !!this.thisYear.error() || !!this.nextYear.error());
   protected readonly isCalendarLoading = computed(() => this.thisYear.isLoading() && valueOr(this.thisYear, []).length === 0);
   protected readonly inToday = computed(() => this.people().filter(({ today }) => today && IN_OFFICE.includes(today.status)).length);
-  protected readonly line = computed(() => (this.isLoading() ? 'Checking who’s in today.' : `${plural(this.people().length, 'person', 'people')} at Opro. ${this.inToday()} in today.`));
+  protected readonly line = computed(() => (this.isLoading() ? 'Checking who’s in today.' : this.hasFailed() ? 'People didn’t load. Refresh the page to try again.' : `${plural(this.people().length, 'person', 'people')} at Opro. ${this.inToday()} in today.`));
   protected readonly onLeave = computed(() => this.people().filter(({ today }) => today?.status === 'on-leave'));
   protected readonly inbox = inboxCount();
   protected readonly visaAlerts = computed(() => visaAlertsFor(this.people(), this.today));

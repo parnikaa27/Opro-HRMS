@@ -7,7 +7,7 @@ const SOURCES = ['src/styles/portal.css', 'src/styles/brand.css', 'src/styles.cs
 const OUTPUT = 'src/styles/dark.css';
 
 // Pieces that are dark or coloured on purpose (the staff card, the sign in picture, main buttons, count badges) stay as they are.
-const KEEP = /aria-busy|::selection|\.sidebar nav a::before|checkbox|\.logo-wrap|\.login-art|\.id-card|\.id-top|\.id-profile|\.portrait-|\.id-details|\.id-footer|\.primary-button|\.approve\b|\.success-state > div|\.today span|\.sidebar nav a b|\.route-progress|backdrop/;
+const KEEP = /\.id-side|focus-within|aria-busy|::selection|\.sidebar nav a::before|checkbox|\.logo-wrap|\.login-art|\.id-card|\.id-top|\.id-profile|\.portrait-|\.id-details|\.id-footer|\.primary-button|\.approve\b|\.success-state > div|\.today span|\.sidebar nav a b|\.route-progress|backdrop/;
 
 // The dark surfaces, as OKLCH lightness: page, then cards a step above it, then lines a step above that.
 const PAGE = 0.19;

@@ -40,36 +40,39 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
   template: `
     <app-welcome-banner [dateLabel]="dateLabel" [heading]="greeting + ', ' + firstName() + '.'" [line]="line()" />
 
-    <div class="manager-stats" [class.is-loading]="isTeamLoading()" [attr.aria-busy]="isTeamLoading()">
-      <div class="stat-card">
-        <div>
-          <span>TEAM MEMBERS</span>
-          <strong data-testid="stat-members">{{ members().length }}</strong>
-          <small>{{ checkedIn() }} checked in</small>
+    <!-- Figures the server never sent would only be zeros, so the strip stays away when the team didn't load. -->
+    @if (!hasTeamFailed()) {
+      <div class="manager-stats" [class.is-loading]="isTeamLoading()" [attr.aria-busy]="isTeamLoading()">
+        <div class="stat-card">
+          <div>
+            <span>TEAM MEMBERS</span>
+            <strong data-testid="stat-members">{{ members().length }}</strong>
+            <small>{{ checkedIn() }} checked in</small>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <span>PENDING REQUESTS</span>
+            <strong data-testid="stat-pending">{{ pendingCount() }}</strong>
+            <small>{{ pendingCount() ? 'Needs your review' : 'All caught up' }}</small>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <span>AVG. ATTENDANCE</span>
+            <strong data-testid="stat-attendance">{{ thisMonthPercent() }}%</strong>
+            <small>{{ changeLabel() }}</small>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <span>OUT OF OFFICE</span>
+            <strong data-testid="stat-away">{{ awayCount() }}</strong>
+            <small>Today</small>
+          </div>
         </div>
       </div>
-      <div class="stat-card">
-        <div>
-          <span>PENDING REQUESTS</span>
-          <strong data-testid="stat-pending">{{ pendingCount() }}</strong>
-          <small>{{ pendingCount() ? 'Needs your review' : 'All caught up' }}</small>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div>
-          <span>AVG. ATTENDANCE</span>
-          <strong data-testid="stat-attendance">{{ thisMonthPercent() }}%</strong>
-          <small>{{ changeLabel() }}</small>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div>
-          <span>OUT OF OFFICE</span>
-          <strong data-testid="stat-away">{{ awayCount() }}</strong>
-          <small>Today</small>
-        </div>
-      </div>
-    </div>
+    }
 
     <div class="manager-grid">
       <section class="card requests-section">
@@ -102,6 +105,8 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
           } @empty {
             @if (isLeaveLoading()) {
               <app-list-skeleton />
+            } @else if (hasLeaveFailed()) {
+              <p class="attendance-off" role="alert">Requests didn't load. Refresh the page to try again.</p>
             } @else {
               <p class="attendance-off">Nothing waiting for you.</p>
             }
@@ -132,6 +137,8 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
           } @empty {
             @if (isTeamLoading()) {
               <app-list-skeleton />
+            } @else if (hasTeamFailed()) {
+              <p class="attendance-off" role="alert">Your team didn't load. Refresh the page to try again.</p>
             } @else {
               <p class="attendance-off">Nobody reports to you yet.</p>
             }
@@ -182,6 +189,8 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
         } @empty {
           @if (isTeamLoading()) {
             <app-list-skeleton />
+          } @else if (hasTeamFailed()) {
+            <p class="attendance-off" role="alert">Your team didn't load. Refresh the page to try again.</p>
           } @else {
             <p class="attendance-off">No visas or passports need attention.</p>
           }
@@ -220,6 +229,8 @@ export class TeamOverviewPage {
 
   // While the first answer is on its way the page shows placeholders, never "nobody" or a row of zeros.
   protected readonly isTeamLoading = computed(() => this.team.isLoading() && valueOr(this.team, []).length === 0);
+  protected readonly hasTeamFailed = computed(() => !!this.team.error());
+  protected readonly hasLeaveFailed = computed(() => !!this.pendingLeave.error());
   protected readonly isLeaveLoading = computed(() => this.pendingLeave.isLoading() && valueOr(this.pendingLeave, []).length === 0);
 
   protected readonly members = computed(() => [...valueOr(this.team, [])].sort((first, second) => first.fullName.localeCompare(second.fullName)));
@@ -228,6 +239,9 @@ export class TeamOverviewPage {
   protected readonly line = computed(() => {
     if (this.isTeamLoading()) {
       return 'Checking who’s in today.';
+    }
+    if (this.hasTeamFailed()) {
+      return 'Your team didn’t load. Refresh the page to try again.';
     }
     const total = this.members().length;
     if (total > 0 && this.members().every((member) => OFF.includes(statusOf(member)))) {
