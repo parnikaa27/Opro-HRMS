@@ -7,11 +7,11 @@ import { AttendanceSummary } from './attendance-summary';
 @Component({
   selector: 'app-summary-row',
   template: `
-    <div class="summary-row">
+    <div class="summary-row" [class.is-loading]="isLoading()" [attr.aria-busy]="isLoading()">
       <div class="card metric">
         <span>Days present</span>
         <strong data-testid="metric-present">{{ summary().present }} <small>/ {{ summary().workingDays }}</small></strong>
-        <p><i></i> {{ summary().attendancePercent }}% attendance</p>
+        <p>{{ summary().attendancePercent }}% attendance</p>
       </div>
       <div class="card metric">
         <span>Total work hours</span>
@@ -35,6 +35,8 @@ import { AttendanceSummary } from './attendance-summary';
 })
 export class SummaryRow {
   readonly summary = input.required<AttendanceSummary>();
+  // True while the first answer is on its way, so the figures show as placeholders and not as zeros.
+  readonly isLoading = input(false);
   // Someone's own overtime that month, with where each day stands. Left out, the card shows what the punches say.
   readonly overtimeClaims = input<readonly OvertimeClaim[]>();
 

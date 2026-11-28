@@ -274,7 +274,19 @@ main > :not(div) > * + .contents > .card:first-child,
   }
 }
 
+/* Figures still on their way show as the same placeholder, never as a zero that isn't true. */
+.is-loading :is(strong, small, p) {
+  width: fit-content;
+  min-width: 3ch;
+  color: transparent;
+}
+
+.is-loading strong small {
+  visibility: hidden;
+}
+
 /* Placeholder lines with a slow sweep of light. */
+.is-loading :is(strong, small, p),
 .skeleton-line {
   border-radius: 4px;
   background: linear-gradient(
@@ -356,6 +368,27 @@ input[type='radio'] {
 .request-tabs ~ *,
 .calendar-days {
   animation: fade-in 0.22s ease-out;
+}
+
+/* Field labels inside cards read as words, not as shouting. The markup writes some in capitals; table headers keep theirs. */
+.punch-timeline span,
+.stat-card span,
+.large-request small {
+  text-transform: lowercase;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+/* The leave button sits on the card's bottom edge, level with the card beside it. */
+.balance-card {
+  display: flex;
+  flex-direction: column;
+
+  .primary-button {
+    margin-top: auto;
+  }
 }
 
 /* ---- Buttons and rows ---- */

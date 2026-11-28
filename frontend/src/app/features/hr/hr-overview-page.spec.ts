@@ -33,6 +33,21 @@ describe('HrOverviewPage', () => {
     return fixture.nativeElement as HTMLElement;
   };
 
+  it('shows placeholders while everyone loads, never "nobody" or a row of zeros', async () => {
+    const fixture = TestBed.createComponent(HrOverviewPage);
+    TestBed.tick();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('Checking who’s in today.');
+    expect(root.querySelector('.manager-stats')?.getAttribute('aria-busy')).toBe('true');
+    expect(text(root)).not.toContain("Nobody's on leave today.");
+
+    await respond(http, { '/api/hr/employees': PEOPLE });
+
+    expect(root.querySelector('.manager-stats')?.getAttribute('aria-busy')).toBe('false');
+  });
+
   it('greets HR with the company at a glance', async () => {
     const root = await render();
 

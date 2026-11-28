@@ -233,7 +233,7 @@ export class ApprovalsPage {
   });
 
   protected readonly emptyText: Record<Tab, string> = {
-    pending: 'Nothing waiting for you. Enjoy the quiet.',
+    pending: 'Nothing waiting for you.',
     fixes: 'No punch fixes waiting for you.',
     home: 'Nobody is waiting for a home working decision.',
     'comp-off': 'Nobody worked a day off that needs compensatory off.',

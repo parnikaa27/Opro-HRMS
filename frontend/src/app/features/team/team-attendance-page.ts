@@ -29,7 +29,7 @@ import { TeamApi, ViewScope } from './team-api';
       @if (attendance.error()) {
         <p class="attendance-off">Attendance didn't load. Refresh the page to try again.</p>
       } @else {
-        <app-summary-row [summary]="teamSummary()" />
+        <app-summary-row [summary]="teamSummary()" [isLoading]="attendance.isLoading() && rows().length === 0" />
         <section class="card full-table">
           <div class="card-heading">
             <div>

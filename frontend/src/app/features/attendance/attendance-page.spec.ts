@@ -65,6 +65,15 @@ describe('AttendancePage', () => {
     expect(http.match('/api/attendance?month=2026-11')).toHaveLength(1);
   });
 
+  it('shows the figures as placeholders until the month arrives', async () => {
+    const fixture = TestBed.createComponent(AttendancePage);
+    TestBed.tick();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(root.querySelector('.summary-row')?.getAttribute('aria-busy')).toBe('true');
+  });
+
   it('sums up the month so far and lists working days, newest first', async () => {
     const root = (await render()).nativeElement as HTMLElement;
 

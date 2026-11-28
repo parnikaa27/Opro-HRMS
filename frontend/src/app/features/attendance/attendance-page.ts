@@ -39,7 +39,7 @@ import { SummaryRow } from './summary-row';
       @if (attendance.error()) {
         <p class="attendance-off">This month's attendance didn't load. Refresh the page to try again.</p>
       } @else {
-        <app-summary-row [summary]="summary()" [overtimeClaims]="monthOvertime()" />
+        <app-summary-row [summary]="summary()" [overtimeClaims]="monthOvertime()" [isLoading]="attendance.isLoading() && rows().length === 0" />
         <section class="card full-table">
           <div class="card-heading">
             <div>

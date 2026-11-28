@@ -7,6 +7,7 @@ import { LeaveRequest } from '../../models/leave';
 import { Avatar } from '../../shared/ui/avatar';
 import { Dialog } from '../../shared/ui/dialog';
 import { Icon } from '../../shared/ui/icon';
+import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { StatusPill } from '../../shared/ui/status-pill';
 import { WelcomeBanner } from '../../shared/ui/welcome-banner';
 import { statusToday } from '../../shared/utils/attendance-status';
@@ -35,21 +36,19 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
 
 @Component({
   selector: 'app-team-overview-page',
-  imports: [Avatar, DeclineForm, Dialog, Icon, RouterLink, StatusPill, TeamOnboardingCard, WelcomeBanner],
+  imports: [Avatar, DeclineForm, Dialog, Icon, ListSkeleton, RouterLink, StatusPill, TeamOnboardingCard, WelcomeBanner],
   template: `
     <app-welcome-banner [dateLabel]="dateLabel" [heading]="greeting + ', ' + firstName() + '.'" [line]="line()" />
 
-    <div class="manager-stats">
+    <div class="manager-stats" [class.is-loading]="isTeamLoading()" [attr.aria-busy]="isTeamLoading()">
       <div class="stat-card">
-        <div class="stat-icon aqua"><app-icon name="users" /></div>
         <div>
           <span>TEAM MEMBERS</span>
           <strong data-testid="stat-members">{{ members().length }}</strong>
-          <small><i></i> {{ checkedIn() }} checked in</small>
+          <small>{{ checkedIn() }} checked in</small>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon amber"><app-icon name="clock" /></div>
         <div>
           <span>PENDING REQUESTS</span>
           <strong data-testid="stat-pending">{{ pendingCount() }}</strong>
@@ -57,15 +56,13 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon violet"><app-icon name="fingerprint" /></div>
         <div>
           <span>AVG. ATTENDANCE</span>
           <strong data-testid="stat-attendance">{{ thisMonthPercent() }}%</strong>
-          <small><i></i> {{ changeLabel() }}</small>
+          <small>{{ changeLabel() }}</small>
         </div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon coral"><app-icon name="plane" /></div>
         <div>
           <span>OUT OF OFFICE</span>
           <strong data-testid="stat-away">{{ awayCount() }}</strong>
@@ -103,7 +100,11 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
               <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>
             }
           } @empty {
-            <p class="attendance-off">Nothing waiting for you. Enjoy the quiet.</p>
+            @if (isLeaveLoading()) {
+              <app-list-skeleton />
+            } @else {
+              <p class="attendance-off">Nothing waiting for you.</p>
+            }
           }
         </div>
       </section>
@@ -129,7 +130,11 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
               </div>
             </div>
           } @empty {
-            <p class="attendance-off">Nobody reports to you yet.</p>
+            @if (isTeamLoading()) {
+              <app-list-skeleton />
+            } @else {
+              <p class="attendance-off">Nobody reports to you yet.</p>
+            }
           }
         </div>
         <a routerLink="/team/people" class="secondary-button">View all team members</a>
@@ -175,7 +180,11 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
             <b>{{ alert.days }}</b>
           </div>
         } @empty {
-          <p class="attendance-off">No visas or passports need attention.</p>
+          @if (isTeamLoading()) {
+            <app-list-skeleton />
+          } @else {
+            <p class="attendance-off">No visas or passports need attention.</p>
+          }
         }
         <a routerLink="/team/people" class="text-link">View visa records <app-icon name="arrow" [size]="15" /></a>
       </section>
@@ -209,10 +218,17 @@ export class TeamOverviewPage {
   protected readonly dateLabel = formatBannerDate(this.today);
   protected readonly firstName = computed(() => this.session.user()?.fullName.split(' ')[0] ?? '');
 
+  // While the first answer is on its way the page shows placeholders, never "nobody" or a row of zeros.
+  protected readonly isTeamLoading = computed(() => this.team.isLoading() && valueOr(this.team, []).length === 0);
+  protected readonly isLeaveLoading = computed(() => this.pendingLeave.isLoading() && valueOr(this.pendingLeave, []).length === 0);
+
   protected readonly members = computed(() => [...valueOr(this.team, [])].sort((first, second) => first.fullName.localeCompare(second.fullName)));
   protected readonly checkedIn = computed(() => this.members().filter((member) => IN_OFFICE.includes(statusOf(member))).length);
   protected readonly awayCount = computed(() => this.members().filter((member) => statusOf(member) === 'on-leave').length);
   protected readonly line = computed(() => {
+    if (this.isTeamLoading()) {
+      return 'Checking who’s in today.';
+    }
     const total = this.members().length;
     if (total > 0 && this.members().every((member) => OFF.includes(statusOf(member)))) {
       return 'Nobody’s expected in today.';

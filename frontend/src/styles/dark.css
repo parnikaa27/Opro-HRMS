@@ -439,6 +439,7 @@
 :root[data-theme='dark'] .login-foot {
   color: #bdbfc2;
 }
+:root[data-theme='dark'] .is-loading :is(strong, small, p),
 :root[data-theme='dark'] .skeleton-line {
   background: linear-gradient(
       100deg,
@@ -1097,6 +1098,7 @@
 :root:not([data-theme='light']) .login-foot {
   color: #bdbfc2;
 }
+:root:not([data-theme='light']) .is-loading :is(strong, small, p),
 :root:not([data-theme='light']) .skeleton-line {
   background: linear-gradient(
       100deg,

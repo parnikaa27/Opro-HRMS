@@ -53,6 +53,23 @@ describe('TeamOverviewPage', () => {
 
   const stat = (root: HTMLElement, key: string) => text(root.querySelector(`[data-testid=stat-${key}]`) as HTMLElement);
 
+  it('shows placeholders while the team loads, never "nobody" or a row of zeros', async () => {
+    const fixture = TestBed.createComponent(TeamOverviewPage);
+    TestBed.tick();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('Checking who’s in today.');
+    expect(root.querySelector('.manager-stats')?.getAttribute('aria-busy')).toBe('true');
+    expect(root.querySelectorAll('[data-testid=list-loading]')).toHaveLength(3);
+    expect(text(root)).not.toContain('Nobody reports to you yet.');
+
+    await respond(http, { '/api/team': MEMBERS, '/api/team/leave-requests?status=pending': PENDING });
+
+    expect(root.querySelector('.manager-stats')?.getAttribute('aria-busy')).toBe('false');
+    expect(root.querySelector('[data-testid=list-loading]')).toBeNull();
+  });
+
   it('greets the manager and sums up the team', async () => {
     const root = await render();
 

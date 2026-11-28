@@ -995,9 +995,6 @@ td b {
   padding: 16px 18px;
   background: white;
 }
-.stat-icon {
-  display: none;
-}
 .stat-card span {
   display: block;
   color: var(--muted);
@@ -1013,9 +1010,6 @@ td b {
 .stat-card small {
   color: var(--muted);
   font-size: 12px;
-}
-.stat-card small i {
-  display: none;
 }
 .manager-grid {
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.8fr);
@@ -1259,9 +1253,6 @@ td b {
   color: var(--muted);
   font-size: 12px;
   margin-top: 4px;
-}
-.metric p i {
-  display: none;
 }
 .full-table {
   overflow: hidden;
