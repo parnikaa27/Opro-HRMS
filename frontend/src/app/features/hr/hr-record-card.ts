@@ -63,8 +63,8 @@ type Editing = 'insurance' | 'education' | 'experience' | undefined;
             <app-status-pill [tone]="bankStatus(bank).tone">{{ bankStatus(bank).label }}</app-status-pill>
             <span class="row-actions">
               @if (bank.status === 'pending' && !isOwn()) {
-                <button type="button" class="text-link" [disabled]="decisions.busyId() === 'bank'" (click)="isSendingBack.set(true)" data-testid="bank-send-back">Send back</button>
-                <button type="button" class="text-link" [disabled]="decisions.busyId() === 'bank'" (click)="verifyBank()" data-testid="bank-verify">Verify</button>
+                <button type="button" class="text-link" [disabled]="decisions.isBusy('bank')" (click)="isSendingBack.set(true)" data-testid="bank-send-back">Send back</button>
+                <button type="button" class="text-link" [disabled]="decisions.isBusy('bank')" (click)="verifyBank()" data-testid="bank-verify">Verify</button>
               }
             </span>
           } @else {

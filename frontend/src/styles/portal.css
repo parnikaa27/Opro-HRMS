@@ -809,8 +809,8 @@ td b {
   position: relative;
 }
 .portrait-wrap img {
-  width: 66px;
-  height: 73px;
+  width: 64px;
+  height: 80px;
   object-fit: cover;
   border-radius: 6px;
   border: 2px solid rgba(255, 255, 255, 0.2);

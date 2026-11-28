@@ -43,7 +43,8 @@ test('someone resigns, the HOD then HR approve, and leaving waits until everythi
   const items = page.getByTestId('exit-card').getByTestId('exit-item');
   for (const index of [0, 1, 2, 3]) {
     await items.nth(index).getByTestId('returned').click();
-    await expect(items.nth(index)).toContainText('Returned');
+    // The row's own button says "Returned" too, so wait for what only a saved item has: the way to undo it.
+    await expect(items.nth(index).getByTestId('untick')).toBeVisible();
   }
 
   await page.getByTestId('person-menu').click();

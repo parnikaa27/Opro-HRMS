@@ -19,8 +19,8 @@ import { formatDayShort } from '../../shared/utils/date-time';
         <div><small>DATE</small><strong>{{ formatDayShort(day.date) }}</strong></div>
         <div><small>IF DECLINED</small><strong>The day counts as absent</strong></div>
         <div class="request-actions labeled">
-          <button type="button" class="decline" [disabled]="busyId() === day.id" (click)="declined.emit(day)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
-          <button type="button" class="approve" [disabled]="busyId() === day.id" (click)="approved.emit(day)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
+          <button type="button" class="decline" [disabled]="busyIds().has(day.id)" (click)="declined.emit(day)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
+          <button type="button" class="approve" [disabled]="busyIds().has(day.id)" (click)="approved.emit(day)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
         </div>
         @if (failedId() === day.id) {
           <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>
@@ -33,7 +33,7 @@ import { formatDayShort } from '../../shared/utils/date-time';
 })
 export class HomeDayList {
   readonly days = input.required<readonly HomeDay[]>();
-  readonly busyId = input<string>();
+  readonly busyIds = input<ReadonlySet<string>>(new Set());
   readonly failedId = input<string>();
   readonly approved = output<HomeDay>();
   readonly declined = output<HomeDay>();

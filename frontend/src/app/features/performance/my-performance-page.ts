@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Session } from '../../core/session';
 import { Appraisal } from '../../models/performance';
 import { Dialog } from '../../shared/ui/dialog';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
@@ -28,7 +29,7 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
       <div class="page-title">
         <div>
           <h1>Performance</h1>
-          <p>Your plan for the year has five parts. Open each one to add what fits, then send the whole plan to your HOD.</p>
+          <p>{{ intro() }}</p>
         </div>
       </div>
       @if (mine.error()) {
@@ -36,7 +37,11 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
       } @else if (mine.isLoading() && !performance()) {
         <app-list-skeleton [count]="3" />
       } @else {
-        @if (performance()?.cycle; as cycle) {
+        @if (performance()?.cycle && !hasHod()) {
+          <section class="card card-pad">
+            <p class="attendance-off" data-testid="no-hod">{{ performance()?.cycle?.name }} is for people with an HOD. You don't have one, so there's no plan for you to write.</p>
+          </section>
+        } @else if (performance()?.cycle; as cycle) {
           <section class="card card-pad plan-status" data-testid="plan-status">
             <div class="card-heading">
               <div><h2>Your plan for {{ cycle.name }}</h2></div>
@@ -73,7 +78,9 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
             }
           </ol>
         } @else {
-          <p class="attendance-off">No appraisal cycle is open right now. HR opens one each year, and you'll be told.</p>
+          <section class="card card-pad">
+            <p class="attendance-off">No appraisal cycle is open right now. HR opens one each year, and you'll be told.</p>
+          </section>
         }
         @for (appraisal of performance()?.appraisals; track appraisal.id) {
           <section class="card card-pad" [class.needs-you]="!appraisal.acceptedOn" data-testid="my-appraisal">
@@ -82,7 +89,7 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
               @if (appraisal.acceptedOn) {
                 <span class="card-note">Accepted on {{ formatFullDate(appraisal.acceptedOn) }}</span>
               } @else {
-                <button type="button" class="primary-button compact" [disabled]="decisions.busyId() === appraisal.id" (click)="accept(appraisal)" data-testid="accept-rating">Accept my rating</button>
+                <button type="button" class="primary-button compact" [disabled]="decisions.isBusy(appraisal.id)" (click)="accept(appraisal)" data-testid="accept-rating">Accept my rating</button>
               }
             </div>
             @if (!appraisal.acceptedOn) {
@@ -126,7 +133,13 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
 })
 export class MyPerformancePage {
   private readonly api = inject(PerformanceApi);
+  private readonly session = inject(Session);
   protected readonly mine = this.api.mine();
+  // A plan goes to an HOD. Someone without one (a super admin) has nobody to send it to, and the server refuses it.
+  protected readonly hasHod = computed(() => !!this.session.user()?.managerId);
+  protected readonly intro = computed(() =>
+    this.hasHod() ? 'Your plan for the year has five parts. Open each one to add what fits, then send the whole plan to your HOD.' : 'Your appraisals and probation reviews.',
+  );
   protected readonly performance = computed(() => valueOr(this.mine, undefined));
   protected readonly form = computed(() => this.performance()?.form);
   private readonly status = computed(() => this.form()?.status ?? 'draft');

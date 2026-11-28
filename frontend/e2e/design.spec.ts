@@ -229,6 +229,33 @@ test('a slow page shows the loading line, and it goes once the page is there', a
   await expect(page.getByTestId('route-progress')).toHaveCount(0);
 });
 
+test('the keyboard never leaves focus hidden under the sticky header', async ({ page }) => {
+  await signInAs(page, 'OPR-0002');
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.goto('/hr/policy');
+  await settle(page);
+
+  // Down the long Policies page and back up, which is when a browser scrolls a field to the very top.
+  const hidden: string[] = [];
+  for (const key of [...Array<string>(60).fill('Tab'), ...Array<string>(60).fill('Shift+Tab')]) {
+    await page.keyboard.press(key);
+    const under = await page.evaluate(() => {
+      const focused = document.activeElement;
+      // The skip link floats above the header on purpose.
+      if (!focused || focused === document.body || focused.closest('header, aside') || focused.textContent?.includes('Skip to content')) {
+        return undefined;
+      }
+      const header = document.querySelector('.topbar')?.getBoundingClientRect();
+      return header && focused.getBoundingClientRect().top < header.bottom ? (focused.getAttribute('data-testid') ?? focused.tagName) : undefined;
+    });
+    if (under) {
+      hidden.push(under);
+    }
+  }
+
+  expect([...new Set(hidden)]).toEqual([]);
+});
+
 test('a button says it is saving while a save is on its way', async ({ page }) => {
   await signInAs(page, 'OPR-0002');
   await page.goto('/hr/policy');

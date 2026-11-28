@@ -1,13 +1,19 @@
-import { signal } from '@angular/core';
+import { computed, signal } from '@angular/core';
 
-// Which request is saving and which one failed, shared by every place a manager decides.
+// Which rows are saving and which one failed, shared by every place a manager decides. Several rows can save at once,
+// so each stays busy until its own save ends, and one row's error stays until that row is tried again.
 export class DecisionState {
-  readonly busyId = signal<string | undefined>(undefined);
+  private readonly saving = signal<ReadonlySet<string>>(new Set());
+  readonly busyIds = computed(() => this.saving());
   readonly failedId = signal<string | undefined>(undefined);
 
+  readonly isBusy = (id: string | undefined) => id !== undefined && this.saving().has(id);
+
   async run(id: string, save: () => Promise<unknown>, refresh: () => void) {
-    this.busyId.set(id);
-    this.failedId.set(undefined);
+    this.saving.update((ids) => new Set(ids).add(id));
+    if (this.failedId() === id) {
+      this.failedId.set(undefined);
+    }
     try {
       await save();
       refresh();
@@ -17,7 +23,7 @@ export class DecisionState {
       this.failedId.set(id);
       return false;
     } finally {
-      this.busyId.set(undefined);
+      this.saving.update((ids) => new Set([...ids].filter((each) => each !== id)));
     }
   }
 }

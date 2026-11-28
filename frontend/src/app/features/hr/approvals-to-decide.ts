@@ -54,8 +54,8 @@ interface Row {
             </div>
             <div><small>DETAILS</small><strong>{{ row.detail }}</strong></div>
             <div class="request-actions labeled">
-              <button type="button" class="decline" [disabled]="decisions.busyId() === row.id" (click)="declining.set(row)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
-              <button type="button" class="approve" [disabled]="decisions.busyId() === row.id" [attr.aria-busy]="decisions.busyId() === row.id" (click)="approve(row)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
+              <button type="button" class="decline" [disabled]="decisions.isBusy(row.id)" (click)="declining.set(row)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
+              <button type="button" class="approve" [disabled]="decisions.isBusy(row.id)" [attr.aria-busy]="decisions.isBusy(row.id)" (click)="approve(row)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
             </div>
             @if (decisions.failedId() === row.id) {
               <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>

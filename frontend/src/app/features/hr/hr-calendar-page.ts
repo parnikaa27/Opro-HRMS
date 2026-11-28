@@ -53,7 +53,7 @@ const byDate = <T extends { date: string }>(items: readonly T[]) => [...items].s
                   <span>{{ formatDayShort(holiday.date) }}</span>
                   <div class="row-actions">
                     @if (holiday.isTentative) {
-                      <button type="button" class="text-link" [disabled]="rows.busyId() === holiday.id" (click)="confirm(holiday)" data-testid="confirm-holiday">Confirm date</button>
+                      <button type="button" class="text-link" [disabled]="rows.isBusy(holiday.id)" (click)="confirm(holiday)" data-testid="confirm-holiday">Confirm date</button>
                     }
                     <button type="button" class="text-link" (click)="editing.set({ kind: 'holiday', item: holiday })" data-testid="edit-holiday">Edit</button>
                     <app-confirm-button label="Delete" [question]="'Delete ' + holiday.name + '?'" (confirmed)="remove(holiday.id, 'holiday')" />

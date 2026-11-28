@@ -53,8 +53,19 @@ test('HR adds a person, gives them a photo, and marks them as leaving', async ({
   await page.getByTestId('person-menu').click();
   await page.getByTestId('change-photo').click();
   await page.getByTestId('photo-file').setInputFiles({ name: 'face.png', mimeType: 'image/png', buffer: TINY_PNG });
+  // Angular says so when a photo's frame doesn't match the picture, which would crop the face.
+  const frameWarnings: string[] = [];
+  page.on('console', (message) => {
+    if (message.text().includes('NG02952')) {
+      frameWarnings.push(message.text());
+    }
+  });
   await page.getByTestId('photo-submit').click();
   await expect(page.getByTestId('staff-photo')).toBeVisible();
+  // Photos are cropped to 4:5, so the staff card shows the whole picture in a 4:5 frame.
+  const frame = await page.getByTestId('staff-photo').boundingBox();
+  expect((frame?.width ?? 0) / (frame?.height ?? 1)).toBeCloseTo(0.8, 1);
+  expect(frameWarnings).toEqual([]);
 
   await page.getByTestId('person-menu').click();
   await page.getByTestId('mark-leaving').click();

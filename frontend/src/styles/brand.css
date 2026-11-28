@@ -410,6 +410,11 @@ button[aria-busy='true'] {
   scrollbar-color: #c9ccd3 transparent;
 }
 
+/* Whatever the keyboard or a link scrolls to stops below the sticky header, never under it. */
+html {
+  scroll-padding-top: 88px;
+}
+
 input[type='checkbox'],
 input[type='radio'] {
   accent-color: #4057a8;

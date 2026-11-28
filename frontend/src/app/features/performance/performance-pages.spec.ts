@@ -1,7 +1,8 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { HrPerformance, MyPerformance, TeamPerformance } from '../../models/performance';
-import { click, fail, fill, NOW, respond, settle, setupHttp, text, texts } from '../../../testing/fixtures';
+import { Session } from '../../core/session';
+import { click, employee, fail, fill, NOW, respond, settle, setupHttp, text, texts } from '../../../testing/fixtures';
 import { HrPerformancePage } from './hr-performance-page';
 import { MyPerformancePage } from './my-performance-page';
 import { TeamPerformancePage } from './team-performance-page';
@@ -40,6 +41,8 @@ describe('Performance pages', () => {
       probationReviews: [{ id: 'PR-1', employeeId: 'OPR-0023', probationEnded: '2026-08-01', outcome: 'extended', extendedTo: '2026-11-01', comments: 'More time', reviewedByName: 'Vikram Singh', reviewedOn: '2026-07-20' }],
     };
     const DRAFT: MyPerformance = { cycle: CYCLE, goals: [], entries: [], appraisals: [], probationReviews: [] };
+
+    beforeEach(() => TestBed.inject(Session).user.set(employee()));
 
     const render = async (mine: MyPerformance = MINE) => {
       const fixture = TestBed.createComponent(MyPerformancePage);
@@ -129,6 +132,17 @@ describe('Performance pages', () => {
       await settle();
 
       expect(http.expectOne('/api/performance/sections/certification').request.body).toEqual({ entries: [{ title: 'PMP', targetOn: '2027-06-30' }] });
+    });
+
+    it('tells someone without an HOD there is no plan for them, and offers nothing to fill in', async () => {
+      TestBed.inject(Session).user.set(employee({ id: 'OPR-0001', managerId: undefined, roles: ['EMPLOYEE', 'SUPER_ADMIN'] }));
+      const root = await render(DRAFT);
+
+      expect(text(root.querySelector('[data-testid=no-hod]') as HTMLElement)).toBe(
+        "2026 appraisals is for people with an HOD. You don't have one, so there's no plan for you to write.",
+      );
+      expect(root.querySelector('[data-testid=send-plan]')).toBeNull();
+      expect(root.querySelector('.plan-sections')).toBeNull();
     });
 
     it('explains an empty year, and a failed load', async () => {

@@ -34,7 +34,7 @@ import { MonthlyAllowanceForm } from './monthly-allowance-form';
               <span class="row-actions">
                 <button type="button" class="text-link" (click)="editing.set(allowance)" data-testid="change-allowance">Change</button>
                 @if (allowance.startsOn <= today) {
-                  <button type="button" class="text-link danger" [disabled]="decisions.busyId() === allowance.id" (click)="stop(allowance)" data-testid="stop-allowance">Stop after this month</button>
+                  <button type="button" class="text-link danger" [disabled]="decisions.isBusy(allowance.id)" (click)="stop(allowance)" data-testid="stop-allowance">Stop after this month</button>
                 }
               </span>
             } @else {

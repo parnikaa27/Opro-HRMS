@@ -40,8 +40,8 @@ import { HrApi } from './hr-api';
               <app-document-files [files]="document.files" [name]="document.name" [basePath]="basePath(document)" />
             </div>
             <div class="request-actions labeled">
-              <button type="button" class="decline" [disabled]="decisions.busyId() === key(document)" (click)="declining.set(document)" data-testid="send-back"><app-icon name="x" [size]="16" /> Send back</button>
-              <button type="button" class="approve" [disabled]="decisions.busyId() === key(document)" (click)="verify(document)" data-testid="verify"><app-icon name="check" [size]="16" /> Verify</button>
+              <button type="button" class="decline" [disabled]="decisions.isBusy(key(document))" (click)="declining.set(document)" data-testid="send-back"><app-icon name="x" [size]="16" /> Send back</button>
+              <button type="button" class="approve" [disabled]="decisions.isBusy(key(document))" (click)="verify(document)" data-testid="verify"><app-icon name="check" [size]="16" /> Verify</button>
             </div>
             @if (decisions.failedId() === key(document)) {
               <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>

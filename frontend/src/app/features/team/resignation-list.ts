@@ -20,8 +20,8 @@ import { submittedAgo } from './request-row';
         <div><small>LAST DAY ASKED FOR</small><strong>{{ formatFullDate(resignation.releaseOn) }}</strong></div>
         <div><small>REASON</small><strong>{{ resignation.reason }}</strong></div>
         <div class="request-actions labeled">
-          <button type="button" class="decline" [disabled]="busyId() === resignation.id" (click)="declined.emit(resignation)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
-          <button type="button" class="approve" [disabled]="busyId() === resignation.id" (click)="approved.emit(resignation)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
+          <button type="button" class="decline" [disabled]="busyIds().has(resignation.id)" (click)="declined.emit(resignation)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
+          <button type="button" class="approve" [disabled]="busyIds().has(resignation.id)" (click)="approved.emit(resignation)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
         </div>
         @if (failedId() === resignation.id) {
           <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>
@@ -34,7 +34,7 @@ import { submittedAgo } from './request-row';
 })
 export class ResignationList {
   readonly resignations = input.required<readonly Resignation[]>();
-  readonly busyId = input<string>();
+  readonly busyIds = input<ReadonlySet<string>>(new Set());
   readonly failedId = input<string>();
   readonly approved = output<Resignation>();
   readonly declined = output<Resignation>();

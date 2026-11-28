@@ -26,10 +26,10 @@ import { itemStatus } from './exit-status';
           @if (!isOwn()) {
             <span class="row-actions">
               @if (item.outcome) {
-                <button type="button" class="text-link" [disabled]="decisions.busyId() === item.itemId" (click)="untick(item)" data-testid="untick">Undo</button>
+                <button type="button" class="text-link" [disabled]="decisions.isBusy(item.itemId)" (click)="untick(item)" data-testid="untick">Undo</button>
               } @else {
-                <button type="button" class="text-link" [disabled]="decisions.busyId() === item.itemId" (click)="tick(item, 'returned')" data-testid="returned">Returned</button>
-                <button type="button" class="text-link" [disabled]="decisions.busyId() === item.itemId" (click)="tick(item, 'not-given')" data-testid="not-given">Never given</button>
+                <button type="button" class="text-link" [disabled]="decisions.isBusy(item.itemId)" (click)="tick(item, 'returned')" data-testid="returned">Returned</button>
+                <button type="button" class="text-link" [disabled]="decisions.isBusy(item.itemId)" (click)="tick(item, 'not-given')" data-testid="not-given">Never given</button>
               }
             </span>
           }

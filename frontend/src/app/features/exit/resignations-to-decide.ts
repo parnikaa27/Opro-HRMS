@@ -35,8 +35,8 @@ import { ExitApi } from './exit-api';
             </div>
             <div><small>LAST DAY ASKED FOR</small><strong>{{ formatFullDate(resignation.releaseOn) }}</strong></div>
             <div class="request-actions labeled">
-              <button type="button" class="decline" [disabled]="decisions.busyId() === resignation.id" (click)="declining.set(resignation)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
-              <button type="button" class="approve" [disabled]="decisions.busyId() === resignation.id" [attr.aria-busy]="decisions.busyId() === resignation.id" (click)="open(resignation)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
+              <button type="button" class="decline" [disabled]="decisions.isBusy(resignation.id)" (click)="declining.set(resignation)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
+              <button type="button" class="approve" [disabled]="decisions.isBusy(resignation.id)" [attr.aria-busy]="decisions.isBusy(resignation.id)" (click)="open(resignation)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
             </div>
             @if (decisions.failedId() === resignation.id) {
               <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>

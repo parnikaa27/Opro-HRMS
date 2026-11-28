@@ -12,7 +12,7 @@ const colourFor = (name: string) => COLOURS[[...name].reduce((sum, char) => sum 
   imports: [NgOptimizedImage],
   template: `
     @if (photoUrl(); as photo) {
-      <img [ngSrc]="photo" width="96" height="96" alt="" />
+      <img [ngSrc]="photo" width="96" height="120" alt="" />
     } @else {
       {{ initials() }}
     }

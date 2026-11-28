@@ -66,7 +66,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
         } @else if (tab() === 'comp-off') {
           <app-comp-off-list
             [claims]="pendingCompOffs()"
-            [busyId]="decisions.busyId()"
+            [busyIds]="decisions.busyIds()"
             [failedId]="decisions.failedId()"
             (approved)="approveCompOff($event)"
             (declined)="declining.set({ id: $event.id, name: $event.employeeName ?? '', kind: 'comp-off' })"
@@ -77,7 +77,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
         } @else if (tab() === 'resignations') {
           <app-resignation-list
             [resignations]="pendingResignations()"
-            [busyId]="decisions.busyId()"
+            [busyIds]="decisions.busyIds()"
             [failedId]="decisions.failedId()"
             (approved)="approveResignation($event)"
             (declined)="declining.set({ id: $event.id, name: $event.employeeName ?? '', kind: 'resignation' })"
@@ -88,7 +88,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
         } @else if (tab() === 'overtime') {
           <app-overtime-list
             [claims]="pendingOvertime()"
-            [busyId]="decisions.busyId()"
+            [busyIds]="decisions.busyIds()"
             [failedId]="decisions.failedId()"
             (approved)="approveOvertime($event)"
             (declined)="declining.set({ id: $event.id, name: $event.employeeName ?? '', kind: 'overtime' })"
@@ -99,7 +99,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
         } @else if (tab() === 'home') {
           <app-home-day-list
             [days]="pendingHomeDays()"
-            [busyId]="decisions.busyId()"
+            [busyIds]="decisions.busyIds()"
             [failedId]="decisions.failedId()"
             (approved)="approveHomeDay($event)"
             (declined)="declining.set({ id: $event.id, name: $event.employeeName ?? '', kind: 'home' })"
@@ -119,8 +119,8 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
               <div><small>TIME</small><strong>{{ fix.requestedTime }}</strong></div>
               <div><small>REASON</small><strong>{{ fix.reason ?? 'None given' }}</strong></div>
               <div class="request-actions labeled">
-                <button type="button" class="decline" [disabled]="decisions.busyId() === fix.id" (click)="declining.set({ id: fix.id, name: fix.employeeName ?? '', kind: 'fix' })" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
-                <button type="button" class="approve" [disabled]="decisions.busyId() === fix.id" [attr.aria-busy]="decisions.busyId() === fix.id" (click)="approveFix(fix)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
+                <button type="button" class="decline" [disabled]="decisions.isBusy(fix.id)" (click)="declining.set({ id: fix.id, name: fix.employeeName ?? '', kind: 'fix' })" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
+                <button type="button" class="approve" [disabled]="decisions.isBusy(fix.id)" [attr.aria-busy]="decisions.isBusy(fix.id)" (click)="approveFix(fix)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
               </div>
               @if (decisions.failedId() === fix.id) {
                 <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>
@@ -155,8 +155,8 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
                 <app-status-pill tone="late">Waiting for HR</app-status-pill>
               } @else if (request.status === 'pending') {
                 <div class="request-actions labeled">
-                  <button type="button" class="decline" [disabled]="decisions.busyId() === request.id" (click)="declining.set({ id: request.id, name: request.employeeName ?? '', kind: 'leave' })" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
-                  <button type="button" class="approve" [disabled]="decisions.busyId() === request.id" [attr.aria-busy]="decisions.busyId() === request.id" (click)="approveLeave(request)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
+                  <button type="button" class="decline" [disabled]="decisions.isBusy(request.id)" (click)="declining.set({ id: request.id, name: request.employeeName ?? '', kind: 'leave' })" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
+                  <button type="button" class="approve" [disabled]="decisions.isBusy(request.id)" [attr.aria-busy]="decisions.isBusy(request.id)" (click)="approveLeave(request)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
                 </div>
               } @else {
                 <app-status-pill [tone]="request.status === 'approved' ? 'ok' : 'danger'">{{ request.status === 'approved' ? 'Approved' : 'Declined' }}</app-status-pill>

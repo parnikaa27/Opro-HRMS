@@ -18,7 +18,7 @@ import { OnboardingApi, OWNERS } from './onboarding-api';
             <span>{{ owners[item.owner] }} · {{ item.doneOn ? 'Done ' + formatShortDate(item.doneOn) + (item.doneByName ? ' by ' + item.doneByName : '') : 'Due ' + formatShortDate(item.dueOn) }}</span>
           </div>
           @if (item.owner === ticks()) {
-            <button type="button" class="text-link" [disabled]="decisions.busyId() === item.id" (click)="tick(item)" [attr.data-testid]="item.doneOn ? 'undo-task' : 'do-task'">{{ item.doneOn ? 'Undo' : 'Mark done' }}</button>
+            <button type="button" class="text-link" [disabled]="decisions.isBusy(item.id)" (click)="tick(item)" [attr.data-testid]="item.doneOn ? 'undo-task' : 'do-task'">{{ item.doneOn ? 'Undo' : 'Mark done' }}</button>
           } @else if (!item.doneOn && item.dueOn < today) {
             <app-status-pill tone="danger">Overdue</app-status-pill>
           }

@@ -65,8 +65,8 @@ const TABS: { value: Status; label: string; empty: string }[] = [
               <div><small>{{ request.decisionNote ? 'YOUR NOTE' : 'WHAT TO CHANGE' }}</small><strong>{{ request.decisionNote ?? request.details }}</strong></div>
               @if (request.status === 'open') {
                 <div class="request-actions labeled">
-                  <button type="button" class="decline" [disabled]="decisions.busyId() === request.id" (click)="declining.set(request)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
-                  <button type="button" class="approve" [disabled]="decisions.busyId() === request.id" [attr.aria-busy]="decisions.busyId() === request.id" (click)="markDone(request)" data-testid="mark-done"><app-icon name="check" [size]="16" /> Mark done</button>
+                  <button type="button" class="decline" [disabled]="decisions.isBusy(request.id)" (click)="declining.set(request)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
+                  <button type="button" class="approve" [disabled]="decisions.isBusy(request.id)" [attr.aria-busy]="decisions.isBusy(request.id)" (click)="markDone(request)" data-testid="mark-done"><app-icon name="check" [size]="16" /> Mark done</button>
                 </div>
               } @else {
                 <app-status-pill [tone]="request.status === 'done' ? 'ok' : 'danger'">{{ request.status === 'done' ? 'Done' : 'Declined' }}{{ request.decidedOn ? ', ' + formatShortDate(request.decidedOn) : '' }}</app-status-pill>

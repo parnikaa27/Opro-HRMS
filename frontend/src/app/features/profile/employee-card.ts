@@ -18,7 +18,7 @@ import { initialsOf } from '../../shared/utils/initials';
       <div class="id-profile">
         <div class="portrait-wrap">
           @if (employee().photoUrl; as photo) {
-            <img [ngSrc]="photo" width="132" height="146" alt="" data-testid="staff-photo" />
+            <img [ngSrc]="photo" width="128" height="160" alt="" data-testid="staff-photo" />
           } @else {
             <div class="portrait-initials" aria-hidden="true">{{ initials() }}</div>
           }

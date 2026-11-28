@@ -51,13 +51,13 @@ import { HrApi } from './hr-api';
             <app-status-pill [tone]="status(document).tone">{{ status(document).label }}</app-status-pill>
             <span class="row-actions">
               @if (document.status === 'pending' && !isOwn()) {
-                <button type="button" class="text-link" [disabled]="decisions.busyId() === document.type" (click)="declining.set(document)" data-testid="send-back">Send back</button>
-                <button type="button" class="text-link" [disabled]="decisions.busyId() === document.type" (click)="verify(document)" data-testid="verify">Verify</button>
+                <button type="button" class="text-link" [disabled]="decisions.isBusy(document.type)" (click)="declining.set(document)" data-testid="send-back">Send back</button>
+                <button type="button" class="text-link" [disabled]="decisions.isBusy(document.type)" (click)="verify(document)" data-testid="verify">Verify</button>
               }
               @if (!isOwn()) {
                 <button type="button" class="text-link" (click)="uploading.set(document)" data-testid="hr-upload">Upload</button>
                 @if (!document.isForEveryone) {
-                  <button type="button" class="text-link" [disabled]="decisions.busyId() === document.type" (click)="stopAsking(document)" data-testid="stop-asking">Stop asking</button>
+                  <button type="button" class="text-link" [disabled]="decisions.isBusy(document.type)" (click)="stopAsking(document)" data-testid="stop-asking">Stop asking</button>
                 }
               }
             </span>
@@ -107,7 +107,8 @@ export class HrDocumentsCard {
     valueOr(this.types, []).filter(({ isForEveryone, retiredOn, code }) => !isForEveryone && !retiredOn && !this.list().some(({ type }) => type === code)),
   );
 
-  protected readonly busyFile = computed(() => this.decisions.busyId()?.split('/')[1]);
+  // A file being taken off is saved as type/fileId.
+  protected readonly busyFile = computed(() => [...this.decisions.busyIds()].find((id) => id.includes('/'))?.split('/')[1]);
   protected readonly isAskFailure = computed(() => this.askable().some(({ code }) => code === this.decisions.failedId()));
 
   protected ask(event: Event) {
