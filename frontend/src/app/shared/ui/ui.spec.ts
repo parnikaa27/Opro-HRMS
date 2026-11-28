@@ -69,10 +69,11 @@ describe('shared UI', () => {
   it('shows the full or compact logo', async () => {
     const element = await render();
 
-    expect(text(element.querySelector('[data-testid=logo]') as HTMLElement)).toBe('opro');
-    expect(text(element.querySelector('[data-testid=compact-logo]') as HTMLElement)).toBe('');
-    // The mark is decoration beside the name, so screen readers skip it.
-    expect(element.querySelectorAll('svg.logo-mark[aria-hidden=true]')).toHaveLength(2);
+    const picture = (testId: string) => element.querySelector(`[data-testid=${testId}] img`);
+    expect(picture('logo')?.getAttribute('src')).toContain('opro-logo.png');
+    expect(picture('compact-logo')?.getAttribute('src')).toContain('opro-mark.png');
+    // The picture is the only place the name appears, so it carries it for screen readers.
+    expect([picture('logo')?.getAttribute('alt'), picture('compact-logo')?.getAttribute('alt')]).toEqual(['Opro', 'Opro']);
   });
 
   it('caps the ring at full and labels it for screen readers', async () => {

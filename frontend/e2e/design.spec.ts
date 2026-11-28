@@ -176,7 +176,7 @@ test('the logo sits in the side rail, the footer and on the staff card', async (
   await expect(page.getByRole('complementary').getByTestId('logo')).toBeVisible();
   await expect(page.getByRole('contentinfo').getByTestId('logo')).toBeVisible();
   await expect(page.getByTestId('employee-card').getByTestId('logo')).toBeVisible();
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', 'favicon.svg');
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', 'favicon.png');
 });
 
 test('someone who asks for less motion gets none', async ({ page }) => {

@@ -18,9 +18,9 @@ interface IdCardRow {
   template: `
     <div class="grid justify-items-start gap-5 @3xl:grid-cols-2 print:grid-cols-1 print:gap-6">
       <article class="id-side" aria-label="ID card front" data-testid="id-card-front">
-        <header class="flex items-center justify-between bg-sea px-[5cqw] py-[2.6cqw] text-on-sea">
-          <span class="font-display text-[6cqw] leading-none font-bold tracking-tight">opro</span>
-          <span class="text-[2.6cqw] tracking-[0.12em] uppercase">Staff ID</span>
+        <header class="flex items-center justify-between border-b border-line bg-white px-[5cqw] py-[2.6cqw] text-[#222837]">
+          <img ngSrc="opro-logo.png" width="513" height="160" [alt]="company.name" class="h-[7cqw] w-auto" />
+          <span class="text-[2.6cqw] font-semibold tracking-[0.12em] uppercase">Staff ID</span>
         </header>
         <div class="flex flex-1 items-center gap-[4.5cqw] px-[5cqw]">
           @if (employee().photoUrl; as photo) {

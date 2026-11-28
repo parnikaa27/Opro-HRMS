@@ -10,7 +10,7 @@ describe('IdCard', () => {
     const root = fixture.nativeElement as HTMLElement;
 
     expect(text(root.querySelector('[data-testid=id-card-front]') as HTMLElement)).toBe(
-      'opro Staff ID AR Arjun Reddy Site Engineer Operations Employee ID OPR-0018 Blood O-',
+      'Staff ID AR Arjun Reddy Site Engineer Operations Employee ID OPR-0018 Blood O-',
     );
     expect(text(root.querySelector('[data-testid=id-card-back]') as HTMLElement)).toBe(
       'Email arjun.reddy@opro.mv Phone +960 777 1018 Based at Hulhumalé site Joined 20 December 2023 ' +

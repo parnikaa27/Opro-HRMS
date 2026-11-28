@@ -49,7 +49,7 @@ h3,
 
 /* Rows style every span inside them as a grey note, which washed out the plain status. It keeps its own colour. */
 span.status-pill {
-  color: #0a5546;
+  color: #2c7421;
 }
 
 /* The ring's two lines need room at the larger small-text size. */
@@ -67,6 +67,26 @@ main > :not(div) > * + .card,
 main > :not(div) > * + .contents > .card:first-child,
 .main-column > .no-print > * + .contents > .card:first-child {
   margin-top: 19px;
+}
+
+/* The logo is drawn for a white page. On a dark surface it sits on a small white plate, so its blue still reads. */
+.id-card .logo-wrap,
+:root[data-theme='dark'] .logo-wrap {
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .logo-wrap {
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #ffffff;
+  }
+}
+
+.id-card .logo-image {
+  height: 24px;
 }
 
 /* The staff card carries the depth lines of a nautical chart, faintly. It is the one dark surface in the portal. */
@@ -98,8 +118,8 @@ main > :not(div) > * + .contents > .card:first-child,
     box-shadow 0.25s var(--ease-out);
 
   &:hover {
-    border-color: #c9cdca;
-    box-shadow: 0 8px 20px -14px rgba(26, 40, 36, 0.3);
+    border-color: #caccd0;
+    box-shadow: 0 8px 20px -14px rgba(31, 36, 51, 0.3);
   }
 
   > app-status-pill {
@@ -189,6 +209,11 @@ main > :not(div) > * + .contents > .card:first-child,
   }
 }
 
+/* The sign in page has room for the logo at a proper size. */
+.login-pick .logo-image {
+  height: 44px;
+}
+
 .login-note {
   max-width: 42ch;
   margin-top: 8px;
@@ -205,7 +230,7 @@ main > :not(div) > * + .contents > .card:first-child,
 
 .login-art {
   position: relative;
-  background: #123c33;
+  background: #1e2d6b;
 
   &::before {
     content: '';
@@ -250,7 +275,7 @@ main > :not(div) > * + .contents > .card:first-child,
     position: absolute;
     inset: 0;
     width: 40%;
-    background: #0b7560;
+    background: #4057a8;
     animation: route-slide 1.1s var(--ease-out) infinite;
   }
 }
@@ -346,16 +371,6 @@ main .summary-row {
   animation: rise 0.35s var(--ease-out) backwards;
 }
 
-/* The reef draws itself once when the logo first shows, then stays put. */
-.logo-reef {
-  animation: reef-draw 0.8s var(--ease-out) backwards;
-}
-
-.logo-isle {
-  transform-origin: 23.4px 8.6px;
-  animation: isle-land 0.4s var(--ease-out) 0.5s backwards;
-}
-
 /* The header picks up an edge once the page has scrolled under it. Browsers without scroll timelines, and people who
    ask for less motion, keep the plain line. */
 @supports (animation-timeline: scroll()) {
@@ -432,7 +447,7 @@ dialog.modal[open] {
 
 @keyframes header-edge {
   to {
-    box-shadow: 0 6px 16px -12px rgba(26, 40, 36, 0.3);
+    box-shadow: 0 6px 16px -12px rgba(31, 36, 51, 0.3);
   }
 }
 
@@ -460,19 +475,6 @@ dialog.modal[open] {
   from {
     opacity: 0;
     transform: translateY(-4px) scale(0.98);
-  }
-}
-
-@keyframes reef-draw {
-  from {
-    stroke-dasharray: 0 100;
-  }
-}
-
-@keyframes isle-land {
-  from {
-    opacity: 0;
-    transform: scale(0);
   }
 }
 

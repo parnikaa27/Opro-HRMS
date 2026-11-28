@@ -50,7 +50,7 @@ HRMS/
           hr/              HR pages: overview, one person (leave days, adjust balance, visa, documents, photo, leaving, flight allowance), add and edit a person, holiday calendar, visas, inbox with documents to check, announcements, policies with the work schedule, document list and exchange rates. HR decides no leave or punch fixes
             forms/         The HR dialogs' forms
       testing/             Test helpers, fixtures and setup.ts (a dialog shim, since jsdom has none). Never shipped
-    public/                Static files served as is (favicon.svg, atoll-chart.svg for the chart lines, robots.txt)
+    public/                Static files served as is (the logo as opro-logo.png and opro-mark.png, favicon.png and favicon.ico, atoll-chart.svg for the chart lines, robots.txt)
     e2e/                   Playwright tests
     netlify/functions/     The Netlify demo's function, wrapping the mock
     dev-server/            Mock API that stands in for Spring

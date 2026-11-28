@@ -7,7 +7,7 @@ const SOURCES = ['src/styles/portal.css', 'src/styles/brand.css', 'src/styles.cs
 const OUTPUT = 'src/styles/dark.css';
 
 // Pieces that are dark or coloured on purpose (the staff card, the sign in picture, main buttons, count badges) stay as they are.
-const KEEP = /\.login-art|\.id-card|\.id-top|\.id-profile|\.portrait-|\.id-details|\.id-footer|\.primary-button|\.approve\b|\.success-state > div|\.today span|\.sidebar nav a b|\.route-progress|backdrop/;
+const KEEP = /\.logo-wrap|\.login-art|\.id-card|\.id-top|\.id-profile|\.portrait-|\.id-details|\.id-footer|\.primary-button|\.approve\b|\.success-state > div|\.today span|\.sidebar nav a b|\.route-progress|backdrop/;
 
 // The dark surfaces, as OKLCH lightness: page, then cards a step above it, then lines a step above that.
 const PAGE = 0.19;
@@ -30,7 +30,7 @@ const EDGE = /^(border|outline|box-shadow|column-rule)/;
 
 // Custom properties by role. Anything not listed keeps its light value.
 const VARIABLES = {
-  '--ink': 'text', '--muted': 'text', '--aqua-mark': 'text', '--coral-text': 'text', '--line': 'line', '--bg': 'page', '--aqua-light': 'background',
+  '--ink': 'text', '--muted': 'text', '--aqua-mark': 'text', '--ok-text': 'text', '--coral-text': 'text', '--line': 'line', '--bg': 'page', '--aqua-light': 'background',
   '--color-canvas': 'page', '--color-card': 'background', '--color-line': 'line', '--color-ink': 'text', '--color-soft': 'text',
   '--color-sea-soft': 'background', '--color-coral-soft': 'background', '--color-ok-soft': 'background', '--color-late-soft': 'background',
   '--color-danger-soft': 'background', '--color-leave-soft': 'background',
@@ -112,7 +112,7 @@ const hex = (rgb) => `#${rgb.map((channel) => channel.toString(16).padStart(2, '
 
 // The rules. Light surfaces turn into dark ones that keep a hint of their tint, dark text turns light,
 // coloured text is lifted until it reads on dark, and anything already dark or see-through is left alone.
-const NAVY_HUE = toOklch([0x1a, 0x28, 0x24]).hue;
+const NAVY_HUE = toOklch([0x1f, 0x24, 0x33]).hue;
 const surfaceTint = (colour) =>
   colour.chroma < NEUTRAL_CHROMA ? { hue: NAVY_HUE, chroma: NAVY_TINT } : { hue: colour.hue, chroma: Math.min(Math.max(colour.chroma, NAVY_TINT), TINT_CHROMA) };
 
