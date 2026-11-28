@@ -28,7 +28,7 @@ const NONE: ApprovalRules = { punchFixes: false, homeDays: false, compOff: false
             <label class="check-label"><input type="checkbox" [formField]="rulesForm.compOff" data-testid="step-comp-off" /> Comp off</label>
             <label class="check-label"><input type="checkbox" [formField]="rulesForm.overtime" data-testid="step-overtime" /> Overtime</label>
           </div>
-          <button type="submit" class="secondary-button" [disabled]="rulesForm().submitting() || rules.isLoading()" data-testid="steps-submit">Save</button>
+          <button type="submit" class="secondary-button" [disabled]="rulesForm().submitting() || rules.isLoading()" [attr.aria-busy]="rulesForm().submitting()" data-testid="steps-submit">Save</button>
         </form>
         @if (status(); as message) {
           <p [attr.role]="message === saved ? 'status' : 'alert'" data-testid="steps-status">{{ message }}</p>

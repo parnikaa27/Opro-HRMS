@@ -144,7 +144,7 @@ const below = (people: readonly Employee[], id: string): string[] =>
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="employeeForm().submitting()" data-testid="employee-submit">{{ employee() ? 'Save changes' : 'Add to Opro' }}</button>
+        <button type="submit" class="primary-button" [disabled]="employeeForm().submitting()" [attr.aria-busy]="employeeForm().submitting()" data-testid="employee-submit">{{ employee() ? 'Save changes' : 'Add to Opro' }}</button>
       </div>
     </form>
   `,

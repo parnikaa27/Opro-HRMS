@@ -14,7 +14,7 @@ const FAILED = "That didn't save. Try again in a moment.";
     <form novalidate class="inline-form" (submit)="save($event)">
       <label>Name <input [formField]="cycleForm.name" placeholder="2026 appraisals" data-testid="cycle-name" aria-describedby="cycle-name-error" /></label>
       <label>Due on <input type="date" [formField]="cycleForm.dueOn" data-testid="cycle-due" aria-describedby="cycle-due-error" /></label>
-      <button type="submit" class="primary-button compact" [disabled]="cycleForm().submitting()" data-testid="cycle-submit">Open cycle</button>
+      <button type="submit" class="primary-button compact" [disabled]="cycleForm().submitting()" [attr.aria-busy]="cycleForm().submitting()" data-testid="cycle-submit">Open cycle</button>
     </form>
     <app-field-error id="cycle-name-error" [errors]="cycleForm.name().errors()" [isTouched]="cycleForm.name().touched()" />
     <app-field-error id="cycle-due-error" [errors]="cycleForm.dueOn().errors()" [isTouched]="cycleForm.dueOn().touched()" />

@@ -120,7 +120,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
               <div><small>REASON</small><strong>{{ fix.reason ?? 'None given' }}</strong></div>
               <div class="request-actions labeled">
                 <button type="button" class="decline" [disabled]="decisions.busyId() === fix.id" (click)="declining.set({ id: fix.id, name: fix.employeeName ?? '', kind: 'fix' })" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
-                <button type="button" class="approve" [disabled]="decisions.busyId() === fix.id" (click)="approveFix(fix)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
+                <button type="button" class="approve" [disabled]="decisions.busyId() === fix.id" [attr.aria-busy]="decisions.busyId() === fix.id" (click)="approveFix(fix)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
               </div>
               @if (decisions.failedId() === fix.id) {
                 <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>
@@ -156,7 +156,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
               } @else if (request.status === 'pending') {
                 <div class="request-actions labeled">
                   <button type="button" class="decline" [disabled]="decisions.busyId() === request.id" (click)="declining.set({ id: request.id, name: request.employeeName ?? '', kind: 'leave' })" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
-                  <button type="button" class="approve" [disabled]="decisions.busyId() === request.id" (click)="approveLeave(request)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
+                  <button type="button" class="approve" [disabled]="decisions.busyId() === request.id" [attr.aria-busy]="decisions.busyId() === request.id" (click)="approveLeave(request)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
                 </div>
               } @else {
                 <app-status-pill [tone]="request.status === 'approved' ? 'ok' : 'danger'">{{ request.status === 'approved' ? 'Approved' : 'Declined' }}</app-status-pill>

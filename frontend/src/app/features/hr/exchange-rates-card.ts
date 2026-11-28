@@ -21,7 +21,7 @@ const SMALLEST_RATE = 0.01;
       <form novalidate class="inline-form" (submit)="save($event)">
         <label>MVR for 1 USD <input type="number" step="0.01" [formField]="ratesForm.mvr" data-testid="rate-mvr" /></label>
         <label>INR for 1 USD <input type="number" step="0.01" [formField]="ratesForm.inr" data-testid="rate-inr" /></label>
-        <button type="submit" class="secondary-button" [disabled]="ratesForm().submitting() || ratesForm().invalid()" data-testid="rates-submit">Save rates</button>
+        <button type="submit" class="secondary-button" [disabled]="ratesForm().submitting() || ratesForm().invalid()" [attr.aria-busy]="ratesForm().submitting()" data-testid="rates-submit">Save rates</button>
       </form>
       @if (status(); as message) {
         <p [attr.role]="message === saved ? 'status' : 'alert'" data-testid="rates-status">{{ message }}</p>

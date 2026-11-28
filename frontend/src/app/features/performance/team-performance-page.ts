@@ -181,6 +181,9 @@ export class TeamPerformancePage {
   );
   protected readonly intro = computed(() => {
     const cycle = this.cycle();
+    if (!cycle && this.team.isLoading()) {
+      return 'Checking for an open appraisal cycle.';
+    }
     if (!cycle) {
       return 'No appraisal cycle is open. HR opens one each year, and you’ll be told when they do.';
     }

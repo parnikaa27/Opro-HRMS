@@ -45,7 +45,7 @@ const FAILED = "That didn't save. Try again in a moment.";
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="goalsForm().submitting()" data-testid="goals-save">Save</button>
+        <button type="submit" class="primary-button" [disabled]="goalsForm().submitting()" [attr.aria-busy]="goalsForm().submitting()" data-testid="goals-save">Save</button>
       </div>
     </form>
   `,

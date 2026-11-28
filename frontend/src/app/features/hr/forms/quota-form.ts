@@ -40,7 +40,7 @@ const FAILED = "That didn't save. Try again in a moment.";
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="quotaForm().submitting()" data-testid="quota-submit">{{ quota() ? 'Save' : 'Add quota' }}</button>
+        <button type="submit" class="primary-button" [disabled]="quotaForm().submitting()" [attr.aria-busy]="quotaForm().submitting()" data-testid="quota-submit">{{ quota() ? 'Save' : 'Add quota' }}</button>
       </div>
     </form>
   `,

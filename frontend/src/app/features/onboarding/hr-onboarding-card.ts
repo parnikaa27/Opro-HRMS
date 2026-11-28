@@ -28,7 +28,7 @@ const FAILED = "That didn't save. Try again in a moment.";
                 <label>Ask for <input [formField]="firstDayForm.contact" placeholder="Ananya Iyer" data-testid="first-day-contact" /></label>
               </div>
               <app-field-error id="first-day-time-error" [errors]="firstDayForm.time().errors()" [isTouched]="firstDayForm.time().touched()" />
-              <button type="submit" class="secondary-button" [disabled]="firstDayForm().submitting()" data-testid="save-first-day">Save first day</button>
+              <button type="submit" class="secondary-button" [disabled]="firstDayForm().submitting()" [attr.aria-busy]="firstDayForm().submitting()" data-testid="save-first-day">Save first day</button>
               @if (failure()) {
                 <p class="row-error" role="alert">{{ failure() }}</p>
               }

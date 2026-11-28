@@ -39,7 +39,7 @@ const MAX_REASON = 300;
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="adjustForm().submitting()" data-testid="adjust-submit">Save adjustment</button>
+        <button type="submit" class="primary-button" [disabled]="adjustForm().submitting()" [attr.aria-busy]="adjustForm().submitting()" data-testid="adjust-submit">Save adjustment</button>
       </div>
     </form>
   `,

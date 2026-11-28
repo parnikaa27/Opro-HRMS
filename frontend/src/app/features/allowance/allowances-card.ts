@@ -3,11 +3,12 @@ import { StatusPill } from '../../shared/ui/status-pill';
 import { maldivesToday } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { AllowanceApi, describeMonthly, GRANT_STATUS, money } from './allowance-api';
+import { ListSkeleton } from '../../shared/ui/list-skeleton';
 
 // On someone's profile: what they get every month, and one-off grants. Read only; HR changes them.
 @Component({
   selector: 'app-allowances-card',
-  imports: [StatusPill],
+  imports: [ListSkeleton, StatusPill],
   template: `
     <section class="card card-pad" data-testid="allowances-card">
       <div class="card-heading"><div><h2>Allowances</h2></div></div>
@@ -17,7 +18,11 @@ import { AllowanceApi, describeMonthly, GRANT_STATUS, money } from './allowance-
         @for (allowance of current(); track allowance.id) {
           <div class="goal-line" data-testid="my-allowance"><strong>{{ allowance.typeName }}</strong><span>{{ describe(allowance, today) }}</span></div>
         } @empty {
-          <p class="card-note">No monthly allowances. HR adds them, and you'll be told.</p>
+          @if (allowances.isLoading() && current().length === 0) {
+            <app-list-skeleton />
+          } @else {
+            <p class="card-note">No monthly allowances. HR adds them, and you'll be told.</p>
+          }
         }
         @for (grant of grants(); track grant.id) {
           <div class="goal-line" data-testid="my-grant">

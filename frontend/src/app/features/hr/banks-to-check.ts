@@ -37,7 +37,7 @@ import { HrApi } from './hr-api';
             <div><small>ACCOUNT</small><strong>{{ bank.accountName }}, {{ bank.accountNumber }} {{ bank.currency }}</strong></div>
             <div class="request-actions labeled">
               <button type="button" class="decline" [disabled]="decisions.busyId() === bank.employeeId" (click)="declining.set(bank)" data-testid="bank-send-back"><app-icon name="x" [size]="16" /> Send back</button>
-              <button type="button" class="approve" [disabled]="decisions.busyId() === bank.employeeId" (click)="verify(bank)" data-testid="bank-verify"><app-icon name="check" [size]="16" /> Verify</button>
+              <button type="button" class="approve" [disabled]="decisions.busyId() === bank.employeeId" [attr.aria-busy]="decisions.busyId() === bank.employeeId" (click)="verify(bank)" data-testid="bank-verify"><app-icon name="check" [size]="16" /> Verify</button>
             </div>
             @if (decisions.failedId() === bank.employeeId) {
               <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>

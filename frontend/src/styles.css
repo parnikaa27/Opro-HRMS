@@ -72,6 +72,11 @@ body {
   .no-print {
     display: none !important;
   }
+
+  /* Paper is white. The page's tint would only spend ink. */
+  body {
+    background: white;
+  }
 }
 
 @layer components {

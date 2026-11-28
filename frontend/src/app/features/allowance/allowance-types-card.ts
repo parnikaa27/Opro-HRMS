@@ -38,7 +38,7 @@ const MAX_NAME = 60;
             <span class="sr-only">A kind of allowance</span>
             <input [formField]="typeForm.name" placeholder="Uniform" data-testid="allowance-type-name" aria-describedby="allowance-type-error" />
           </label>
-          <button type="submit" class="secondary-button" [disabled]="typeForm().submitting()" data-testid="add-allowance-type">Add</button>
+          <button type="submit" class="secondary-button" [disabled]="typeForm().submitting()" [attr.aria-busy]="typeForm().submitting()" data-testid="add-allowance-type">Add</button>
         </form>
         <app-field-error id="allowance-type-error" [errors]="typeForm.name().errors()" [isTouched]="typeForm.name().touched()" />
         @if (failure()) {

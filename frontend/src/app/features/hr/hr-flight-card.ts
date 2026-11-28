@@ -23,7 +23,7 @@ const MAX_ALLOWANCE = 1_000_000;
       } @else if (year(); as current) {
         <form novalidate class="inline-form" (submit)="save($event)">
           <label>Allowance for {{ current.year }} (USD) <input type="number" step="1" [formField]="allowanceForm.amountUsd" data-testid="allowance-amount" /></label>
-          <button type="submit" class="secondary-button" [disabled]="allowanceForm().submitting() || allowanceForm().invalid()" data-testid="allowance-submit">Set allowance</button>
+          <button type="submit" class="secondary-button" [disabled]="allowanceForm().submitting() || allowanceForm().invalid()" [attr.aria-busy]="allowanceForm().submitting()" data-testid="allowance-submit">Set allowance</button>
         </form>
         @if (failure()) {
           <p class="row-error" role="alert">{{ failure() }}</p>

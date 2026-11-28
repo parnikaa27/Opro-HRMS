@@ -41,7 +41,7 @@ const toMinutes = (time: string) => {
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="scheduleForm().submitting()" data-testid="schedule-submit">Save change</button>
+        <button type="submit" class="primary-button" [disabled]="scheduleForm().submitting()" [attr.aria-busy]="scheduleForm().submitting()" data-testid="schedule-submit">Save change</button>
       </div>
     </form>
   `,

@@ -79,7 +79,7 @@ const FAILED = "That didn't save. Try again in a moment.";
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="policyForm().submitting()" data-testid="policy-submit">{{ type() ? 'Save' : 'Add leave type' }}</button>
+        <button type="submit" class="primary-button" [disabled]="policyForm().submitting()" [attr.aria-busy]="policyForm().submitting()" data-testid="policy-submit">{{ type() ? 'Save' : 'Add leave type' }}</button>
       </div>
     </form>
   `,

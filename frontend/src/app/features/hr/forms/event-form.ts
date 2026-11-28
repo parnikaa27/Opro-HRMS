@@ -25,7 +25,7 @@ const MAX_NAME = 40;
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="eventForm().submitting()" data-testid="event-submit">Save</button>
+        <button type="submit" class="primary-button" [disabled]="eventForm().submitting()" [attr.aria-busy]="eventForm().submitting()" data-testid="event-submit">Save</button>
       </div>
     </form>
   `,

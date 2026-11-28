@@ -67,7 +67,7 @@ const PLACEHOLDERS: Record<FixCategory, string> = {
 
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="fixForm().submitting()" data-testid="fix-submit">
+        <button type="submit" class="primary-button" [disabled]="fixForm().submitting()" [attr.aria-busy]="fixForm().submitting()" data-testid="fix-submit">
           {{ fixForm().submitting() ? 'Sending…' : isSuperAdmin() ? 'Fix my record' : 'Send to my manager' }} <app-icon name="arrow" [size]="16" />
         </button>
       </div>

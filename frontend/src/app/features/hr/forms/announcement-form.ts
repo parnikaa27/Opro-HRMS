@@ -27,7 +27,7 @@ const MAX_BODY = 500;
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="announcementForm().submitting()" data-testid="announcement-submit">{{ announcement() ? 'Save' : 'Post' }}</button>
+        <button type="submit" class="primary-button" [disabled]="announcementForm().submitting()" [attr.aria-busy]="announcementForm().submitting()" data-testid="announcement-submit">{{ announcement() ? 'Save' : 'Post' }}</button>
       </div>
     </form>
   `,

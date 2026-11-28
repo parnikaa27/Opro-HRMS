@@ -12,10 +12,11 @@ const STATUS: Record<CorrectionRequest['status'], { label: string; tone: Tone }>
 };
 
 import { fixCategoryLabel } from './fix-categories';
+import { ListSkeleton } from '../../shared/ui/list-skeleton';
 
 @Component({
   selector: 'app-correction-list',
-  imports: [Icon, StatusPill],
+  imports: [Icon, ListSkeleton, StatusPill],
   template: `
     <section class="card request-history">
       <div class="card-heading">
@@ -34,7 +35,11 @@ import { fixCategoryLabel } from './fix-categories';
           <app-status-pill [tone]="status[item.status].tone">{{ isWaitingForHr(item) ? 'Waiting for HR' : status[item.status].label }}</app-status-pill>
         </div>
       } @empty {
-        <p class="attendance-off">No fixes requested. If you miss a punch, ask for a fix and it shows up here.</p>
+        @if (isLoading()) {
+          <app-list-skeleton />
+        } @else {
+          <p class="attendance-off">No fixes requested. If you miss a punch, ask for a fix and it shows up here.</p>
+        }
       }
     </section>
   `,
@@ -43,6 +48,8 @@ import { fixCategoryLabel } from './fix-categories';
 })
 export class CorrectionList {
   readonly corrections = input.required<readonly CorrectionRequest[]>();
+  // True while the first answer is on its way, so the card shows placeholders and not "no fixes".
+  readonly isLoading = input(false);
   protected readonly sorted = computed(() => [...this.corrections()].sort((first, second) => second.date.localeCompare(first.date)));
   protected readonly status = STATUS;
   protected readonly isWaitingForHr = isWaitingForHr;

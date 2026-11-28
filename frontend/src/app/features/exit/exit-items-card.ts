@@ -38,7 +38,7 @@ const MAX_NAME = 60;
             <span class="sr-only">Something people hand back</span>
             <input [formField]="itemForm.name" placeholder="Parking pass" data-testid="exit-item-name" aria-describedby="exit-item-error" />
           </label>
-          <button type="submit" class="secondary-button" [disabled]="itemForm().submitting()" data-testid="add-exit-item">Add</button>
+          <button type="submit" class="secondary-button" [disabled]="itemForm().submitting()" [attr.aria-busy]="itemForm().submitting()" data-testid="add-exit-item">Add</button>
         </form>
         <app-field-error id="exit-item-error" [errors]="itemForm.name().errors()" [isTouched]="itemForm.name().touched()" />
         @if (failure()) {

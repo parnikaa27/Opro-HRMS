@@ -24,7 +24,7 @@ const MAX_REASON = 500;
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button danger" [disabled]="resignForm().submitting()" data-testid="resign-submit">Put in my resignation</button>
+        <button type="submit" class="primary-button danger" [disabled]="resignForm().submitting()" [attr.aria-busy]="resignForm().submitting()" data-testid="resign-submit">Put in my resignation</button>
       </div>
     </form>
   `,

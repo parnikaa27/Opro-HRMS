@@ -28,7 +28,7 @@ const MAX_TEXT = 80;
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="insuranceForm().submitting()" data-testid="insurance-submit">Save</button>
+        <button type="submit" class="primary-button" [disabled]="insuranceForm().submitting()" [attr.aria-busy]="insuranceForm().submitting()" data-testid="insurance-submit">Save</button>
       </div>
     </form>
   `,

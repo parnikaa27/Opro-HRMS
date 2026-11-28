@@ -42,7 +42,7 @@ const FAILED = "That didn't save. Check your connection and try again.";
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="bankForm().submitting()" data-testid="bank-submit">Send to HR</button>
+        <button type="submit" class="primary-button" [disabled]="bankForm().submitting()" [attr.aria-busy]="bankForm().submitting()" data-testid="bank-submit">Send to HR</button>
       </div>
     </form>
   `,

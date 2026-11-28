@@ -130,7 +130,7 @@ const KINDS: readonly { value: LeaveKind; label: string }[] = [
 
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="leaveForm().submitting()" data-testid="leave-submit">
+        <button type="submit" class="primary-button" [disabled]="leaveForm().submitting()" [attr.aria-busy]="leaveForm().submitting()" data-testid="leave-submit">
           {{ leaveForm().submitting() ? 'Sending…' : 'Submit request' }} <app-icon name="arrow" [size]="16" />
         </button>
       </div>

@@ -58,7 +58,7 @@ import { SummaryRow } from './summary-row';
       @if (corrections.error()) {
         <p class="attendance-off">Your punch fixes didn't load. Refresh the page to try again.</p>
       } @else {
-        <app-correction-list [corrections]="correctionList()" />
+        <app-correction-list [corrections]="correctionList()" [isLoading]="corrections.isLoading() && correctionList().length === 0" />
       }
     </div>
 

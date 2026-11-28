@@ -63,7 +63,7 @@ const FAILED = "That didn't save. Try again in a moment.";
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="appraisalForm().submitting()" data-testid="appraisal-submit">Save appraisal</button>
+        <button type="submit" class="primary-button" [disabled]="appraisalForm().submitting()" [attr.aria-busy]="appraisalForm().submitting()" data-testid="appraisal-submit">Save appraisal</button>
       </div>
     </form>
   `,

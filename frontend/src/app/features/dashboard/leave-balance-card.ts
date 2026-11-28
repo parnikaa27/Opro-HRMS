@@ -23,7 +23,7 @@ const available = ({ entitled, taken, pending }: LeaveBalance) => entitled - tak
       @if (balances.error()) {
         <p class="attendance-off">Your balance didn't load. Refresh the page to try again.</p>
       } @else {
-        <div class="leave-stats">
+        <div class="leave-stats" [class.is-loading]="balances.isLoading() && total() === 0">
           <div class="big-stat">
             <strong data-testid="days-available">{{ total() }}</strong>
             <span>days available</span>

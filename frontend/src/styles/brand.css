@@ -285,6 +285,40 @@ main > :not(div) > * + .contents > .card:first-child,
   visibility: hidden;
 }
 
+/* A button that's saving keeps its size and swaps its words for a spinner, so nobody clicks twice. */
+button[aria-busy='true'] {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+
+  app-icon {
+    visibility: hidden;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 15px;
+    height: 15px;
+    margin: auto;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+}
+
+/* Saving isn't the same as unavailable, so the button keeps its colour. */
+.primary-button[aria-busy='true']:disabled {
+  opacity: 0.9;
+}
+
+.secondary-button[aria-busy='true']::after {
+  border-color: rgba(98, 100, 103, 0.3);
+  border-top-color: #626467;
+}
+
 /* Placeholder lines with a slow sweep of light. */
 .is-loading :is(strong, small, p),
 .skeleton-line {
@@ -378,6 +412,20 @@ input[type='radio'] {
 
   &::first-letter {
     text-transform: uppercase;
+  }
+}
+
+/* On a phone the figures sit two by two, still as one strip with hairlines between. One to a row made four tall cells
+   with thick gaps, and pushed everything else down the page. */
+@media (max-width: 620px) {
+  .manager-stats,
+  .summary-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+  }
+
+  .stat-card {
+    min-height: 0;
   }
 }
 
@@ -591,6 +639,12 @@ dialog.modal[open] {
 @keyframes bar-rise {
   from {
     transform: scaleY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 

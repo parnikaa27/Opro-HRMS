@@ -93,7 +93,7 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
               </div>
               <div class="request-actions">
                 <button type="button" class="decline" title="Decline" [attr.aria-label]="'Decline ' + request.employeeName + '’s request'" [disabled]="decisions.busyId() === request.id" (click)="declining.set(request)" data-testid="reject"><app-icon name="x" [size]="17" /></button>
-                <button type="button" class="approve" title="Approve" [attr.aria-label]="'Approve ' + request.employeeName + '’s request'" [disabled]="decisions.busyId() === request.id" (click)="approve(request)" data-testid="approve"><app-icon name="check" [size]="17" /></button>
+                <button type="button" class="approve" title="Approve" [attr.aria-label]="'Approve ' + request.employeeName + '’s request'" [disabled]="decisions.busyId() === request.id" [attr.aria-busy]="decisions.busyId() === request.id" (click)="approve(request)" data-testid="approve"><app-icon name="check" [size]="17" /></button>
               </div>
             </div>
             @if (decisions.failedId() === request.id) {

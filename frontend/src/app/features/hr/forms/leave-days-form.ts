@@ -42,7 +42,7 @@ const FAILED = "That didn't save. Try again in a moment.";
           <button type="button" class="secondary-button" [disabled]="daysForm().submitting()" (click)="takeAway()" data-testid="days-remove">Take it away</button>
         }
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="daysForm().submitting()" data-testid="days-submit">Save days</button>
+        <button type="submit" class="primary-button" [disabled]="daysForm().submitting()" [attr.aria-busy]="daysForm().submitting()" data-testid="days-submit">Save days</button>
       </div>
     </form>
   `,

@@ -42,7 +42,7 @@ const LAST_FOUR = /^[A-Za-z0-9]{4}$/;
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="visaForm().submitting()" data-testid="visa-submit">Save</button>
+        <button type="submit" class="primary-button" [disabled]="visaForm().submitting()" [attr.aria-busy]="visaForm().submitting()" data-testid="visa-submit">Save</button>
       </div>
     </form>
   `,

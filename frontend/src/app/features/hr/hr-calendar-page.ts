@@ -103,7 +103,11 @@ const byDate = <T extends { date: string }>(items: readonly T[]) => [...items].s
               <span></span>
             </div>
           } @empty {
-            <p class="attendance-off">No company events in {{ year() }}.</p>
+            @if (isEventsLoading()) {
+              <app-list-skeleton />
+            } @else {
+              <p class="attendance-off">No company events in {{ year() }}.</p>
+            }
           }
         </section>
       </div>
@@ -136,6 +140,7 @@ export class HrCalendarPage {
 
   protected readonly holidayList = computed(() => byDate(valueOr(this.holidays, [])));
   protected readonly eventList = computed(() => byDate(valueOr(this.events, [])));
+  protected readonly isEventsLoading = computed(() => this.events.isLoading() && this.eventList().length === 0);
   protected readonly editingHoliday = computed(() => {
     const editing = this.editing();
     return editing?.kind === 'holiday' ? editing.item : undefined;

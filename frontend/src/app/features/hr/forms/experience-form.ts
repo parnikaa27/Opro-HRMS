@@ -32,7 +32,7 @@ const MAX_TEXT = 120;
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="experienceForm().submitting()" data-testid="experience-submit">Add</button>
+        <button type="submit" class="primary-button" [disabled]="experienceForm().submitting()" [attr.aria-busy]="experienceForm().submitting()" data-testid="experience-submit">Add</button>
       </div>
     </form>
   `,

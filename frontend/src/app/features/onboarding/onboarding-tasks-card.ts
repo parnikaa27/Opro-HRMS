@@ -49,7 +49,7 @@ const MAX_DAYS = 90;
           </div>
           <app-field-error id="onboarding-task-name-error" [errors]="taskForm.name().errors()" [isTouched]="taskForm.name().touched()" />
           <app-field-error id="onboarding-task-days-error" [errors]="taskForm.days().errors()" [isTouched]="taskForm.days().touched()" />
-          <button type="submit" class="secondary-button" [disabled]="taskForm().submitting()" data-testid="add-onboarding-task">Add task</button>
+          <button type="submit" class="secondary-button" [disabled]="taskForm().submitting()" [attr.aria-busy]="taskForm().submitting()" data-testid="add-onboarding-task">Add task</button>
         </form>
         @if (failure()) {
           <p class="row-error" role="alert">{{ failure() }}</p>

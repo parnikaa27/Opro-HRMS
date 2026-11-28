@@ -107,6 +107,47 @@ for (const { role, id, routes } of ROLES) {
   });
 }
 
+for (const { role, id, routes } of ROLES) {
+  test(`no page ${role} opens says "nothing here" or shows a zero before its data arrives`, async ({ page }) => {
+    test.slow();
+    await signInAs(page, id);
+    // Every answer but the session's is held at a gate, so each page is looked at while it is still loading.
+    let open: () => void = () => undefined;
+    let gate = Promise.resolve();
+    const shut = () => {
+      gate = new Promise<void>((resolve) => (open = resolve));
+    };
+    await page.route('**/api/**', async (route) => {
+      if (!/\/api\/(me|session)/.test(route.request().url())) {
+        await gate;
+      }
+      await route.continue().catch(() => undefined);
+    });
+
+    for (const route of routes) {
+      shut();
+      await page.goto(route);
+      // Some pages take their heading from the data, so the page being up is the splash going and the page area showing.
+      await expect(page.getByTestId('boot-splash')).toHaveCount(0);
+      await expect(page.getByRole('main')).toBeVisible();
+
+      // An empty state, or a figure that isn't marked as loading, would be a claim the page can't back yet.
+      const early = await page.evaluate(() => ({
+        emptyStates: [...document.querySelectorAll('main .attendance-off')].filter((note) => note.getClientRects().length > 0).map((note) => note.textContent?.trim()),
+        figures: [...document.querySelectorAll('main :is([data-testid^=stat-], [data-testid^=metric-], [data-testid=days-available])')]
+          .filter((figure) => figure.getClientRects().length > 0 && !figure.closest('.is-loading'))
+          .map((figure) => `${figure.getAttribute('data-testid')}: ${figure.textContent?.trim()}`),
+      }));
+      expect.soft(early.emptyStates, `${route} shows an empty state while loading`).toEqual([]);
+      expect.soft(early.figures, `${route} shows figures while loading`).toEqual([]);
+
+      open();
+      await settle(page);
+    }
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+  });
+}
+
 test('the sign in page shows the logo, fits a phone and logs no errors', async ({ page }) => {
   const errors = collectErrors(page);
   await page.setViewportSize({ width: 375, height: 812 });
@@ -152,6 +193,28 @@ test('a slow page shows the loading line, and it goes once the page is there', a
   release();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Leave & time off');
   await expect(page.getByTestId('route-progress')).toHaveCount(0);
+});
+
+test('a button says it is saving while a save is on its way', async ({ page }) => {
+  await signInAs(page, 'OPR-0002');
+  await page.goto('/hr/policy');
+  const save = page.getByTestId('steps-submit');
+  await expect(save).toBeEnabled();
+  let release: () => void = () => undefined;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/api/hr/approval-rules', async (route) => {
+    if (route.request().method() !== 'GET') {
+      await held;
+    }
+    await route.continue();
+  });
+
+  await save.click();
+  await expect(save).toHaveAttribute('aria-busy', 'true');
+  await expect(save).toBeDisabled();
+
+  release();
+  await expect(save).toHaveAttribute('aria-busy', 'false');
 });
 
 test('headings and text use Opro’s typeface, loaded from this site', async ({ page }) => {

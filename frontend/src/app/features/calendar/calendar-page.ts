@@ -7,6 +7,7 @@ import { addDays, addMonths, datesBetween, dayOfMonth, formatMonth, formatShortD
 import { valueOr } from '../../shared/utils/resource';
 import { HolidaysApi } from '../holidays/holidays-api';
 import { TeamApi, ViewScope } from '../team/team-api';
+import { ListSkeleton } from '../../shared/ui/list-skeleton';
 
 const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 const DAYS_PER_WEEK = 7;
@@ -22,7 +23,7 @@ interface CalendarCell {
 
 @Component({
   selector: 'app-calendar-page',
-  imports: [Icon],
+  imports: [Icon, ListSkeleton],
   template: `
     <div class="page-view">
       <div class="page-title">
@@ -78,7 +79,11 @@ interface CalendarCell {
                 </div>
               </div>
             } @empty {
-              <p class="attendance-off">No more holidays on the calendar yet.</p>
+              @if (isUpcomingLoading()) {
+                <app-list-skeleton />
+              } @else {
+                <p class="attendance-off">No more holidays on the calendar yet.</p>
+              }
             }
           </section>
           <section class="card holiday-policy">
@@ -143,6 +148,8 @@ export class CalendarPage {
       .sort((first, second) => first.date.localeCompare(second.date))
       .slice(0, UPCOMING_COUNT),
   );
+
+  protected readonly isUpcomingLoading = computed(() => this.thisYearHolidays.isLoading() && this.upcoming().length === 0);
 
   protected readonly company = COMPANY;
   protected readonly weekdays = WEEKDAYS;

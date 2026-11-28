@@ -32,7 +32,7 @@ import { AllowanceApi, money } from './allowance-api';
             <div><small>{{ grant.typeName.toUpperCase() }}</small><strong>{{ money(grant.amount, grant.currency) }}</strong></div>
             <div class="request-actions labeled">
               <button type="button" class="decline" [disabled]="decisions.busyId() === grant.id" (click)="declining.set(grant)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
-              <button type="button" class="approve" [disabled]="decisions.busyId() === grant.id" (click)="approve(grant)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
+              <button type="button" class="approve" [disabled]="decisions.busyId() === grant.id" [attr.aria-busy]="decisions.busyId() === grant.id" (click)="approve(grant)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
             </div>
             @if (decisions.failedId() === grant.id) {
               <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>
