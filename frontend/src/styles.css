@@ -9,21 +9,21 @@
   --font-display: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
 
-  --color-canvas: #f5f8fa;
+  --color-canvas: #f6f8f6;
   --color-card: #ffffff;
-  --color-line: #dee3e8;
-  --color-ink: #0b294a;
-  --color-soft: #556678;
-  --color-navy: #072546;
+  --color-line: #e1e3e1;
+  --color-ink: #1d2c27;
+  --color-soft: #5e6662;
+  --color-navy: #1a2824;
 
-  --color-sea: #027581;
-  --color-sea-dark: #055864;
-  --color-sea-soft: #e5f6f8;
+  --color-sea: #287760;
+  --color-sea-dark: #1c5a48;
+  --color-sea-soft: #eaf5f0;
   --color-on-sea: #ffffff;
   --color-coral: #b8442f;
   --color-coral-soft: #fff0ed;
-  --color-ok: #065561;
-  --color-ok-soft: #e5f6f8;
+  --color-ok: #195745;
+  --color-ok-soft: #eaf5f0;
   --color-late: #95610e;
   --color-late-soft: #fff4dd;
   --color-danger: #b8442f;
@@ -32,7 +32,7 @@
   --color-leave-soft: #eee8ff;
 
   /* Flat, like print: an edge instead of a soft shadow, and tight corners. */
-  --shadow-lift: 0 1px 0 rgb(11 41 74 / 0.04);
+  --shadow-lift: 0 1px 0 rgb(29 44 39 / 0.04);
   --radius-lg: 5px;
   --radius-xl: 6px;
   --radius-2xl: 8px;
@@ -55,8 +55,7 @@ body {
 }
 
 .status-pill.neutral {
-  background: #f0f3f5;
-  color: #5e6e7f;
+  color: #5e6662;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -104,9 +103,9 @@ body {
   padding: 6px;
   list-style: none;
   background: white;
-  border: 1px solid #e7ecf1;
+  border: 1px solid #eaecea;
   border-radius: 6px;
-  box-shadow: 0 14px 34px rgba(7, 37, 70, 0.12);
+  box-shadow: 0 14px 34px rgba(26, 40, 36, 0.12);
 
   a {
     display: flex;
@@ -230,7 +229,7 @@ body {
   place-items: center;
   border-radius: 6px;
   border: 2px solid rgba(255, 255, 255, 0.2);
-  background: #224163;
+  background: #2f453d;
   color: white;
   font: 650 22px 'Hanken Grotesk Variable';
 }
@@ -275,7 +274,7 @@ dialog.modal {
   color: var(--ink);
 
   &::backdrop {
-    background: rgba(0, 23, 50, 0.55);
+    background: rgba(12, 26, 22, 0.55);
     backdrop-filter: blur(3px);
   }
 
@@ -450,7 +449,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   max-width: none;
 
   &.future {
-    background: #f0f3f5;
+    background: #f1f3f1;
   }
 }
 
@@ -546,7 +545,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   label {
     display: grid;
     gap: 6px;
-    color: #4d6177;
+    color: #59615d;
     font-size: 12px;
     font-weight: 700;
   }
@@ -554,7 +553,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   input,
   select {
     width: 100%;
-    border: 1px solid #e0e5ea;
+    border: 1px solid #e3e5e3;
     border-radius: 5px;
     padding: 10px;
     outline: 0;
@@ -564,7 +563,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
 
     &:focus {
       border-color: var(--aqua);
-      box-shadow: 0 0 0 3px #e3f5f7;
+      box-shadow: 0 0 0 3px #e8f4ef;
     }
   }
 }
@@ -807,14 +806,14 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   margin-block-end: 14px;
   padding: 3px;
   border-radius: 5px;
-  background: #f2f5f7;
+  background: #f3f5f3;
 
   button {
     padding: 6px 11px;
     border: 0;
     border-radius: 4px;
     background: transparent;
-    color: #5f6e7e;
+    color: #666f6a;
     font-size: 12px;
     font-weight: 700;
   }
@@ -822,7 +821,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   button[aria-pressed='true'] {
     background: white;
     color: var(--navy);
-    box-shadow: 0 1px 5px rgba(14, 44, 77, 0.12);
+    box-shadow: 0 1px 5px rgba(32, 47, 42, 0.12);
   }
 }
 
@@ -1217,13 +1216,13 @@ label.check-label {
     min-width: 38px;
     padding: 5px 4px;
     border-radius: 5px;
-    background: #e3f5f7;
+    background: #e8f4ef;
     color: var(--aqua-dark);
     font-variant-numeric: tabular-nums;
   }
 
   li.off {
-    background: #f2f5f7;
+    background: #f3f5f3;
     color: var(--muted);
   }
 

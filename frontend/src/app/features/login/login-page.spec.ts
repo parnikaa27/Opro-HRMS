@@ -31,7 +31,7 @@ describe('LoginPage', () => {
 
     const buttons = [...element.querySelectorAll('[data-testid^=login-as-]')];
     expect(buttons.map((button) => button.getAttribute('data-testid'))).toEqual(['login-as-OPR-0004', 'login-as-OPR-0002', 'login-as-OPR-0001', 'login-as-OPR-0018']);
-    expect(buttons.map((button) => button.querySelector('app-status-pill')?.textContent?.trim())).toEqual(['HOD', 'HR', 'Super admin', undefined]);
+    expect(buttons.map((button) => button.querySelector('.login-role')?.textContent?.trim())).toEqual(['HOD', 'HR', 'Super admin', undefined]);
   });
 
   it('shows the logo, and placeholder rows until the list arrives', async () => {
@@ -39,7 +39,7 @@ describe('LoginPage', () => {
     TestBed.tick();
     const element = fixture.nativeElement as HTMLElement;
 
-    expect(element.querySelector('.login-brand [data-testid=logo]')).not.toBeNull();
+    expect(element.querySelector('[data-testid=logo]')).not.toBeNull();
     expect(element.querySelector('[data-testid=list-loading]')).not.toBeNull();
 
     await respond(http, { '/api/session/users': people });

@@ -20,7 +20,7 @@ const MARGIN = 14;
 const TITLE_LINE = 16;
 const NOTE_LINE = 22;
 const TABLE_TOP = 28;
-const NAVY = '#072546';
+const NAVY = '#1a2824';
 const COLUMN_PADDING = 2;
 
 const save = (blob: Blob, fileName: string) => {

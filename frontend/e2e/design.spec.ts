@@ -57,7 +57,8 @@ const settle = async (page: Page) => {
 // How far the page spills past the screen, and every pair of cards that sit closer than the design's gap.
 const measure = (page: Page) =>
   page.evaluate((gap) => {
-    const cards = [...document.querySelectorAll('main .card, main .stat-card, main .welcome, main .id-card')]
+    // Figures in a strip are cells of one card, so the strip counts and its cells don't.
+    const cards = [...document.querySelectorAll('main .card:not(.summary-row > *), main .manager-stats, main .summary-row, main .welcome, main .id-card')]
       .filter((card) => card.getClientRects().length > 0)
       .map((card) => ({ card, box: card.getBoundingClientRect() }));
     const label = ({ card }: (typeof cards)[number]) => card.getAttribute('data-testid') ?? card.className;

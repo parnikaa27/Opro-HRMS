@@ -210,7 +210,7 @@ export class TeamOverviewPage {
   protected readonly declining = signal<LeaveRequest | undefined>(undefined);
 
   protected readonly greeting = greetingFor(maldivesHour());
-  protected readonly dateLabel = formatBannerDate(this.today).toUpperCase();
+  protected readonly dateLabel = formatBannerDate(this.today);
   protected readonly firstName = computed(() => this.session.user()?.fullName.split(' ')[0] ?? '');
 
   protected readonly members = computed(() => [...valueOr(this.team, [])].sort((first, second) => first.fullName.localeCompare(second.fullName)));

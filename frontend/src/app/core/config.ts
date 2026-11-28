@@ -10,7 +10,7 @@ export const COMPANY = {
   legalName: 'Opro Pvt Ltd',
   tagline: 'People first, always.',
   address: 'Malé, Republic of Maldives',
-  // Where Malé sits on the chart. Shown as a small detail beside the chart lines.
+  // Where Malé sits on the chart. Shown beside the chart lines on the sign in page.
   coordinates: '4.1755° N, 73.5093° E',
   hrEmail: 'hr@opro.mv',
   privacyUrl: 'https://opro.mv/privacy',

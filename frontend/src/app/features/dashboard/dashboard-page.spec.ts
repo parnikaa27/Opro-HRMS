@@ -32,7 +32,7 @@ describe('DashboardPage', () => {
     const root = await render([day(TODAY, 'late', [punch(TODAY, '09:30', 'in')])]);
 
     expect(text(root.querySelector('[data-testid=greeting]') as HTMLElement)).toBe('Good morning, Arjun.');
-    expect(text(root.querySelector('.welcome p') as HTMLElement)).toBe('THURSDAY, 12 NOVEMBER');
+    expect(text(root.querySelector('.welcome p') as HTMLElement)).toBe('Thursday, 12 November');
     expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('You punched in late today.');
   });
 

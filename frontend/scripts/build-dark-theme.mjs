@@ -6,8 +6,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const SOURCES = ['src/styles/portal.css', 'src/styles/brand.css', 'src/styles.css'];
 const OUTPUT = 'src/styles/dark.css';
 
-// Pieces that are dark on purpose in the design (navy sidebar, staff card, aqua banner and buttons) stay as they are.
-const KEEP = /\.sidebar|\.login-brand|\.login-coords|\.login-note|\.login-lead|\.login-foot|\.route-progress|\.logo-|\.location-|\.workspace-label|\.welcome|\.id-card|\.id-top|\.id-profile|\.portrait-|\.id-details|\.id-footer|\.primary-button|\.approve\b|\.success-state > div|\.today span|backdrop/;
+// Pieces that are dark or coloured on purpose (the staff card, the sign in picture, main buttons, count badges) stay as they are.
+const KEEP = /\.login-art|\.id-card|\.id-top|\.id-profile|\.portrait-|\.id-details|\.id-footer|\.primary-button|\.approve\b|\.success-state > div|\.today span|\.sidebar nav a b|\.route-progress|backdrop/;
 
 // The dark surfaces, as OKLCH lightness: page, then cards a step above it, then lines a step above that.
 const PAGE = 0.19;
@@ -112,7 +112,7 @@ const hex = (rgb) => `#${rgb.map((channel) => channel.toString(16).padStart(2, '
 
 // The rules. Light surfaces turn into dark ones that keep a hint of their tint, dark text turns light,
 // coloured text is lifted until it reads on dark, and anything already dark or see-through is left alone.
-const NAVY_HUE = toOklch([0x07, 0x25, 0x46]).hue;
+const NAVY_HUE = toOklch([0x1a, 0x28, 0x24]).hue;
 const surfaceTint = (colour) =>
   colour.chroma < NEUTRAL_CHROMA ? { hue: NAVY_HUE, chroma: NAVY_TINT } : { hue: colour.hue, chroma: Math.min(Math.max(colour.chroma, NAVY_TINT), TINT_CHROMA) };
 

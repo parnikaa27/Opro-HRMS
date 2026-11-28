@@ -25,7 +25,7 @@ import { WelcomeBanner } from './welcome-banner';
     <app-logo data-testid="logo" />
     <app-logo [isCompact]="true" data-testid="compact-logo" />
     <app-circle-progress [percent]="150" label="9h" sub="of 8 hours" colour="amber" />
-    <app-welcome-banner dateLabel="THURSDAY, 12 NOVEMBER" heading="Good morning, Arjun." line="Here’s your day." />
+    <app-welcome-banner dateLabel="Thursday, 12 November" heading="Good morning, Arjun." line="Here’s your day." />
     <app-list-skeleton [count]="2" />
   `,
 })
@@ -86,8 +86,7 @@ describe('shared UI', () => {
   it('renders the welcome banner and a loading skeleton', async () => {
     const element = await render();
 
-    expect(text(element.querySelector('.welcome') as HTMLElement)).toBe('THURSDAY, 12 NOVEMBER Good morning, Arjun. Here’s your day. 4.1755° N, 73.5093° E');
-    expect(element.querySelector('.welcome-art')?.getAttribute('aria-hidden')).toBe('true');
+    expect(text(element.querySelector('.welcome') as HTMLElement)).toBe('Thursday, 12 November Good morning, Arjun. Here’s your day.');
     expect(element.querySelectorAll('[data-testid=list-loading] li')).toHaveLength(2);
   });
 });

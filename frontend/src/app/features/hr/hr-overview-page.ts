@@ -150,7 +150,7 @@ export class HrOverviewPage {
   private readonly nextYear = this.holidaysApi.forYear(() => String(yearOf(this.today) + 1));
 
   protected readonly greeting = greetingFor(maldivesHour());
-  protected readonly dateLabel = formatBannerDate(this.today).toUpperCase();
+  protected readonly dateLabel = formatBannerDate(this.today);
   protected readonly firstName = computed(() => this.session.user()?.fullName.split(' ')[0] ?? '');
   protected readonly preview = PREVIEW;
 

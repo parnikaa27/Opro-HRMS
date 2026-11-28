@@ -85,7 +85,7 @@ export class DashboardPage {
   private readonly lastMonth = this.api.month(() => addMonths(monthOf(this.todayDate), -1));
 
   protected readonly greeting = greetingFor(maldivesHour());
-  protected readonly dateLabel = formatBannerDate(this.todayDate).toUpperCase();
+  protected readonly dateLabel = formatBannerDate(this.todayDate);
   protected readonly firstName = computed(() => this.session.user()?.fullName.split(' ')[0] ?? '');
 
   private readonly days = computed(() => [...valueOr(this.lastMonth, []), ...valueOr(this.thisMonth, [])]);
