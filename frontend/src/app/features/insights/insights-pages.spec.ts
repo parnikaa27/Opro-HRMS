@@ -44,8 +44,8 @@ const DASHBOARD: Dashboard = {
 const HEADCOUNT: ReportTable = {
   title: 'Headcount',
   fileName: 'headcount-2026-11-12',
-  columns: ['Name', 'Department'],
-  rows: [['Karan Mehta', 'Service'], ['Priya Nair', 'Operations']],
+  columns: ['Name', 'Department', 'Joined'],
+  rows: [['Karan Mehta', 'Service', '2019-05-05'], ['Priya Nair', 'Operations', '2022-08-14']],
 };
 const BALANCES: ReportTable = {
   title: 'Leave balances, 2026',
@@ -122,7 +122,8 @@ describe('insights pages', () => {
       URL.createObjectURL = vi.fn(() => 'blob:report');
       URL.revokeObjectURL = vi.fn();
       const root = await render();
-      expect(texts(root, 'report-row')).toEqual(['Karan Mehta Service', 'Priya Nair Operations']);
+      // Dates read like the rest of the portal's tables on screen.
+      expect(texts(root, 'report-row')).toEqual(['Karan Mehta Service 05 May 2019', 'Priya Nair Operations 14 Aug 2022']);
 
       click(root, 'report-balances');
       await respond(http, { [reportUrl('balances')]: BALANCES });

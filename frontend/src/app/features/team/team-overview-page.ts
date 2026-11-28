@@ -158,7 +158,7 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
         </div>
         <div class="chart-area" role="img" [attr.aria-label]="'Daily attendance this month, averaging ' + thisMonthPercent() + '%'">
           @for (bar of bars(); track bar.date) {
-            <i [style.height.%]="bar.isFuture ? 4 : bar.percent" [class.today]="bar.date === today" [class.future]="bar.isFuture" [title]="formatShortDate(bar.date) + (bar.isFuture ? '' : ': ' + bar.percent + '%')"></i>
+            <i [style.height.%]="bar.isFuture ? 4 : bar.percent" [class.today]="bar.date === today" [class.future]="bar.isFuture" [attr.data-tip]="formatShortDate(bar.date) + (bar.isFuture ? '' : ': ' + bar.percent + '%')"></i>
           }
         </div>
         <div class="chart-labels" aria-hidden="true">

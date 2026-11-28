@@ -74,7 +74,7 @@ const NOTES: Record<VisaReader, Record<ExpiryStatus | 'passport' | 'missing', st
             <strong>{{ remaining() }}</strong>
           </div>
         </div>
-        <div class="progress-track" aria-hidden="true"><i [style.width.%]="usedPercent()"></i></div>
+        <div class="progress-track" [class.amber]="status() === 'expiring'" [class.danger]="status() === 'expired'" aria-hidden="true"><i [style.width.%]="usedPercent()"></i></div>
         <small class="visa-note"><app-icon [name]="note().icon" [size]="14" /> {{ note().text }}</small>
       } @else {
         <p class="attendance-off">
@@ -93,7 +93,7 @@ export class VisaCard {
 
   protected readonly notes = computed(() => NOTES[this.reader()]);
   protected readonly isNational = computed(() => this.employee().nationality === 'Maldivian');
-  private readonly status = computed(() => {
+  protected readonly status = computed(() => {
     const visa = this.employee().visa;
     return visa ? expiryStatus(visa.visaExpiry, this.today) : undefined;
   });

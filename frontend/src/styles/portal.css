@@ -601,15 +601,6 @@ main {
   align-items: center;
   gap: 8px;
 }
-.mini-stats i {
-  width: 8px;
-  height: 8px;
-  border-radius: 3px;
-  background: var(--aqua-mark);
-}
-.mini-stats i.sick {
-  background: var(--yellow);
-}
 .mini-stats span {
   color: #696b6e;
   font-size: 12px;
@@ -1505,15 +1496,6 @@ td b {
   color: var(--aqua-dark);
   font-size: 10px;
 }
-.calendar-days .today i {
-  position: absolute;
-  bottom: 10px;
-  left: 12px;
-  width: 5px;
-  height: 5px;
-  background: var(--coral);
-  border-radius: 50%;
-}
 .calendar-side {
   display: flex;
   flex-direction: column;
@@ -1746,7 +1728,7 @@ td b {
 .modal select:focus,
 .modal textarea:focus {
   border-color: var(--aqua);
-  box-shadow: 0 0 0 3px #eff1f5;
+  box-shadow: var(--focus-ring);
 }
 .modal textarea {
   min-height: 75px;

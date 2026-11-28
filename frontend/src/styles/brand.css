@@ -9,6 +9,18 @@
 
 :root {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Where the keyboard is, on fields and search boxes. Lighter in dark mode, where a deep blue would vanish. */
+  --focus-ring: 0 0 0 3px rgba(64, 87, 168, 0.2);
+}
+
+:root[data-theme='dark'] {
+  --focus-ring: 0 0 0 3px rgba(150, 170, 240, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --focus-ring: 0 0 0 3px rgba(150, 170, 240, 0.35);
+  }
 }
 
 /* ---- Type ---- */
@@ -44,6 +56,50 @@ h3,
 /* Rows style every span inside them as a grey note, which washed out the plain status. It keeps its own colour. */
 span.status-pill {
   color: #2c7421;
+}
+
+/* A visa bar that's nearly full is a warning, so it takes the colour its status says. */
+.progress-track.danger i {
+  background: var(--coral);
+}
+
+/* Each chart bar names its day and figure under the pointer, quicker and neater than the browser's own tooltip. The
+   bubble takes the ink colour, so it flips to light on dark in dark mode. */
+.chart-area i[data-tip] {
+  position: relative;
+
+  &:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    z-index: 2;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: var(--ink);
+    color: var(--color-card);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    translate: -50% 0;
+    animation: fade-in 0.12s ease-out;
+  }
+}
+
+/* Each other type on its own line: the name, then its days at the far end, level with the first line of a long name. */
+.mini-stats span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mini-stats b {
+  float: none;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* The ring's two lines need room at the larger small-text size. */
@@ -362,7 +418,7 @@ input[type='radio'] {
 /* The search boxes hide the field's own outline, so the box around it shows where the keyboard is. */
 .header-search:focus-within {
   border-color: #4057a8;
-  box-shadow: 0 0 0 3px rgba(64, 87, 168, 0.16);
+  box-shadow: var(--focus-ring);
 }
 
 /* The page you're on gets a short bar on the rail's edge, which grows in as you arrive. */

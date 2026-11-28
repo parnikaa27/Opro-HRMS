@@ -35,6 +35,14 @@ describe('VisaCard', () => {
     expect(text(await render({ visa: { ...VISA, passportExpiry: '2026-12-01' } }))).toContain('Your passport expires on 1 December 2026. Start the renewal.');
   });
 
+  it('colours the bar like its status, so a nearly used visa never looks fine', async () => {
+    const track = async (visaExpiry: string) => (await render({ visa: { ...VISA, visaExpiry } })).querySelector('.progress-track')?.className;
+
+    expect(await track('2027-11-12')).toBe('progress-track');
+    expect(await track('2026-12-01')).toBe('progress-track amber');
+    expect(await track('2026-11-02')).toBe('progress-track danger');
+  });
+
   it('handles nationals and missing records', async () => {
     expect(text(await render({ nationality: 'Maldivian' }))).toContain("Not needed Maldivian nationals don't need a work visa.");
     expect(text(await render({}))).toContain("Missing We don't have your visa on record.");

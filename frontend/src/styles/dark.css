@@ -395,11 +395,6 @@
 :root[data-theme='dark'] .modal textarea {
   background: #1f222e;
 }
-:root[data-theme='dark'] .modal input:focus,
-:root[data-theme='dark'] .modal select:focus,
-:root[data-theme='dark'] .modal textarea:focus {
-  box-shadow: 0 0 0 3px #2f333f;
-}
 :root[data-theme='dark'] .form-summary {
   color: #95aef7;
 }
@@ -582,10 +577,6 @@
 :root[data-theme='dark'] :is(.employee-form, .inline-form) input,
 :root[data-theme='dark'] :is(.employee-form, .inline-form) select {
   background: #1f222e;
-}
-:root[data-theme='dark'] :is(.employee-form, .inline-form) input:focus,
-:root[data-theme='dark'] :is(.employee-form, .inline-form) select:focus {
-  box-shadow: 0 0 0 3px #2f333f;
 }
 :root[data-theme='dark'] .leaving-note {
   background: #312816;
@@ -1054,11 +1045,6 @@
 :root:not([data-theme='light']) .modal textarea {
   background: #1f222e;
 }
-:root:not([data-theme='light']) .modal input:focus,
-:root:not([data-theme='light']) .modal select:focus,
-:root:not([data-theme='light']) .modal textarea:focus {
-  box-shadow: 0 0 0 3px #2f333f;
-}
 :root:not([data-theme='light']) .form-summary {
   color: #95aef7;
 }
@@ -1241,10 +1227,6 @@
 :root:not([data-theme='light']) :is(.employee-form, .inline-form) input,
 :root:not([data-theme='light']) :is(.employee-form, .inline-form) select {
   background: #1f222e;
-}
-:root:not([data-theme='light']) :is(.employee-form, .inline-form) input:focus,
-:root:not([data-theme='light']) :is(.employee-form, .inline-form) select:focus {
-  box-shadow: 0 0 0 3px #2f333f;
 }
 :root:not([data-theme='light']) .leaving-note {
   background: #312816;

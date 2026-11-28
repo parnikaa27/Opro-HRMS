@@ -52,9 +52,6 @@ interface CalendarCell {
                 @for (label of cell.labels; track label.text) {
                   <small [class]="label.kind" [title]="label.kind === 'pending' ? label.text + ', waiting for approval' : label.text">{{ label.text }}</small>
                 }
-                @if (cell.date === today) {
-                  <i aria-hidden="true"></i>
-                }
               </div>
             }
           </div>

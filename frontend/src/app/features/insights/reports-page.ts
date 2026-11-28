@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { Icon } from '../../shared/ui/icon';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { MonthPicker } from '../../shared/ui/month-picker';
-import { maldivesToday, monthOf, yearOf } from '../../shared/utils/date-time';
+import { formatCompactDate, maldivesToday, monthOf, yearOf } from '../../shared/utils/date-time';
 import { ExportFormat, exportReport } from '../../shared/utils/export';
 import { valueOr } from '../../shared/utils/resource';
 import { InsightsApi } from './insights-api';
@@ -14,6 +14,7 @@ const FORMATS: readonly { value: ExportFormat; label: string }[] = [
   { value: 'pdf', label: 'PDF' },
 ];
 const YEARS_BACK = 2;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 // Every report as a table to check on screen, then save as CSV, Excel or PDF. Shared by HR and super admins.
 @Component({
@@ -87,7 +88,7 @@ const YEARS_BACK = 2;
                 @for (row of report.rows; track $index) {
                   <tr data-testid="report-row">
                     @for (cell of row; track $index) {
-                      <td [attr.data-label]="report.columns[$index]">{{ cell }}</td>
+                      <td [attr.data-label]="report.columns[$index]">{{ shown(cell) }}</td>
                     }
                   </tr>
                 } @empty {
@@ -125,6 +126,9 @@ export class ReportsPage {
   // Undefined while a report loads, so the table never shows the last report's rows under a new tab.
   protected readonly table = computed(() => (this.report.isLoading() ? undefined : valueOr(this.report, undefined)));
 
+  // On screen a date reads like every other date in the portal. The saved file keeps the server's ISO dates, which sort
+  // and filter properly in a spreadsheet.
+  protected readonly shown = (cell: string | number) => (typeof cell === 'string' && ISO_DATE.test(cell) ? formatCompactDate(cell) : cell);
   protected readonly asMixBy = (value: string) => MIX_BY.find((option) => option.value === value)?.value ?? 'department';
 
   protected async save(format: ExportFormat) {
