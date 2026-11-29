@@ -78,11 +78,11 @@ describe('AttendancePage', () => {
     const root = (await render()).nativeElement as HTMLElement;
 
     expect(metric(root, 'present')).toBe('2 / 3');
-    expect(metric(root, 'hours')).toBe('16h 0m');
+    expect(metric(root, 'hours')).toBe('16h');
     expect(metric(root, 'on-time')).toBe('50%');
     // The declined day in October and the declined one this month don't count; only the 8th, still waiting, does.
     expect(metric(root, 'overtime')).toBe('1h 10m');
-    expect(metric(root, 'overtime-line')).toBe('0m approved, 1h 10m waiting');
+    expect(metric(root, 'overtime-line')).toBe('Waiting for approval');
     expect(texts(root, 'attendance-row').map((row) => row.split(' ')[0])).toEqual(['Yesterday', 'Tuesday', 'Monday', 'Sunday']);
     expect((root.querySelector('[data-testid=month-picker]') as HTMLSelectElement).value).toBe('2026-11');
   });

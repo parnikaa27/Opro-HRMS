@@ -307,7 +307,7 @@ describe('Performance pages', () => {
 
     it('approves plans the HOD approved', async () => {
       const root = await render();
-      expect(texts(root, 'plan-for-hr-row')).toEqual(['AR Arjun Reddy Operations HOD APPROVED Vikram Singh, 11 Nov Review plan']);
+      expect(texts(root, 'plan-for-hr-row')).toEqual(['AR Arjun Reddy Operations APPROVED BY Vikram Singh, 11 Nov Review plan']);
 
       click(root, 'review-plan');
       click(root, 'approve-plan');

@@ -52,7 +52,7 @@ import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-ap
             <div class="large-request plan-row" data-testid="plan-for-hr-row">
               <app-avatar [name]="row.fullName" />
               <div><strong>{{ row.fullName }}</strong><span>{{ row.department }}</span></div>
-              <div><small>HOD APPROVED</small><strong>{{ row.form?.hodApprovedByName }}, {{ formatShortDate(row.form?.hodApprovedOn ?? '') }}</strong></div>
+              <div><small>APPROVED BY</small><strong>{{ row.form?.hodApprovedByName }}, {{ formatShortDate(row.form?.hodApprovedOn ?? '') }}</strong></div>
               <div class="request-actions labeled">
                 <button type="button" class="approve" (click)="deciding.set(row)" data-testid="review-plan">Review plan</button>
               </div>

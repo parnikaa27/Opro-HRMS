@@ -86,7 +86,7 @@ const HOME_NOTE = {
           </div>
         </div>
       } @else {
-        <p class="attendance-off"><strong>Not punched in yet</strong>Punch in when you start. From the office, the portal checks you're there.</p>
+        <p class="attendance-off">Punch in when you start. From the office, the portal checks you're there.</p>
       }
       @if (homeNote(); as note) {
         <p class="home-note" data-testid="home-note"><app-icon name="house" [size]="16" /> {{ note }}</p>

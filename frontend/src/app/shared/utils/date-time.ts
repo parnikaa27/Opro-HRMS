@@ -70,7 +70,10 @@ export const datesBetween = (from: string, to: string) =>
 export const formatDuration = (minutes: number) => {
   const hours = Math.floor(minutes / MINUTES_PER_HOUR);
   const rest = minutes % MINUTES_PER_HOUR;
-  return hours > 0 ? `${hours}h ${rest}m` : `${rest}m`;
+  if (hours === 0) {
+    return `${rest}m`;
+  }
+  return rest > 0 ? `${hours}h ${rest}m` : `${hours}h`;
 };
 
 // Table style: "08h 54m".

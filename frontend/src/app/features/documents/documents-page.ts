@@ -38,7 +38,7 @@ import { DocumentUploadForm } from './document-upload-form';
                   <button type="button" class="text-link" (click)="uploading.set(document)" data-testid="upload-document">{{ document.files.length ? 'Add a page or a new copy' : 'Upload' }}</button>
                 }
                 @if (failedType() === document.type) {
-                  <span class="row-error" role="alert">That file didn't come off. Try again in a moment.</span>
+                  <p class="row-error" role="alert">That file didn't come off. Try again in a moment.</p>
                 }
               </div>
               <app-status-pill [tone]="status(document).tone">{{ status(document).label }}</app-status-pill>

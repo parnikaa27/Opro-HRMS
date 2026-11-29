@@ -4,6 +4,17 @@ import { formatDuration } from '../../shared/utils/date-time';
 import { plural } from '../../shared/utils/text';
 import { AttendanceSummary } from './attendance-summary';
 
+// The overtime card's line names only what there is: "1h 10m waiting" alone reads better as "Waiting for approval".
+const overtimeLine = (approved: number, waiting: number) => {
+  if (approved && waiting) {
+    return `${formatDuration(approved)} approved, ${formatDuration(waiting)} waiting`;
+  }
+  if (waiting) {
+    return 'Waiting for approval';
+  }
+  return approved ? 'All approved' : 'None this month';
+};
+
 @Component({
   selector: 'app-summary-row',
   template: `
@@ -49,7 +60,7 @@ export class SummaryRow {
     const minutesOf = (status: OvertimeClaim['status']) => claims.filter((claim) => claim.status === status).reduce((sum, { minutes }) => sum + minutes, 0);
     const approved = minutesOf('approved');
     const waiting = minutesOf('pending');
-    return { minutes: approved + waiting, line: `${formatDuration(approved)} approved, ${formatDuration(waiting)} waiting` };
+    return { minutes: approved + waiting, line: overtimeLine(approved, waiting) };
   });
   protected readonly formatDuration = formatDuration;
   protected readonly plural = plural;

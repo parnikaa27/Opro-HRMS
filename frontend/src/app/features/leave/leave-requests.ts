@@ -60,7 +60,7 @@ const STATUS: Record<LeaveStatus, { label: string; tone: Tone }> = {
               </span>
             }
             @if (failedId() === request.id) {
-              <span class="row-error" role="alert">{{ problem() }}</span>
+              <p class="row-error" role="alert">{{ problem() }}</p>
             }
           </div>
           <span>{{ length(request) }}</span>

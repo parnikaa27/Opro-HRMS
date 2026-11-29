@@ -448,6 +448,34 @@ dialog.modal {
   }
 }
 
+/* A line saying something didn't work, wherever it sits: coral, small, a little apart from what it's about. */
+.row-error {
+  margin: 6px 0 0;
+  color: var(--coral-text);
+  font-size: 12px;
+}
+
+/* A card's own message after a save or a refusal: green when it worked, coral when it didn't. */
+.card > p:is([role='status'], [role='alert'], .row-error):not(.attendance-off) {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.card > p:is([role='alert'], .row-error):not(.attendance-off) {
+  color: var(--coral-text);
+}
+
+.card > p[role='status'] {
+  color: var(--ok-text);
+}
+
+/* A full width table card has no padding of its own, so its message takes the table's inset. */
+.card.full-table > p:is([role='alert'], .row-error) {
+  margin: 0;
+  padding: 0 20px 16px;
+}
+
 /* A final action asks once, inline: the question in muted 12px, the answer that acts in coral, the way out in blue. It
    sits in history rows, table cells, card headings and dialogs, so it brings its own spacing instead of borrowing a
    row's. Naming the span outranks the history row's own span rule. */
@@ -618,6 +646,22 @@ td span.confirm-ask {
 
   &:hover {
     background: #9c3826;
+  }
+}
+
+/* A request row's buttons sit at its end, however many detail cells it has, so the columns line up from tab to tab.
+   172px holds two labelled buttons. */
+.large-request {
+  grid-template-columns: 42px 1.1fr 1fr 0.6fr 0.8fr 172px;
+
+  > div.request-actions,
+  > app-status-pill:last-child {
+    grid-column: -2;
+    justify-self: end;
+  }
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 42px 1.2fr 1fr 0.7fr 172px;
   }
 }
 
@@ -1652,6 +1696,28 @@ label.check-label {
 
 .history-row.exit-row {
   grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+/* A leave request's length is that third cell. On phones it moves under the dates rather than going. */
+@media (max-width: 620px) {
+  app-leave-requests .history-row {
+    grid-template-rows: auto auto;
+
+    > .leave-type-icon {
+      grid-row: span 2;
+    }
+
+    > app-status-pill {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+    }
+
+    > span:nth-child(3) {
+      display: block;
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
 }
 
 /* On phones the design hides a history row's third cell, its dates. Where that cell holds the row's buttons (Remove,

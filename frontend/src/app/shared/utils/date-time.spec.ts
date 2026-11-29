@@ -55,6 +55,7 @@ describe('date and time helpers', () => {
   it('formats durations with and without hours', () => {
     expect(formatDuration(348)).toBe('5h 48m');
     expect(formatDuration(45)).toBe('45m');
+    expect(formatDuration(420)).toBe('7h');
   });
 
   it('adds completed punch pairs and the running stretch since the last in', () => {
