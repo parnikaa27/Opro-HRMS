@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { AppNotification } from '../../models/company';
 import { Dismiss } from '../../shared/ui/dismiss';
 import { Icon } from '../../shared/ui/icon';
+import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { addDays, formatShortDate, maldivesToday } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { CompanyApi } from '../company-api';
@@ -22,7 +23,7 @@ const TITLES: Record<AppNotification['kind'], string> = {
 
 @Component({
   selector: 'app-notifications-menu',
-  imports: [Icon],
+  imports: [Icon, ListSkeleton],
   template: `
     <button
       type="button"
@@ -45,10 +46,16 @@ const TITLES: Record<AppNotification['kind'], string> = {
             <span>{{ unread() }} new</span>
           }
         </div>
-        @for (item of items(); track item.id) {
-          <p [class.is-new]="!item.isRead"><b>{{ titles[item.kind] }}</b>{{ item.text }}<time [attr.datetime]="item.createdOn">{{ item.when }}</time></p>
-        } @empty {
-          <p><b>All caught up</b>We'll tell you when something needs you.</p>
+        @if (notifications.error()) {
+          <p class="popover-error" role="alert"><b>Notifications didn't load</b>Refresh the page to try again.</p>
+        } @else if (notifications.isLoading() && items().length === 0) {
+          <app-list-skeleton [count]="2" />
+        } @else {
+          @for (item of items(); track item.id) {
+            <p [class.is-new]="!item.isRead"><b>{{ titles[item.kind] }}</b>{{ item.text }}<time [attr.datetime]="item.createdOn">{{ item.when }}</time></p>
+          } @empty {
+            <p><b>All caught up</b>We'll tell you when something needs you.</p>
+          }
         }
         @if (unread()) {
           <button type="button" class="popover-action" (click)="markAllRead()" data-testid="mark-all-read">Mark all as read</button>

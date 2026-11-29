@@ -16,7 +16,7 @@ import { TopBar } from './top-bar';
   selector: 'app-shell',
   imports: [RouterOutlet, Sidebar, SiteFooter, TopBar],
   template: `
-    <button type="button" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2" (click)="main.focus()">
+    <button type="button" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:font-semibold focus:text-ink focus:shadow-lift" (click)="main.focus()">
       Skip to content
     </button>
     <div class="app-shell">

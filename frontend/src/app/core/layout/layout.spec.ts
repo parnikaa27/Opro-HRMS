@@ -3,7 +3,7 @@ import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { click, employee, manager, respond, setupHttp, settle, text, texts } from '../../../testing/fixtures';
+import { click, employee, fail, manager, respond, setupHttp, settle, text, texts } from '../../../testing/fixtures';
 import { SavedChanges } from '../saved-changes';
 import { Session } from '../session';
 import { Shell } from './shell';
@@ -128,6 +128,19 @@ describe('app shell', () => {
     page.querySelector('main')?.click();
     TestBed.tick();
     expect(page.querySelector('[data-testid=notifications-panel]')).toBeNull();
+  });
+
+  it('says notifications are loading, or didn’t load, rather than that there are none', async () => {
+    session.user.set(employee());
+    await RouterTestingHarness.create('/');
+    const page = document.body;
+
+    click(page, 'notifications-button');
+    expect(page.querySelector('[data-testid=notifications-panel] [data-testid=list-loading]')).not.toBeNull();
+    expect(text(page.querySelector('[data-testid=notifications-panel]') as HTMLElement)).not.toContain('All caught up');
+
+    await fail(http, '/api/notifications');
+    expect(text(page.querySelector('[data-testid=notifications-panel]') as HTMLElement)).toContain("Notifications didn't load");
   });
 
   it('tells the user when marking read fails', async () => {

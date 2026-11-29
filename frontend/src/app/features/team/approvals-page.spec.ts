@@ -16,7 +16,7 @@ const fix = (overrides: Partial<CorrectionRequest>): CorrectionRequest => ({
 const LEAVE = [
   leave({ id: 'LR-2', employeeId: 'P', employeeName: 'Priya Nair', appliedOn: '2026-11-11' }),
   leave({ id: 'LR-1', employeeId: 'M', employeeName: 'Sneha Kulkarni', from: '2026-12-22', to: '2026-12-22', days: 1, appliedOn: '2026-11-12' }),
-  leave({ id: 'LR-3', employeeId: 'A', employeeName: 'Karan Mehta', status: 'approved', from: '2026-12-23', to: '2026-12-23', days: 1, decidedOn: '2026-11-05', appliedOn: '2026-11-01' }),
+  leave({ id: 'LR-3', employeeId: 'A', employeeName: 'Karan Mehta', status: 'approved', from: '2026-12-23', to: '2026-12-23', days: 1, decidedOn: '2026-11-05', decidedByName: 'Rajesh Sharma', appliedOn: '2026-11-01' }),
   leave({ id: 'LR-4', employeeId: 'G', employeeName: 'Kavya Menon', status: 'rejected', decidedOn: '2026-11-07', decisionNote: 'Audit week' }),
 ];
 const FIXES = [fix({ id: 'AC-1', employeeName: 'Rohit Verma' }), fix({ id: 'AC-2', status: 'approved' })];
@@ -81,7 +81,7 @@ describe('ApprovalsPage', () => {
     const root = await render();
 
     click(root, 'tab-approved');
-    expect(texts(root, 'leave-row')).toEqual(['KM Karan Mehta Annual leave · Submitted 11 days ago DATES 23 December 2026 DURATION 1 day REASON Trip Approved']);
+    expect(texts(root, 'leave-row')).toEqual(['KM Karan Mehta Annual leave · Submitted 11 days ago Decided by Rajesh Sharma on 5 Nov DATES 23 December 2026 DURATION 1 day REASON Trip Approved']);
     click(root, 'tab-rejected');
     expect(texts(root, 'leave-row')[0]).toContain('YOUR NOTE Audit week Declined');
   });

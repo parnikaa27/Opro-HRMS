@@ -67,6 +67,17 @@ describe('PeoplePage', () => {
     http.expectNone('/api/team');
   });
 
+  it('never shows a super admin a count of zeros before everyone has loaded, or when they didn’t', async () => {
+    const loading = TestBed.createComponent(PeoplePage);
+    loading.componentRef.setInput('scope', 'company');
+    TestBed.tick();
+    expect((loading.nativeElement as HTMLElement).querySelector('[data-testid=where-today]')).toBeNull();
+
+    await fail(http, '/api/company');
+    expect((loading.nativeElement as HTMLElement).querySelector('[data-testid=where-today]')).toBeNull();
+    expect(text(loading.nativeElement)).toContain("People didn't load");
+  });
+
   it('lets HR include people who have left, marked as such', async () => {
     const fixture = TestBed.createComponent(PeoplePage);
     fixture.componentRef.setInput('scope', 'hr');

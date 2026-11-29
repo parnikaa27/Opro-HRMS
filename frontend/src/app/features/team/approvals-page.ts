@@ -8,7 +8,7 @@ import { Icon } from '../../shared/ui/icon';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { StatusPill } from '../../shared/ui/status-pill';
 import { isWaitingForHr } from '../../shared/utils/approval-step';
-import { formatDayShort, formatTimeOfDay } from '../../shared/utils/date-time';
+import { formatDayShort, formatShortDate, formatTimeOfDay } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { fixCategoryLabel } from '../attendance/fix-categories';
 import { LeaveApi, needsCertificate } from '../leave/leave-api';
@@ -147,6 +147,9 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
                 @if (describeExtras(request); as extras) {
                   <span class="certificate-note" data-testid="leave-extras">{{ extras }}</span>
                 }
+                @if (request.status !== 'pending' && request.decidedByName) {
+                  <span data-testid="decided-by">Decided by {{ request.decidedByName }}{{ request.decidedOn ? ' on ' + formatShortDate(request.decidedOn) : '' }}</span>
+                }
               </div>
               <div><small>DATES</small><strong>{{ describeDates(request) }}</strong></div>
               <div><small>DURATION</small><strong>{{ describeLength(request) }}</strong></div>
@@ -269,6 +272,7 @@ export class ApprovalsPage {
   protected readonly describeExtras = describeExtras;
   protected readonly formatDayShort = formatDayShort;
   protected readonly formatTimeOfDay = formatTimeOfDay;
+  protected readonly formatShortDate = formatShortDate;
   protected readonly fixCategoryLabel = fixCategoryLabel;
   protected readonly submittedAgo = submittedAgo;
 

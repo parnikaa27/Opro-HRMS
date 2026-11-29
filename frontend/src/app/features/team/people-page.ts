@@ -33,18 +33,18 @@ import { RequestScope, TeamApi, TeamMember } from './team-api';
       @if (scope() === 'hr') {
         <label class="filter-check"><input #former type="checkbox" [checked]="showsFormer()" (change)="showsFormer.set(former.checked)" data-testid="show-former" /> Show people who've left</label>
       }
-      @if (scope() === 'company' && whereToday(); as places) {
-        <p class="where-today" data-testid="where-today">
-          @for (place of places; track place.label) {
-            <app-status-pill [tone]="place.tone">{{ place.count }} {{ place.label }}</app-status-pill>
-          }
-        </p>
-      }
       @if (members().error()) {
         <p class="attendance-off" role="alert">{{ scope() === 'team' ? 'Your team' : 'People' }} didn't load. Refresh the page to try again.</p>
       } @else if (members().isLoading() && list().length === 0) {
         <app-list-skeleton [count]="4" />
       } @else {
+        @if (scope() === 'company') {
+          <p class="where-today" data-testid="where-today">
+            @for (place of whereToday(); track place.label) {
+              <app-status-pill [tone]="place.tone">{{ place.count }} {{ place.label }}</app-status-pill>
+            }
+          </p>
+        }
         <div class="people-grid">
           @for (person of shown(); track person.id) {
             <div class="card person-card" data-testid="person-card">
