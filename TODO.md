@@ -14,7 +14,7 @@ What's left before Opro HRMS can go live, and what's waiting on someone. Kept up
 ## The new look (28 November)
 
 - [ ] **A vector copy of the logo.** The portal uses the PNG that was sent, with its white background removed. An SVG or a large transparent PNG from the designer would stay sharp at any size.
-- [ ] **Screenshot comparisons in CI.** `npm run test:visual` is not in CI: the saved pictures come from Linux Chrome and may differ a little on the CI browser. Save pictures there, then add the job.
+- [ ] **Screenshot comparisons in CI.** `npm run test:visual` is not in CI: the saved pictures come from Linux Chrome and may differ a little on the CI browser. Save pictures there, then add the job. Tighten the tolerance too: 1% of a full page let the new logo and palette pass against pictures saved before them.
 
 ## Gaps found testing every journey (19 November)
 
