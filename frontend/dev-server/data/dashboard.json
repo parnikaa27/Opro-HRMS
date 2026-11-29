@@ -19,8 +19,8 @@
   "month": {
     "month": "2026-11",
     "attendancePercent": 98,
-    "lateCount": 12,
-    "onTimePercent": 85
+    "lateCount": 11,
+    "onTimePercent": 86
   },
   "mix": {
     "origin": [

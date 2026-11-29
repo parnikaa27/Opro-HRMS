@@ -79,12 +79,12 @@
     "columns": ["Name", "Days present", "Working days", "Late", "Missed", "Hours", "On time"],
     "rows": [
       ["Ananya Iyer", 9, 9, 1, 1, "55h 16m", "89%"],
-      ["Arjun Reddy", 8, 8, 3, 0, "55h 56m", "63%"],
+      ["Arjun Reddy", 8, 8, 2, 0, "57h 55m", "75%"],
       ["Karan Mehta", 9, 9, 1, 0, "65h 25m", "89%"],
       ["Kavya Menon", 9, 9, 1, 1, "53h 37m", "89%"],
       ["Priya Nair", 9, 9, 1, 0, "65h 41m", "89%"],
       ["Rajesh Sharma", 9, 9, 2, 1, "54h 54m", "78%"],
-      ["Rohit Verma", 7, 9, 2, 2, "48h 12m", "71%"],
+      ["Rohit Verma", 7, 9, 2, 2, "49h 02m", "71%"],
       ["Sneha Kulkarni", 9, 9, 1, 0, "64h 36m", "89%"],
       ["Vikram Singh", 9, 9, 0, 1, "57h 27m", "100%"]
     ]

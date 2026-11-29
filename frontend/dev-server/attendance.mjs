@@ -142,6 +142,14 @@ export const punchNow = ({ record, workMode, place, homeStatus, schedules }) => 
 export const decideHomeDay = (record, status) =>
   status === 'rejected' ? { ...record, homeStatus: status, status: 'absent', workedMinutes: 0, overtimeMinutes: 0 } : { ...record, homeStatus: status };
 
+// Days Spring's dev seed fixes, so both backends tell the same story: the evenings Vikram's reports stayed late (their
+// overtime claims) and the punch Arjun's approved fix added on 5 November.
+const FIXED_DAYS = new Map([
+  ['OPR-0018 2026-11-09', { punchMinutes: ['08:50', '18:20'].map(toMinutes) }],
+  ['OPR-0021 2026-11-08', { punchMinutes: ['08:58', '18:05'].map(toMinutes) }],
+  ['OPR-0018 2026-11-05', { punchMinutes: ['08:55', '17:10'].map(toMinutes), isCorrected: true }],
+]);
+
 export const buildAttendance = ({ employees, holidays, leaveRequests, schedules }) => {
   const now = maldivesNow();
   const holidayDates = new Set(holidays.map(({ date }) => date));
@@ -154,11 +162,17 @@ export const buildAttendance = ({ employees, holidays, leaveRequests, schedules 
     dates.map((date) => {
       const offDay = isWeekend(date) ? 'weekend' : holidayDates.has(date) ? 'holiday' : isOnLeave(employeeId, date) ? 'on-leave' : undefined;
       const rules = rulesOn(schedules, date);
-      const day = offDay ? { status: offDay, punchMinutes: [] } : workday(employeeId, date, date === now.date, now.minutes, rules);
+      const fixed = offDay ? undefined : FIXED_DAYS.get(`${employeeId} ${date}`);
+      const day = offDay
+        ? { status: offDay, punchMinutes: [] }
+        : fixed
+          ? { status: statusFor(fixed.punchMinutes, rules, false), punchMinutes: fixed.punchMinutes }
+          : workday(employeeId, date, date === now.date, now.minutes, rules);
       // About one working day in twelve is from home, the same roll Spring's dev seeder makes. Today's still waits for approval.
-      const isHome = day.punchMinutes.length > 0 && seeded(`${employeeId}${date}home`) < 0.08;
+      const isHome = !fixed && day.punchMinutes.length > 0 && seeded(`${employeeId}${date}home`) < 0.08;
       const home = { workMode: 'home', device: 'Home', homeStatus: date === now.date ? 'pending' : 'approved' };
-      return toRecord({ employeeId, date, rules, ...day, ...(isHome ? home : { workMode: 'office', device: workLocation }) });
+      const record = toRecord({ employeeId, date, rules, ...day, ...(isHome ? home : { workMode: 'office', device: workLocation }) });
+      return fixed?.isCorrected ? { ...record, isCorrected: true } : record;
     }),
   );
 };
