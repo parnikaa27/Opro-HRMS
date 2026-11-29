@@ -23,7 +23,7 @@ type Editing = Quota | 'new' | undefined;
         <div>
           <h2>Quota approvals</h2>
         </div>
-        <button type="button" class="primary-button compact" (click)="editing.set('new')" data-testid="add-quota">Add quota</button>
+        <button type="button" class="secondary-button" (click)="editing.set('new')" data-testid="add-quota">Add quota</button>
       </div>
       @if (quotas.error()) {
         <p class="attendance-off">The quota didn't load. Refresh the page to try again.</p>

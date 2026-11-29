@@ -10,24 +10,28 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
   selector: 'app-allowances-card',
   imports: [ListSkeleton, StatusPill],
   template: `
-    <section class="card card-pad" data-testid="allowances-card">
+    <section class="card request-history" data-testid="allowances-card">
       <div class="card-heading"><div><h2>Allowances</h2></div></div>
       @if (allowances.error()) {
         <p class="attendance-off">Your allowances didn't load. Refresh the page to try again.</p>
       } @else {
         @for (allowance of current(); track allowance.id) {
-          <div class="goal-line" data-testid="my-allowance"><strong>{{ allowance.typeName }}</strong><span>{{ describe(allowance, today) }}</span></div>
+          <div class="history-row exit-row" data-testid="my-allowance">
+            <div><strong>{{ allowance.typeName }}</strong><span>{{ describe(allowance, today) }}</span></div>
+            <span></span><span></span>
+          </div>
         } @empty {
           @if (allowances.isLoading() && current().length === 0) {
             <app-list-skeleton />
           } @else {
-            <p class="card-note">No monthly allowances. HR adds them, and you'll be told.</p>
+            <p class="attendance-off">No monthly allowances. HR adds them, and you'll be told.</p>
           }
         }
         @for (grant of grants(); track grant.id) {
-          <div class="goal-line" data-testid="my-grant">
-            <strong>{{ grant.typeName }}, {{ money(grant.amount, grant.currency) }} once</strong>
-            <span>{{ grant.reason }} <app-status-pill [tone]="grant.status === 'approved' ? 'ok' : 'late'">{{ status[grant.status] }}</app-status-pill></span>
+          <div class="history-row exit-row" data-testid="my-grant">
+            <div><strong>{{ grant.typeName }}, {{ money(grant.amount, grant.currency) }} once</strong><span>{{ grant.reason }}</span></div>
+            <app-status-pill [tone]="grant.status === 'approved' ? 'ok' : 'late'">{{ status[grant.status] }}</app-status-pill>
+            <span></span>
           </div>
         }
       }

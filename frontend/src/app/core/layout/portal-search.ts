@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DOCUMENT, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Avatar } from '../../shared/ui/avatar';
 import { Dismiss } from '../../shared/ui/dismiss';
@@ -26,7 +26,7 @@ const MAX_RESULTS = 6;
     <input
       #box
       aria-label="Search"
-      placeholder="Search anything..."
+      placeholder="Search pages and people…"
       role="combobox"
       [attr.aria-controls]="resultsId()"
       aria-autocomplete="list"
@@ -38,7 +38,7 @@ const MAX_RESULTS = 6;
       [attr.data-testid]="isInMenu() ? 'menu-search-input' : 'search-input'"
     />
     @if (!isInMenu()) {
-      <kbd>⌘ K</kbd>
+      <kbd>{{ shortcut }}</kbd>
     }
     @if (showsResults()) {
       <ul [id]="resultsId()" class="search-results" role="listbox" data-testid="search-results">
@@ -73,6 +73,8 @@ const MAX_RESULTS = 6;
 })
 export class PortalSearch {
   private readonly router = inject(Router);
+  // Macs and iPads say ⌘ K, everything else Ctrl K. Both keys work everywhere.
+  protected readonly shortcut = /Mac|iPhone|iPad/.test(inject(DOCUMENT).defaultView?.navigator.platform ?? '') ? '⌘ K' : 'Ctrl K';
   private readonly session = inject(Session);
   private readonly box = viewChild.required<ElementRef<HTMLInputElement>>('box');
 

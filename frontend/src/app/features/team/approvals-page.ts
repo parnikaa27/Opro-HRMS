@@ -115,9 +115,9 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
                 <strong>{{ fix.employeeName }}</strong>
                 <span>{{ fixCategoryLabel(fix.category) }} · {{ submittedAgo(fix.raisedOn) }}</span>
               </div>
-              <div><small>DATE</small><strong>{{ formatDayShort(fix.date) }}</strong></div>
-              <div><small>{{ fix.kind === 'missed-in' ? 'PUNCH IN' : 'PUNCH OUT' }}</small><strong>{{ formatTimeOfDay(fix.requestedTime) }}</strong></div>
-              <div><small>REASON</small><strong>{{ fix.reason ?? 'None given' }}</strong></div>
+              <div><small>Date</small><strong>{{ formatDayShort(fix.date) }}</strong></div>
+              <div><small>{{ fix.kind === 'missed-in' ? 'Punch in' : 'Punch out' }}</small><strong>{{ formatTimeOfDay(fix.requestedTime) }}</strong></div>
+              <div><small>Reason</small><strong>{{ fix.reason ?? 'None given' }}</strong></div>
               <div class="request-actions labeled">
                 <button type="button" class="decline" [disabled]="decisions.isBusy(fix.id)" (click)="declining.set({ id: fix.id, name: fix.employeeName ?? '', kind: 'fix' })" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
                 <button type="button" class="approve" [disabled]="decisions.isBusy(fix.id)" [attr.aria-busy]="decisions.isBusy(fix.id)" (click)="approveFix(fix)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
@@ -151,9 +151,9 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
                   <span data-testid="decided-by">Decided by {{ request.decidedByName }}{{ request.decidedOn ? ' on ' + formatShortDate(request.decidedOn) : '' }}</span>
                 }
               </div>
-              <div><small>DATES</small><strong>{{ describeDates(request) }}</strong></div>
-              <div><small>DURATION</small><strong>{{ describeLength(request) }}</strong></div>
-              <div><small>{{ request.decisionNote ? 'YOUR NOTE' : 'REASON' }}</small><strong>{{ request.decisionNote ?? request.reason }}</strong></div>
+              <div><small>Dates</small><strong>{{ describeDates(request) }}</strong></div>
+              <div><small>Duration</small><strong>{{ describeLength(request) }}</strong></div>
+              <div><small>{{ request.decisionNote ? 'Your note' : 'Reason' }}</small><strong>{{ request.decisionNote ?? request.reason }}</strong></div>
               @if (isWaitingForHr(request)) {
                 <app-status-pill tone="late">Waiting for HR</app-status-pill>
               } @else if (request.status === 'pending') {

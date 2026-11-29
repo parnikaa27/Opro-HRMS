@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Holiday } from '../../models/company';
 import { Icon } from '../../shared/ui/icon';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
-import { addDays, daysUntil, formatShortDate, formatWeekday, maldivesToday, weekdayOf, yearOf } from '../../shared/utils/date-time';
+import { addDays, daysUntil, formatMonthLetters, formatWeekday, maldivesToday, weekdayOf, yearOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { plural } from '../../shared/utils/text';
 import { HolidaysApi } from '../holidays/holidays-api';
@@ -12,7 +12,6 @@ const THURSDAY = 4;
 const SATURDAY = 6;
 const DAY_BEFORE = -1;
 const DAY_DIGITS = -2;
-const MONTH_LETTERS = 3;
 
 // A holiday next to Friday, the weekly day off, makes a long weekend. Returns the day it starts.
 const longWeekendStart = ({ date }: Holiday) =>
@@ -77,6 +76,6 @@ export class NextHolidayCard {
   });
 
   protected readonly dayNumber = ({ date }: Holiday) => date.slice(DAY_DIGITS);
-  protected readonly monthShort = ({ date }: Holiday) => formatShortDate(date).split(' ')[1].slice(0, MONTH_LETTERS).toUpperCase();
+  protected readonly monthShort = ({ date }: Holiday) => formatMonthLetters(date);
   protected readonly weekday = ({ date }: Holiday) => formatWeekday(date);
 }

@@ -132,12 +132,12 @@ body {
   right: 0;
   z-index: 60;
   margin: 0;
-  padding: 6px;
+  padding: 7px;
   list-style: none;
   background: white;
-  border: 1px solid #eaebee;
-  border-radius: 6px;
-  box-shadow: 0 14px 34px rgba(31, 36, 51, 0.12);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(31, 37, 52, 0.18);
 
   a {
     display: flex;
@@ -351,6 +351,26 @@ body {
   gap: 12px;
 }
 
+/* The header and footer share the page's edges at every width: main's 32px, centred with it on a wide screen (1296px
+   is main's 1360px less its padding), and 14px on a phone. */
+.topbar {
+  padding-inline: max(32px, calc((100% - 1296px) / 2));
+}
+
+.site-footer {
+  margin-inline: max(32px, calc((100% - 1296px) / 2));
+}
+
+@media (max-width: 620px) {
+  .topbar {
+    padding-inline: 14px;
+  }
+
+  .site-footer {
+    margin-inline: 14px;
+  }
+}
+
 .mobile-menu {
   flex: none;
 }
@@ -423,9 +443,12 @@ body {
   font: 650 22px 'Hanken Grotesk Variable';
 }
 
+/* An empty or failed card says so at the size of a card's note, under a title in its heading's size. */
 .attendance-off {
   margin: 20px 0 18px;
   color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 
   strong {
     display: block;
@@ -707,10 +730,33 @@ span.confirm-ask {
     font-size: 12px;
     white-space: nowrap;
   }
+}
 
-  .danger {
-    color: var(--coral-text);
-  }
+/* Everything that can be clicked answers the pointer: the one click Approve darkens like a main button, Decline
+   firms up its edge, tabs and switches darken their words, and a text link underlines. */
+.request-actions .approve:hover:enabled {
+  background: var(--aqua-dark);
+  border-color: var(--aqua-dark);
+}
+
+.request-actions .decline:hover:enabled {
+  border-color: currentColor;
+}
+
+.request-tabs button:not(.active):hover,
+.role-switch button:not(.active):hover,
+.currency-switch button:not([aria-pressed='true']):hover {
+  color: var(--ink);
+}
+
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A text action that ends something (resign, remove, stop) is coral, in a list, a confirm or on its own. */
+.text-link.danger {
+  color: var(--coral-text);
 }
 
 /* In a table cell the question stacks over its answers, so the column doesn't widen while it asks. */
@@ -756,7 +802,8 @@ td span.confirm-ask {
 
 .calendar-days small,
 .calendar-key small,
-.month-agenda .date-box {
+.month-agenda .date-box,
+.history-row > .date-box {
   &.event {
     background: #eff1f5;
     color: var(--aqua-dark);
@@ -783,6 +830,22 @@ td span.confirm-ask {
     border: 1px dashed #b7a6e0;
     color: #6543a5;
   }
+}
+
+/* In a list row (HR's holidays and events) the date box takes the icon's place, at the icon's width. */
+.history-row > .date-box {
+  width: 34px;
+  height: 40px;
+
+  b {
+    font-size: 15px;
+  }
+}
+
+/* HR's overview: the last of the two short cards in the first cell stretches, so the cell ends level with the visa
+   alerts beside it. */
+.hr-grid > .main-column > .card:last-child {
+  flex: 1;
 }
 
 /* What each chip means, under the month, in words, so colour is never the only signal. */
@@ -860,9 +923,11 @@ td span.confirm-ask {
 }
 
 /* A request row's buttons sit at its end, however many detail cells it has, so the columns line up from tab to tab.
-   172px holds two labelled buttons. */
+   180px holds two labelled buttons. A cell that wraps (a long reason) keeps its label level with the others'. */
 .large-request {
-  grid-template-columns: 42px 1.1fr 1fr 0.6fr 0.8fr 172px;
+  grid-template-columns: 42px 1.1fr 1fr 0.6fr 0.8fr 180px;
+  align-items: start;
+  align-content: center;
 
   > div.request-actions,
   > app-status-pill:last-child {
@@ -871,7 +936,7 @@ td span.confirm-ask {
   }
 
   @media (max-width: 1100px) {
-    grid-template-columns: 42px 1.2fr 1fr 0.7fr 172px;
+    grid-template-columns: 42px 1.2fr 1fr 0.7fr 180px;
   }
 }
 
@@ -936,18 +1001,21 @@ td span.confirm-ask {
 
 /* Plain cards for pages the Figma file doesn't include (profile, team member). */
 .card-pad {
-  padding: 22px;
+  padding: 20px;
 
   .card-body {
     margin-top: 16px;
   }
 
-  .card-text {
-    margin: 12px 0 16px;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.5;
-  }
+}
+
+/* A card's explaining line, in any card, kept to a readable measure on a wide card. */
+.card-text {
+  max-width: 72ch;
+  margin: 12px 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .back-link {
@@ -1592,11 +1660,20 @@ td.row-actions {
   font-weight: 700;
 }
 
-/* A short note under a table, inside the same card. */
+/* A short note under a table, inside the same card. Under a list it starts where the rows do. */
 .table-note {
   padding: 12px 20px 18px;
   color: var(--muted);
   font-size: 12px;
+}
+
+.request-history > .table-note {
+  padding-inline: 0;
+}
+
+/* A report prints the server's column names. On screen they read like every other table's headings. */
+.report-table th {
+  text-transform: uppercase;
 }
 
 /* On phones a table turns into a stack of rows: the row's name across the top, then each value under its column's name,
@@ -1677,8 +1754,9 @@ td.row-actions {
 }
 
 /* "Your time off" on the overview: below 1100px the card no longer has to match the visa card beside it, and the
-   other balances stay near their numbers instead of 500px away. On phones they go under the big number, so "Family
-   responsibility leave" keeps one line. */
+   other balances stay near their numbers instead of 500px away. Wherever the card is too narrow for them beside the
+   big number (a phone, or beside the visa card on a laptop) they go under it, so "Family responsibility leave" keeps
+   one line. */
 @media (max-width: 1100px) {
   .balance-card,
   .visa-card {
@@ -1690,7 +1768,11 @@ td.row-actions {
   }
 }
 
-@media (max-width: 620px) {
+.balance-card {
+  container-type: inline-size;
+}
+
+@container (max-width: 380px) {
   .leave-stats {
     flex-direction: column;
     align-items: stretch;

@@ -280,7 +280,7 @@
 :root[data-theme='dark'] .punch-timeline span,
 :root[data-theme='dark'] .visa-dates span,
 :root[data-theme='dark'] .metric > span {
-  color: #979a9d;
+  color: var(--muted);
 }
 :root[data-theme='dark'] .punch-timeline small {
   color: #989b9e;
@@ -939,6 +939,15 @@
 :root[data-theme='dark'] .login-art span {
   color: rgba(255, 255, 255, 0.75);
 }
+:root[data-theme='dark'] .card app-list-skeleton > ul {
+  border: 0;
+}
+:root[data-theme='dark'] .card app-list-skeleton > ul {
+  background: none;
+}
+:root[data-theme='dark'] .card app-list-skeleton > ul {
+  box-shadow: none;
+}
 :root[data-theme='dark'] .route-progress::before {
   background: #4057a8;
 }
@@ -1003,13 +1012,13 @@
   color: #a1a3a7;
 }
 :root[data-theme='dark'] input[type='file']::file-selector-button {
-  border: 1px solid #282c37;
+  border: 1px solid #2b2f3b;
 }
 :root[data-theme='dark'] input[type='file']::file-selector-button {
   background: #1f222e;
 }
 :root[data-theme='dark'] input[type='file']::file-selector-button {
-  color: #e5ebfb;
+  color: #a7a9ac;
 }
 :root[data-theme='dark'] input[type='file']:hover::file-selector-button {
   border-color: var(--color-soft);
@@ -1095,10 +1104,10 @@
   background: #1f222e;
 }
 :root[data-theme='dark'] .search-results {
-  border: 1px solid #2d313d;
+  border: 1px solid var(--line);
 }
 :root[data-theme='dark'] .search-results {
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.54);
 }
 :root[data-theme='dark'] .search-results a {
   color: var(--ink);
@@ -1250,7 +1259,21 @@
 :root[data-theme='dark'] span.confirm-ask .text-link {
   background: none;
 }
-:root[data-theme='dark'] span.confirm-ask .danger {
+:root[data-theme='dark'] .request-actions .approve:hover:enabled {
+  background: var(--aqua-dark);
+}
+:root[data-theme='dark'] .request-actions .approve:hover:enabled {
+  border-color: var(--aqua-dark);
+}
+:root[data-theme='dark'] .request-actions .decline:hover:enabled {
+  border-color: currentColor;
+}
+:root[data-theme='dark'] .request-tabs button:not(.active):hover,
+:root[data-theme='dark'] .role-switch button:not(.active):hover,
+:root[data-theme='dark'] .currency-switch button:not([aria-pressed='true']):hover {
+  color: var(--ink);
+}
+:root[data-theme='dark'] .text-link.danger {
   color: var(--coral-text);
 }
 :root[data-theme='dark'] .history-row .row-error {
@@ -1261,62 +1284,74 @@
 }
 :root[data-theme='dark'] .calendar-days small.event,
 :root[data-theme='dark'] .calendar-key small.event,
-:root[data-theme='dark'] .month-agenda .date-box.event {
+:root[data-theme='dark'] .month-agenda .date-box.event,
+:root[data-theme='dark'] .history-row > .date-box.event {
   background: #282c37;
 }
 :root[data-theme='dark'] .calendar-days small.event,
 :root[data-theme='dark'] .calendar-key small.event,
-:root[data-theme='dark'] .month-agenda .date-box.event {
+:root[data-theme='dark'] .month-agenda .date-box.event,
+:root[data-theme='dark'] .history-row > .date-box.event {
   color: #95aef7;
 }
 :root[data-theme='dark'] .calendar-days small.holiday,
 :root[data-theme='dark'] .calendar-key small.holiday,
-:root[data-theme='dark'] .month-agenda .date-box.holiday {
+:root[data-theme='dark'] .month-agenda .date-box.holiday,
+:root[data-theme='dark'] .history-row > .date-box.holiday {
   background: #312816;
 }
 :root[data-theme='dark'] .calendar-days small.holiday,
 :root[data-theme='dark'] .calendar-key small.holiday,
-:root[data-theme='dark'] .month-agenda .date-box.holiday {
+:root[data-theme='dark'] .month-agenda .date-box.holiday,
+:root[data-theme='dark'] .history-row > .date-box.holiday {
   color: #dda55c;
 }
 :root[data-theme='dark'] .calendar-days small.tentative,
 :root[data-theme='dark'] .calendar-key small.tentative,
-:root[data-theme='dark'] .month-agenda .date-box.tentative {
+:root[data-theme='dark'] .month-agenda .date-box.tentative,
+:root[data-theme='dark'] .history-row > .date-box.tentative {
   background: transparent;
 }
 :root[data-theme='dark'] .calendar-days small.tentative,
 :root[data-theme='dark'] .calendar-key small.tentative,
-:root[data-theme='dark'] .month-agenda .date-box.tentative {
+:root[data-theme='dark'] .month-agenda .date-box.tentative,
+:root[data-theme='dark'] .history-row > .date-box.tentative {
   border: 1px dashed #dca744;
 }
 :root[data-theme='dark'] .calendar-days small.tentative,
 :root[data-theme='dark'] .calendar-key small.tentative,
-:root[data-theme='dark'] .month-agenda .date-box.tentative {
+:root[data-theme='dark'] .month-agenda .date-box.tentative,
+:root[data-theme='dark'] .history-row > .date-box.tentative {
   color: #dda55c;
 }
 :root[data-theme='dark'] .calendar-days small.leave,
 :root[data-theme='dark'] .calendar-key small.leave,
-:root[data-theme='dark'] .month-agenda .date-box.leave {
+:root[data-theme='dark'] .month-agenda .date-box.leave,
+:root[data-theme='dark'] .history-row > .date-box.leave {
   background: #312c3e;
 }
 :root[data-theme='dark'] .calendar-days small.leave,
 :root[data-theme='dark'] .calendar-key small.leave,
-:root[data-theme='dark'] .month-agenda .date-box.leave {
+:root[data-theme='dark'] .month-agenda .date-box.leave,
+:root[data-theme='dark'] .history-row > .date-box.leave {
   color: #b99efe;
 }
 :root[data-theme='dark'] .calendar-days small.pending,
 :root[data-theme='dark'] .calendar-key small.pending,
-:root[data-theme='dark'] .month-agenda .date-box.pending {
+:root[data-theme='dark'] .month-agenda .date-box.pending,
+:root[data-theme='dark'] .history-row > .date-box.pending {
   background: transparent;
 }
 :root[data-theme='dark'] .calendar-days small.pending,
 :root[data-theme='dark'] .calendar-key small.pending,
-:root[data-theme='dark'] .month-agenda .date-box.pending {
+:root[data-theme='dark'] .month-agenda .date-box.pending,
+:root[data-theme='dark'] .history-row > .date-box.pending {
   border: 1px dashed #b7a6e0;
 }
 :root[data-theme='dark'] .calendar-days small.pending,
 :root[data-theme='dark'] .calendar-key small.pending,
-:root[data-theme='dark'] .month-agenda .date-box.pending {
+:root[data-theme='dark'] .month-agenda .date-box.pending,
+:root[data-theme='dark'] .history-row > .date-box.pending {
   color: #b99efe;
 }
 :root[data-theme='dark'] .calendar-key small {
@@ -1357,7 +1392,7 @@
 :root[data-theme='dark'] .person-cell:hover strong {
   color: #95aef7;
 }
-:root[data-theme='dark'] .card-pad .card-text {
+:root[data-theme='dark'] .card-text {
   color: var(--muted);
 }
 :root[data-theme='dark'] .chart-area i {
@@ -1977,7 +2012,7 @@
 :root:not([data-theme='light']) .punch-timeline span,
 :root:not([data-theme='light']) .visa-dates span,
 :root:not([data-theme='light']) .metric > span {
-  color: #979a9d;
+  color: var(--muted);
 }
 :root:not([data-theme='light']) .punch-timeline small {
   color: #989b9e;
@@ -2636,6 +2671,15 @@
 :root:not([data-theme='light']) .login-art span {
   color: rgba(255, 255, 255, 0.75);
 }
+:root:not([data-theme='light']) .card app-list-skeleton > ul {
+  border: 0;
+}
+:root:not([data-theme='light']) .card app-list-skeleton > ul {
+  background: none;
+}
+:root:not([data-theme='light']) .card app-list-skeleton > ul {
+  box-shadow: none;
+}
 :root:not([data-theme='light']) .route-progress::before {
   background: #4057a8;
 }
@@ -2700,13 +2744,13 @@
   color: #a1a3a7;
 }
 :root:not([data-theme='light']) input[type='file']::file-selector-button {
-  border: 1px solid #282c37;
+  border: 1px solid #2b2f3b;
 }
 :root:not([data-theme='light']) input[type='file']::file-selector-button {
   background: #1f222e;
 }
 :root:not([data-theme='light']) input[type='file']::file-selector-button {
-  color: #e5ebfb;
+  color: #a7a9ac;
 }
 :root:not([data-theme='light']) input[type='file']:hover::file-selector-button {
   border-color: var(--color-soft);
@@ -2792,10 +2836,10 @@
   background: #1f222e;
 }
 :root:not([data-theme='light']) .search-results {
-  border: 1px solid #2d313d;
+  border: 1px solid var(--line);
 }
 :root:not([data-theme='light']) .search-results {
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.54);
 }
 :root:not([data-theme='light']) .search-results a {
   color: var(--ink);
@@ -2947,7 +2991,21 @@
 :root:not([data-theme='light']) span.confirm-ask .text-link {
   background: none;
 }
-:root:not([data-theme='light']) span.confirm-ask .danger {
+:root:not([data-theme='light']) .request-actions .approve:hover:enabled {
+  background: var(--aqua-dark);
+}
+:root:not([data-theme='light']) .request-actions .approve:hover:enabled {
+  border-color: var(--aqua-dark);
+}
+:root:not([data-theme='light']) .request-actions .decline:hover:enabled {
+  border-color: currentColor;
+}
+:root:not([data-theme='light']) .request-tabs button:not(.active):hover,
+:root:not([data-theme='light']) .role-switch button:not(.active):hover,
+:root:not([data-theme='light']) .currency-switch button:not([aria-pressed='true']):hover {
+  color: var(--ink);
+}
+:root:not([data-theme='light']) .text-link.danger {
   color: var(--coral-text);
 }
 :root:not([data-theme='light']) .history-row .row-error {
@@ -2958,62 +3016,74 @@
 }
 :root:not([data-theme='light']) .calendar-days small.event,
 :root:not([data-theme='light']) .calendar-key small.event,
-:root:not([data-theme='light']) .month-agenda .date-box.event {
+:root:not([data-theme='light']) .month-agenda .date-box.event,
+:root:not([data-theme='light']) .history-row > .date-box.event {
   background: #282c37;
 }
 :root:not([data-theme='light']) .calendar-days small.event,
 :root:not([data-theme='light']) .calendar-key small.event,
-:root:not([data-theme='light']) .month-agenda .date-box.event {
+:root:not([data-theme='light']) .month-agenda .date-box.event,
+:root:not([data-theme='light']) .history-row > .date-box.event {
   color: #95aef7;
 }
 :root:not([data-theme='light']) .calendar-days small.holiday,
 :root:not([data-theme='light']) .calendar-key small.holiday,
-:root:not([data-theme='light']) .month-agenda .date-box.holiday {
+:root:not([data-theme='light']) .month-agenda .date-box.holiday,
+:root:not([data-theme='light']) .history-row > .date-box.holiday {
   background: #312816;
 }
 :root:not([data-theme='light']) .calendar-days small.holiday,
 :root:not([data-theme='light']) .calendar-key small.holiday,
-:root:not([data-theme='light']) .month-agenda .date-box.holiday {
+:root:not([data-theme='light']) .month-agenda .date-box.holiday,
+:root:not([data-theme='light']) .history-row > .date-box.holiday {
   color: #dda55c;
 }
 :root:not([data-theme='light']) .calendar-days small.tentative,
 :root:not([data-theme='light']) .calendar-key small.tentative,
-:root:not([data-theme='light']) .month-agenda .date-box.tentative {
+:root:not([data-theme='light']) .month-agenda .date-box.tentative,
+:root:not([data-theme='light']) .history-row > .date-box.tentative {
   background: transparent;
 }
 :root:not([data-theme='light']) .calendar-days small.tentative,
 :root:not([data-theme='light']) .calendar-key small.tentative,
-:root:not([data-theme='light']) .month-agenda .date-box.tentative {
+:root:not([data-theme='light']) .month-agenda .date-box.tentative,
+:root:not([data-theme='light']) .history-row > .date-box.tentative {
   border: 1px dashed #dca744;
 }
 :root:not([data-theme='light']) .calendar-days small.tentative,
 :root:not([data-theme='light']) .calendar-key small.tentative,
-:root:not([data-theme='light']) .month-agenda .date-box.tentative {
+:root:not([data-theme='light']) .month-agenda .date-box.tentative,
+:root:not([data-theme='light']) .history-row > .date-box.tentative {
   color: #dda55c;
 }
 :root:not([data-theme='light']) .calendar-days small.leave,
 :root:not([data-theme='light']) .calendar-key small.leave,
-:root:not([data-theme='light']) .month-agenda .date-box.leave {
+:root:not([data-theme='light']) .month-agenda .date-box.leave,
+:root:not([data-theme='light']) .history-row > .date-box.leave {
   background: #312c3e;
 }
 :root:not([data-theme='light']) .calendar-days small.leave,
 :root:not([data-theme='light']) .calendar-key small.leave,
-:root:not([data-theme='light']) .month-agenda .date-box.leave {
+:root:not([data-theme='light']) .month-agenda .date-box.leave,
+:root:not([data-theme='light']) .history-row > .date-box.leave {
   color: #b99efe;
 }
 :root:not([data-theme='light']) .calendar-days small.pending,
 :root:not([data-theme='light']) .calendar-key small.pending,
-:root:not([data-theme='light']) .month-agenda .date-box.pending {
+:root:not([data-theme='light']) .month-agenda .date-box.pending,
+:root:not([data-theme='light']) .history-row > .date-box.pending {
   background: transparent;
 }
 :root:not([data-theme='light']) .calendar-days small.pending,
 :root:not([data-theme='light']) .calendar-key small.pending,
-:root:not([data-theme='light']) .month-agenda .date-box.pending {
+:root:not([data-theme='light']) .month-agenda .date-box.pending,
+:root:not([data-theme='light']) .history-row > .date-box.pending {
   border: 1px dashed #b7a6e0;
 }
 :root:not([data-theme='light']) .calendar-days small.pending,
 :root:not([data-theme='light']) .calendar-key small.pending,
-:root:not([data-theme='light']) .month-agenda .date-box.pending {
+:root:not([data-theme='light']) .month-agenda .date-box.pending,
+:root:not([data-theme='light']) .history-row > .date-box.pending {
   color: #b99efe;
 }
 :root:not([data-theme='light']) .calendar-key small {
@@ -3054,7 +3124,7 @@
 :root:not([data-theme='light']) .person-cell:hover strong {
   color: #95aef7;
 }
-:root:not([data-theme='light']) .card-pad .card-text {
+:root:not([data-theme='light']) .card-text {
   color: var(--muted);
 }
 :root:not([data-theme='light']) .chart-area i {

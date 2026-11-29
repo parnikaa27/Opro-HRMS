@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { COMPANY, WEEKEND_DAYS } from '../../core/config';
 import { Session } from '../../core/session';
 import { Icon } from '../../shared/ui/icon';
-import { addDays, addMonths, datesBetween, dayOfMonth, formatMonth, formatShortDate, formatWeekday, maldivesToday, monthOf, weekdayOf, yearOf } from '../../shared/utils/date-time';
+import { addDays, addMonths, datesBetween, dayOfMonth, formatMonth, formatMonthLetters, formatShortDate, formatWeekday, maldivesToday, monthOf, weekdayOf, yearOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { HolidaysApi } from '../holidays/holidays-api';
 import { TeamApi, ViewScope } from '../team/team-api';
@@ -11,7 +11,6 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
 const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 const DAYS_PER_WEEK = 7;
 const UPCOMING_COUNT = 3;
-const MONTH_LETTERS = 3;
 const DAY_OF_MONTH_START = 8;
 const WEEKDAYS_OFF: ReadonlySet<number> = new Set(WEEKEND_DAYS);
 
@@ -39,7 +38,6 @@ interface CalendarCell {
 }
 
 const isLeave = (kind: CalendarKind) => kind === 'leave' || kind === 'pending';
-const monthShort = (date: string) => formatShortDate(date).split(' ')[1].slice(0, MONTH_LETTERS).toUpperCase();
 
 @Component({
   selector: 'app-calendar-page',
@@ -121,7 +119,7 @@ const monthShort = (date: string) => formatShortDate(date).split(' ')[1].slice(0
               <div class="holiday-list-item" data-testid="upcoming-holiday">
                 <div class="date-box">
                   <b>{{ holiday.date.slice(dayStart) }}</b>
-                  <span>{{ monthShort(holiday.date) }}</span>
+                  <span>{{ formatMonthLetters(holiday.date) }}</span>
                 </div>
                 <div>
                   <strong>{{ holiday.name }}</strong>
@@ -206,7 +204,7 @@ export class CalendarPage {
       .map((item) => ({
         ...item,
         day: item.from.slice(DAY_OF_MONTH_START),
-        month: monthShort(item.from),
+        month: formatMonthLetters(item.from),
         when: item.from === item.to ? formatWeekday(item.from) : `${formatShortDate(item.from)} to ${formatShortDate(item.to)}`,
         note: KIND_WORDS[item.kind],
       })),
@@ -229,7 +227,7 @@ export class CalendarPage {
   protected readonly weekdays = WEEKDAYS;
   protected readonly kindWords = KIND_WORDS;
   protected readonly dayStart = DAY_OF_MONTH_START;
-  protected readonly monthShort = monthShort;
+  protected readonly formatMonthLetters = formatMonthLetters;
   protected readonly formatMonth = formatMonth;
   protected readonly formatWeekday = formatWeekday;
   protected readonly formatShortDate = formatShortDate;

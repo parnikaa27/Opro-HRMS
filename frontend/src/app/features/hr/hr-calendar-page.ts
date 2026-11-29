@@ -5,7 +5,7 @@ import { Dialog } from '../../shared/ui/dialog';
 import { Icon } from '../../shared/ui/icon';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { StatusPill } from '../../shared/ui/status-pill';
-import { formatDayShort, maldivesToday, yearOf } from '../../shared/utils/date-time';
+import { dayOfMonth, formatMonthLetters, formatWeekday, maldivesToday, yearOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { DecisionState } from '../team/decision-state';
 import { HolidaysApi } from '../holidays/holidays-api';
@@ -38,7 +38,7 @@ const byDate = <T extends { date: string }>(items: readonly T[]) => [...items].s
         <section class="card request-history">
           <div class="card-heading">
             <div><h2>Public holidays in {{ year() }}</h2></div>
-            <button type="button" class="primary-button compact" (click)="editing.set({ kind: 'holiday' })" data-testid="add-holiday"><app-icon name="plus" [size]="17" /> Add holiday</button>
+            <button type="button" class="secondary-button" (click)="editing.set({ kind: 'holiday' })" data-testid="add-holiday">Add holiday</button>
           </div>
           @if (holidays.error()) {
             <p class="attendance-off">Holidays didn't load. Refresh the page to try again.</p>
@@ -47,10 +47,13 @@ const byDate = <T extends { date: string }>(items: readonly T[]) => [...items].s
           } @else {
             @for (holiday of holidayList(); track holiday.id) {
               <div class="history-row" data-testid="holiday-row">
-                <div class="leave-type-icon"><app-icon name="calendar" [size]="18" /></div>
+                <div class="date-box" [class.holiday]="!holiday.isTentative" [class.tentative]="holiday.isTentative">
+                  <b>{{ dayOfMonth(holiday.date) }}</b>
+                  <span>{{ formatMonthLetters(holiday.date) }}</span>
+                </div>
                 <div>
                   <strong>{{ holiday.name }}</strong>
-                  <span>{{ formatDayShort(holiday.date) }}</span>
+                  <span>{{ formatWeekday(holiday.date) }}</span>
                   <div class="row-actions">
                     @if (holiday.isTentative) {
                       <button type="button" class="text-link" [disabled]="rows.isBusy(holiday.id)" (click)="confirm(holiday)" data-testid="confirm-holiday">Confirm date</button>
@@ -87,10 +90,13 @@ const byDate = <T extends { date: string }>(items: readonly T[]) => [...items].s
           </div>
           @for (event of eventList(); track event.id) {
             <div class="history-row" data-testid="event-row">
-              <div class="leave-type-icon"><app-icon name="calendar" [size]="18" /></div>
+              <div class="date-box event">
+                <b>{{ dayOfMonth(event.date) }}</b>
+                <span>{{ formatMonthLetters(event.date) }}</span>
+              </div>
               <div>
                 <strong>{{ event.name }}</strong>
-                <span>{{ formatDayShort(event.date) }}</span>
+                <span>{{ formatWeekday(event.date) }}</span>
                 <div class="row-actions">
                   <button type="button" class="text-link" (click)="editing.set({ kind: 'event', item: event })" data-testid="edit-event">Edit</button>
                   <app-confirm-button label="Delete" [question]="'Delete ' + event.name + '?'" (confirmed)="remove(event.id, 'event')" />
@@ -151,7 +157,9 @@ export class HrCalendarPage {
     const editing = this.editing();
     return editing?.kind === 'event' ? editing.item : undefined;
   });
-  protected readonly formatDayShort = formatDayShort;
+  protected readonly formatWeekday = formatWeekday;
+  protected readonly dayOfMonth = dayOfMonth;
+  protected readonly formatMonthLetters = formatMonthLetters;
 
   private readonly refresh = () => {
     this.holidays.reload();

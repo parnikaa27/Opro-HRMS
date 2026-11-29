@@ -47,6 +47,7 @@ const FIGURE = /^-?[\d.]+%?$|^\d+h \d{2}m$/;
                   <option [value]="option" [selected]="option === year()">{{ option }}</option>
                 }
               </select>
+              <app-icon name="chevronDown" [size]="14" />
             </label>
           } @else if (kind() === 'attendance') {
             <app-month-picker [(month)]="month" [latest]="currentMonth" />
@@ -57,6 +58,7 @@ const FIGURE = /^-?[\d.]+%?$|^\d+h \d{2}m$/;
                   <option [value]="option.value" [selected]="option.value === mixBy()">By {{ option.label.toLowerCase() }}</option>
                 }
               </select>
+              <app-icon name="chevronDown" [size]="14" />
             </label>
           }
           <span class="report-exports">

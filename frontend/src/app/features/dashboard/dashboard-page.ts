@@ -53,7 +53,7 @@ const DEFAULT_LINE = 'Your attendance, leave and visa for today.';
               <div>
                 <h2>Recent attendance</h2>
               </div>
-              <a routerLink="/attendance" class="text-link">View report <app-icon name="arrow" [size]="15" /></a>
+              <a routerLink="/attendance" class="text-link">View attendance details <app-icon name="arrow" [size]="15" /></a>
             </div>
             @if (thisMonth.error()) {
               <p class="attendance-off">Your recent attendance didn't load. Refresh the page to try again.</p>

@@ -33,7 +33,7 @@ import { ExitApi } from './exit-api';
               <a [routerLink]="['/hr/people', resignation.employeeId]" class="person-cell"><strong>{{ resignation.employeeName }}</strong></a>
               <span>{{ resignation.hodApprovedByName ? 'Approved by ' + resignation.hodApprovedByName : 'No HOD to ask' }} · “{{ resignation.reason }}”</span>
             </div>
-            <div><small>LAST DAY ASKED FOR</small><strong>{{ formatFullDate(resignation.releaseOn) }}</strong></div>
+            <div><small>Last day asked for</small><strong>{{ formatFullDate(resignation.releaseOn) }}</strong></div>
             <div class="request-actions labeled">
               <button type="button" class="decline" [disabled]="decisions.isBusy(resignation.id)" (click)="declining.set(resignation)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
               <button type="button" class="approve" [disabled]="decisions.isBusy(resignation.id)" [attr.aria-busy]="decisions.isBusy(resignation.id)" (click)="open(resignation)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>

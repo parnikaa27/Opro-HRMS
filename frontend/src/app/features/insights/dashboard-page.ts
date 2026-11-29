@@ -34,16 +34,16 @@ const PERCENT = 100;
       } @else if (data(); as data) {
         <div class="manager-stats">
           <div class="stat-card">
-            <div><span>EMPLOYEES</span><strong data-testid="kpi-total">{{ data.workforce.total }}</strong><small>{{ signed(data.workforce.growthPercent) }} since 1 January</small></div>
+            <div><span>Employees</span><strong data-testid="kpi-total">{{ data.workforce.total }}</strong><small>{{ signed(data.workforce.growthPercent) }} since 1 January</small></div>
           </div>
           <div class="stat-card">
-            <div><span>NEW JOINERS</span><strong data-testid="kpi-joiners">{{ data.workforce.joiners }}</strong><small>This year</small></div>
+            <div><span>New joiners</span><strong data-testid="kpi-joiners">{{ data.workforce.joiners }}</strong><small>This year</small></div>
           </div>
           <div class="stat-card">
-            <div><span>LEFT</span><strong data-testid="kpi-leavers">{{ data.workforce.leavers }}</strong><small>{{ data.workforce.attritionPercent }}% attrition, {{ data.workforce.retentionPercent }}% retained</small></div>
+            <div><span>Left</span><strong data-testid="kpi-leavers">{{ data.workforce.leavers }}</strong><small>{{ data.workforce.attritionPercent }}% attrition, {{ data.workforce.retentionPercent }}% retained</small></div>
           </div>
           <div class="stat-card">
-            <div><span>IN TODAY</span><strong data-testid="kpi-in">{{ data.presence.present }}</strong><small>{{ inPercent() }}% of everyone</small></div>
+            <div><span>In today</span><strong data-testid="kpi-in">{{ data.presence.present }}</strong><small>{{ inPercent() }}% of everyone</small></div>
           </div>
         </div>
 

@@ -37,7 +37,7 @@ type Editing = LeaveType | 'new' | undefined;
         <section class="card full-table">
           <div class="card-heading">
             <div><h2>Leave types</h2></div>
-            <button type="button" class="primary-button compact" (click)="editing.set('new')" data-testid="add-policy">Add leave type</button>
+            <button type="button" class="secondary-button" (click)="editing.set('new')" data-testid="add-policy">Add leave type</button>
           </div>
           <div class="table-wrap">
             <table class="stacks">

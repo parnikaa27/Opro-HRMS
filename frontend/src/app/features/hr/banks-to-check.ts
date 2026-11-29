@@ -34,7 +34,7 @@ import { HrApi } from './hr-api';
               <a [routerLink]="['/hr/people', bank.employeeId]" class="person-cell"><strong>{{ bank.employeeName }}</strong></a>
               <span>{{ bank.bankName }} · {{ submittedAgo(bank.submittedOn) }}</span>
             </div>
-            <div><small>ACCOUNT</small><strong>{{ bank.accountName }}, {{ bank.accountNumber }} {{ bank.currency }}</strong></div>
+            <div><small>Account</small><strong>{{ bank.accountName }}, {{ bank.accountNumber }} {{ bank.currency }}</strong></div>
             <div class="request-actions labeled">
               <button type="button" class="decline" [disabled]="decisions.isBusy(bank.employeeId)" (click)="declining.set(bank)" data-testid="bank-send-back"><app-icon name="x" [size]="16" /> Send back</button>
               <button type="button" class="approve" [disabled]="decisions.isBusy(bank.employeeId)" [attr.aria-busy]="decisions.isBusy(bank.employeeId)" (click)="verify(bank)" data-testid="bank-verify"><app-icon name="check" [size]="16" /> Verify</button>

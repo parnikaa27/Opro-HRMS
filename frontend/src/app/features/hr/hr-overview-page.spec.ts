@@ -59,12 +59,20 @@ describe('HrOverviewPage', () => {
     expect(text(root)).not.toContain("Nobody's on leave today.");
   });
 
-  it('greets HR with the company at a glance', async () => {
+  it('greets HR with what needs them most, and the company at a glance under it', async () => {
     const root = await render();
 
-    expect(text(root.querySelector('.welcome') as HTMLElement)).toBe('Thursday, 12 November Good morning, Ananya. 4 people at Opro. 2 in today.');
+    expect(text(root.querySelector('.welcome') as HTMLElement)).toBe(
+      'Thursday, 12 November Good morning, Ananya. Rohit Verma’s visa expired 2 Nov 2026, and 1 request is waiting in your inbox.',
+    );
     expect([texts(root, 'stat-people'), texts(root, 'stat-on-leave'), texts(root, 'stat-visas'), texts(root, 'stat-inbox')]).toEqual([['4'], ['1'], ['2'], ['1']]);
     http.expectNone((request) => request.url.includes('leave-requests') || request.url.includes('corrections'));
+  });
+
+  it('says so when nothing needs HR', async () => {
+    const root = await render({ '/api/hr/employees': PEOPLE.map((person) => ({ ...person, visa: undefined })), '/api/hr/change-requests': [] });
+
+    expect(texts(root, 'welcome-line')).toEqual(['Your inbox is empty, and every visa and passport is in date.']);
   });
 
   it('counts everything waiting in the inbox, the same as the sidebar badge', async () => {
@@ -86,7 +94,7 @@ describe('HrOverviewPage', () => {
     expect(root.querySelector('[data-testid=on-leave]')?.getAttribute('href')).toBe('/hr/people/OPR-0001');
     expect(texts(root, 'visa-alert')).toEqual(['RV Rohit Verma Visa expired 2 Nov 2026 Expired', 'AR Arjun Reddy Visa expires 20 Dec 2026 38 days']);
     expect(root.querySelector('[data-testid=visa-alert]')?.getAttribute('href')).toBe('/hr/people/OPR-0021');
-    expect(texts(root, 'to-confirm')).toEqual(['Mawlid al Nabi Tentatively 20 Nov in 8 days']);
+    expect(texts(root, 'to-confirm')).toEqual(['20 NOV Mawlid al Nabi Tentatively Friday in 8 days']);
   });
 
   it('has calm empty states', async () => {

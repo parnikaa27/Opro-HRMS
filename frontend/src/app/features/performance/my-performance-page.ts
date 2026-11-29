@@ -9,9 +9,10 @@ import { serverReason } from '../../shared/utils/form-submit';
 import { valueOr } from '../../shared/utils/resource';
 import { plural } from '../../shared/utils/text';
 import { DecisionState } from '../team/decision-state';
+import { AppraisalCard } from './appraisal-card';
 import { EntriesForm } from './forms/entries-form';
 import { GoalsForm } from './forms/goals-form';
-import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-api';
+import { OUTCOMES, PerformanceApi, PLAN_STATUS } from './performance-api';
 import { entriesIn, SectionKey, sectionInfo, SECTIONS } from './plan-sections';
 import { PlanView } from './plan-view';
 
@@ -23,7 +24,7 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
 // appraisals to accept, and any probation review.
 @Component({
   selector: 'app-my-performance-page',
-  imports: [Dialog, EntriesForm, GoalsForm, ListSkeleton, PlanView, StatusPill],
+  imports: [AppraisalCard, Dialog, EntriesForm, GoalsForm, ListSkeleton, PlanView, StatusPill],
   template: `
     <div class="page-view">
       <div class="page-title">
@@ -37,6 +38,9 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
       } @else if (mine.isLoading() && !performance()) {
         <app-list-skeleton [count]="3" />
       } @else {
+        @for (appraisal of waitingAppraisals(); track appraisal.id) {
+          <app-appraisal-card [appraisal]="appraisal" [isBusy]="decisions.isBusy(appraisal.id)" [hasFailed]="decisions.failedId() === appraisal.id" (accepted)="accept(appraisal)" />
+        }
         @if (performance()?.cycle && !hasHod()) {
           <section class="card card-pad">
             <p class="attendance-off" data-testid="no-hod">{{ performance()?.cycle?.name }} is for people with an HOD. You don't have one, so there's no plan for you to write.</p>
@@ -82,30 +86,8 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
             <p class="attendance-off">No appraisal cycle is open right now. HR opens one each year, and you'll be told.</p>
           </section>
         }
-        @for (appraisal of performance()?.appraisals; track appraisal.id) {
-          <section class="card card-pad" [class.needs-you]="!appraisal.acceptedOn" data-testid="my-appraisal">
-            <div class="card-heading">
-              <div><h2>{{ appraisal.cycleName }}: {{ appraisal.rating }}, {{ ratings[appraisal.rating] }}</h2></div>
-              @if (appraisal.acceptedOn) {
-                <span class="card-note">Accepted on {{ formatFullDate(appraisal.acceptedOn) }}</span>
-              } @else {
-                <button type="button" class="primary-button compact" [disabled]="decisions.isBusy(appraisal.id)" (click)="accept(appraisal)" data-testid="accept-rating">Accept my rating</button>
-              }
-            </div>
-            @if (!appraisal.acceptedOn) {
-              <p class="card-note" data-testid="accept-needed">Read it, then accept your rating. That's how your appraisal is finished.</p>
-            }
-            <p class="card-text">“{{ appraisal.comments }}” {{ appraisal.appraisedByName }}, {{ formatFullDate(appraisal.appraisedOn) }}</p>
-            @for (goal of appraisal.goals; track goal.id) {
-              <div class="goal-line"><strong>{{ goal.title }}</strong><span>{{ goal.rating }}, {{ ratings[goal.rating ?? 0] }}{{ goal.comment ? ' · ' + goal.comment : '' }}</span></div>
-            }
-            @if (appraisal.selfReviewComment) {
-              <p class="card-text" data-testid="self-review-comment-shown">On your plan: “{{ appraisal.selfReviewComment }}”</p>
-            }
-            @if (decisions.failedId() === appraisal.id) {
-              <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>
-            }
-          </section>
+        @for (appraisal of acceptedAppraisals(); track appraisal.id) {
+          <app-appraisal-card [appraisal]="appraisal" [isBusy]="decisions.isBusy(appraisal.id)" [hasFailed]="decisions.failedId() === appraisal.id" (accepted)="accept(appraisal)" />
         }
         @for (review of performance()?.probationReviews; track review.id) {
           <section class="card card-pad" data-testid="my-probation">
@@ -142,6 +124,9 @@ export class MyPerformancePage {
   );
   protected readonly performance = computed(() => valueOr(this.mine, undefined));
   protected readonly form = computed(() => this.performance()?.form);
+  // An appraisal to accept comes first on the page: it's the one thing the page needs from them. Accepted ones follow the plan.
+  protected readonly waitingAppraisals = computed(() => (this.performance()?.appraisals ?? []).filter(({ acceptedOn }) => !acceptedOn));
+  protected readonly acceptedAppraisals = computed(() => (this.performance()?.appraisals ?? []).filter(({ acceptedOn }) => acceptedOn));
   private readonly status = computed(() => this.form()?.status ?? 'draft');
   private readonly isAppraised = computed(() => this.performance()?.appraisals.some(({ cycleId }) => cycleId === this.performance()?.cycle?.id) ?? false);
   protected readonly canEdit = computed(() => ['draft', 'rejected'].includes(this.status()) && !this.isAppraised());
@@ -175,7 +160,6 @@ export class MyPerformancePage {
   protected readonly sendFailure = signal<string | undefined>(undefined);
   protected readonly decisions = new DecisionState();
   protected readonly sections = SECTIONS;
-  protected readonly ratings = RATINGS;
   protected readonly outcomes = OUTCOMES;
   protected readonly formatFullDate = formatFullDate;
 

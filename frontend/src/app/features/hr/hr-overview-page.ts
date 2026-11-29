@@ -6,7 +6,7 @@ import { Avatar } from '../../shared/ui/avatar';
 import { Icon } from '../../shared/ui/icon';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { WelcomeBanner } from '../../shared/ui/welcome-banner';
-import { addDays, daysUntil, formatBannerDate, formatShortDate, maldivesHour, maldivesToday, yearOf } from '../../shared/utils/date-time';
+import { addDays, dayOfMonth, daysUntil, formatBannerDate, formatMonthLetters, formatWeekday, maldivesHour, maldivesToday, yearOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { plural } from '../../shared/utils/text';
 import { greetingFor } from '../dashboard/dashboard-page';
@@ -32,28 +32,28 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
       <div class="manager-stats" [class.is-loading]="isLoading()" [attr.aria-busy]="isLoading()">
         <a class="stat-card" routerLink="/hr/people">
           <div>
-            <span>PEOPLE</span>
+            <span>People</span>
             <strong data-testid="stat-people">{{ people().length }}</strong>
             <small>{{ inToday() }} in today</small>
           </div>
         </a>
         <a class="stat-card" routerLink="/hr/people">
           <div>
-            <span>ON LEAVE TODAY</span>
+            <span>On leave today</span>
             <strong data-testid="stat-on-leave">{{ onLeave().length }}</strong>
             <small>Approved by their HODs</small>
           </div>
         </a>
         <a class="stat-card" routerLink="/hr/visas">
           <div>
-            <span>VISAS TO ACT ON</span>
+            <span>Visas to act on</span>
             <strong data-testid="stat-visas">{{ visaAlerts().length }}</strong>
             <small>Expiring or expired</small>
           </div>
         </a>
         <a class="stat-card" routerLink="/hr/inbox">
           <div>
-            <span>INBOX</span>
+            <span>Inbox</span>
             <strong data-testid="stat-inbox">{{ inbox.count() }}</strong>
             <small>Waiting for you</small>
           </div>
@@ -61,34 +61,67 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
       </div>
     }
 
-    <div class="manager-grid">
-      <section class="card requests-section">
-        <div class="card-heading">
-          <div>
-            <h2>On leave today</h2>
+    <!-- Two short cards share the first cell, so neither leaves a tall empty space beside the visa alerts. -->
+    <div class="manager-grid hr-grid">
+      <div class="main-column">
+        <section class="card requests-section">
+          <div class="card-heading">
+            <div>
+              <h2>On leave today</h2>
+            </div>
+            <a routerLink="/hr/people" class="text-link">People <app-icon name="arrow" [size]="15" /></a>
           </div>
-          <a routerLink="/hr/people" class="text-link">People <app-icon name="arrow" [size]="15" /></a>
-        </div>
-        <div class="request-list">
-          @for (person of onLeave().slice(0, preview); track person.id) {
-            <a class="request-item" [routerLink]="['/hr/people', person.id]" data-testid="on-leave">
-              <app-avatar [name]="person.fullName" [photoUrl]="person.photoUrl" />
-              <div class="request-person">
-                <strong>{{ person.fullName }}</strong>
-                <span>{{ person.designation }}</span>
+          <div class="request-list">
+            @for (person of onLeave().slice(0, preview); track person.id) {
+              <a class="request-item" [routerLink]="['/hr/people', person.id]" data-testid="on-leave">
+                <app-avatar [name]="person.fullName" [photoUrl]="person.photoUrl" />
+                <div class="request-person">
+                  <strong>{{ person.fullName }}</strong>
+                  <span>{{ person.designation }}</span>
+                </div>
+              </a>
+            } @empty {
+              @if (isLoading()) {
+                <app-list-skeleton />
+              } @else if (hasFailed()) {
+                <p class="attendance-off" role="alert">People didn't load. Refresh the page to try again.</p>
+              } @else {
+                <p class="attendance-off">Nobody's on leave today.</p>
+              }
+            }
+          </div>
+        </section>
+        <section class="card card-pad hr-confirm">
+          <div class="card-heading">
+            <div>
+              <h2>Holiday dates to confirm</h2>
+            </div>
+            <a routerLink="/hr/calendar" class="text-link">Holiday calendar <app-icon name="arrow" [size]="15" /></a>
+          </div>
+          @for (holiday of toConfirm(); track holiday.id) {
+            <div class="history-row" data-testid="to-confirm">
+              <div class="date-box tentative">
+                <b>{{ dayOfMonth(holiday.date) }}</b>
+                <span>{{ formatMonthLetters(holiday.date) }}</span>
               </div>
-            </a>
+              <div>
+                <strong>{{ holiday.name }}</strong>
+                <span>Tentatively {{ formatWeekday(holiday.date) }}</span>
+              </div>
+              <span>in {{ plural(daysUntil(holiday.date, today), 'day') }}</span>
+              <span></span>
+            </div>
           } @empty {
-            @if (isLoading()) {
+            @if (isCalendarLoading()) {
               <app-list-skeleton />
-            } @else if (hasFailed()) {
-              <p class="attendance-off" role="alert">People didn't load. Refresh the page to try again.</p>
+            } @else if (hasCalendarFailed()) {
+              <p class="attendance-off" role="alert">The holiday calendar didn't load. Refresh the page to try again.</p>
             } @else {
-              <p class="attendance-off">Nobody's on leave today.</p>
+              <p class="attendance-off">No tentative holidays in the next two months.</p>
             }
           }
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="card visa-alerts">
         <div class="card-heading">
@@ -121,34 +154,6 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
       </section>
     </div>
 
-    <section class="card card-pad hr-confirm">
-      <div class="card-heading">
-        <div>
-          <h2>Holiday dates to confirm</h2>
-        </div>
-        <a routerLink="/hr/calendar" class="text-link">Holiday calendar <app-icon name="arrow" [size]="15" /></a>
-      </div>
-      @for (holiday of toConfirm(); track holiday.id) {
-        <div class="history-row" data-testid="to-confirm">
-          <div class="leave-type-icon"><app-icon name="calendar" [size]="18" /></div>
-          <div>
-            <strong>{{ holiday.name }}</strong>
-            <span>Tentatively {{ formatShortDate(holiday.date) }}</span>
-          </div>
-          <span>in {{ plural(daysUntil(holiday.date, today), 'day') }}</span>
-          <span></span>
-        </div>
-      } @empty {
-        @if (isCalendarLoading()) {
-          <app-list-skeleton />
-        } @else if (hasCalendarFailed()) {
-          <p class="attendance-off" role="alert">The holiday calendar didn't load. Refresh the page to try again.</p>
-        } @else {
-          <p class="attendance-off">No tentative holidays in the next two months.</p>
-        }
-      }
-    </section>
-
     <app-onboarding-progress-card />
     <app-documents-to-collect />
   `,
@@ -176,7 +181,23 @@ export class HrOverviewPage {
   protected readonly hasCalendarFailed = computed(() => !!this.thisYear.error() || !!this.nextYear.error());
   protected readonly isCalendarLoading = computed(() => this.thisYear.isLoading() && valueOr(this.thisYear, []).length === 0);
   protected readonly inToday = computed(() => this.people().filter(({ today }) => today && IN_OFFICE.includes(today.status)).length);
-  protected readonly line = computed(() => (this.isLoading() ? 'Checking who’s in today.' : this.hasFailed() ? 'People didn’t load. Refresh the page to try again.' : `${plural(this.people().length, 'person', 'people')} at Opro. ${this.inToday()} in today.`));
+  // The line under the greeting names what needs HR most, rather than repeating the figures right under it.
+  protected readonly line = computed(() => {
+    if (this.isLoading()) {
+      return 'Checking who’s in today.';
+    }
+    if (this.hasFailed()) {
+      return 'People didn’t load. Refresh the page to try again.';
+    }
+    const [soonest] = this.visaAlerts();
+    const waiting = this.inbox.count();
+    const papers = soonest ? `${soonest.name}’s ${soonest.detail.charAt(0).toLowerCase()}${soonest.detail.slice(1)}` : '';
+    const inbox = waiting ? `${plural(waiting, 'request')} ${waiting === 1 ? 'is' : 'are'} waiting in your inbox` : '';
+    if (papers && inbox) {
+      return `${papers}, and ${inbox}.`;
+    }
+    return papers || inbox ? `${papers || inbox}.` : 'Your inbox is empty, and every visa and passport is in date.';
+  });
   protected readonly onLeave = computed(() => this.people().filter(({ today }) => today?.status === 'on-leave'));
   protected readonly inbox = inboxCount();
   protected readonly visaAlerts = computed(() => visaAlertsFor(this.people(), this.today));
@@ -187,7 +208,9 @@ export class HrOverviewPage {
       .sort((first, second) => first.date.localeCompare(second.date));
   });
 
-  protected readonly formatShortDate = formatShortDate;
+  protected readonly dayOfMonth = dayOfMonth;
+  protected readonly formatMonthLetters = formatMonthLetters;
+  protected readonly formatWeekday = formatWeekday;
   protected readonly daysUntil = daysUntil;
   protected readonly plural = plural;
 }

@@ -60,7 +60,7 @@ const NOTES: Record<VisaReader, Record<ExpiryStatus | 'passport' | 'missing', st
         <div class="visa-main">
           <div class="visa-icon"><app-icon name="globe" [size]="26" /></div>
           <div>
-            <span>Employment Visa</span>
+            <span>Work visa</span>
             <strong>{{ visa.visaNumber }}</strong>
           </div>
         </div>

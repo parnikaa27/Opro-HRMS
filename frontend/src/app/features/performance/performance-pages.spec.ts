@@ -61,7 +61,11 @@ describe('Performance pages', () => {
       await settle();
       expect(text(root.querySelector('[data-testid=plan-view]') as HTMLElement)).toBe('2 Plan for certifications CX certificate Online · By 30 June 2027');
       expect(text(root.querySelector('[data-testid=self-review-comment-shown]') as HTMLElement)).toBe('On your plan: “Go for the certificate.”');
-      expect(text(root.querySelector('[data-testid=my-appraisal]') as HTMLElement)).toContain('Faster replies 4, Exceeds expectations · Under 3 hours since August.');
+      const appraisal = root.querySelector('[data-testid=my-appraisal]') as HTMLElement;
+      expect(text(appraisal)).toContain('2026 appraisals: Exceeds expectations, 4 out of 5');
+      expect(text(appraisal)).toContain('Faster replies Exceeds expectations (4 of 5) · Under 3 hours since August.');
+      // Still to accept, so it comes before the plan.
+      expect(appraisal.compareDocumentPosition(root.querySelector('[data-testid=plan-status]') as Node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(text(root.querySelector('[data-testid=my-probation]') as HTMLElement)).toContain('Extended until 1 November 2026');
     });
 
@@ -182,7 +186,7 @@ describe('Performance pages', () => {
     it('opens on plans to approve, with a tab for each stage', async () => {
       const root = await render();
 
-      expect(texts(root, 'probation-row')).toEqual(['KM Kavya Menon Officer PROBATION ENDS 20 December 2026 Review']);
+      expect(texts(root, 'probation-row')).toEqual(['KM Kavya Menon Officer Probation ends 20 December 2026 Review']);
       expect(texts(root, 'team-appraisal-row')).toEqual(['RV Rohit Verma Coordinator Sent 11 Nov Review plan']);
       click(root, 'tab-appraise');
       expect(texts(root, 'team-appraisal-row')).toEqual(['AR Arjun Reddy Site Engineer Plan approved Appraise']);
@@ -306,7 +310,7 @@ describe('Performance pages', () => {
         'Arjun Reddy Operations Vikram Singh Waiting for HR Not yet Not yet Not yet',
         'Karan Mehta Operations Vikram Singh Approved 4, Exceeds expectations Promotion, 8% increment 12 Nov',
       ]);
-      expect(texts(root, 'probation-review')).toEqual(['KM Kavya Menon by Vikram Singh, 12 Nov OUTCOME Confirmed COMMENTS Settled in well']);
+      expect(texts(root, 'probation-review')).toEqual(['KM Kavya Menon by Vikram Singh, 12 Nov Outcome Confirmed Comments Settled in well']);
       expect(root.querySelector('app-cycle-form')).toBeNull();
     });
 
@@ -319,7 +323,7 @@ describe('Performance pages', () => {
 
     it('approves plans the HOD approved', async () => {
       const root = await render();
-      expect(texts(root, 'plan-for-hr-row')).toEqual(['AR Arjun Reddy Operations APPROVED BY Vikram Singh, 11 Nov Review plan']);
+      expect(texts(root, 'plan-for-hr-row')).toEqual(['AR Arjun Reddy Operations Approved by Vikram Singh, 11 Nov Review plan']);
 
       click(root, 'review-plan');
       click(root, 'approve-plan');

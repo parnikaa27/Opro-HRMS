@@ -36,7 +36,7 @@ const FIELDS = ['Phone number', 'Emergency contact', 'Blood group', 'Name', 'Som
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
         <button type="submit" class="primary-button" [disabled]="changeForm().submitting()" [attr.aria-busy]="changeForm().submitting()" data-testid="change-submit">
-          {{ changeForm().submitting() ? 'Sending…' : 'Send to HR' }} <app-icon name="arrow" [size]="16" />
+          Send to HR <app-icon name="arrow" [size]="16" />
         </button>
       </div>
     </form>

@@ -46,28 +46,28 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
       <div class="manager-stats" [class.is-loading]="isTeamLoading()" [attr.aria-busy]="isTeamLoading()">
         <div class="stat-card">
           <div>
-            <span>TEAM MEMBERS</span>
+            <span>Team members</span>
             <strong data-testid="stat-members">{{ members().length }}</strong>
             <small>{{ checkedIn() }} checked in</small>
           </div>
         </div>
         <div class="stat-card">
           <div>
-            <span>PENDING REQUESTS</span>
+            <span>Pending requests</span>
             <strong data-testid="stat-pending">{{ pendingCount() }}</strong>
             <small>{{ pendingCount() ? 'Needs your review' : 'All caught up' }}</small>
           </div>
         </div>
         <div class="stat-card">
           <div>
-            <span>AVG. ATTENDANCE</span>
+            <span>Avg. attendance</span>
             <strong data-testid="stat-attendance">{{ thisMonthPercent() }}%</strong>
             <small>{{ changeLabel() }}</small>
           </div>
         </div>
         <div class="stat-card">
           <div>
-            <span>OUT OF OFFICE</span>
+            <span>Out of office</span>
             <strong data-testid="stat-away">{{ awayCount() }}</strong>
             <small>Today</small>
           </div>
@@ -261,7 +261,7 @@ export class TeamOverviewPage {
   );
   protected readonly changeLabel = computed(() => {
     const change = this.thisMonthPercent() - summarise(valueOr(this.lastMonth, [])).attendancePercent;
-    return `${change >= 0 ? '+' : ''}${change} pts on last month`;
+    return change === 0 ? 'Same as last month' : `${plural(Math.abs(change), 'point')} ${change > 0 ? 'up' : 'down'} on last month`;
   });
 
   // Every working day of the month, so the labels line up. Days still to come are faint placeholders.

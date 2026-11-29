@@ -32,6 +32,8 @@ export const yearOf = (date: string) => Number(date.slice(0, YEAR_LENGTH));
 export const monthOf = (date: string) => date.slice(0, MONTH_LENGTH);
 export const weekdayOf = (date: string) => dateOnly(date).getUTCDay();
 export const dayOfMonth = (date: string) => dateOnly(date).getUTCDate();
+// The month in a date box, "NOV".
+export const formatMonthLetters = (date: string) => threeLetterMonths(shortDateFormat.format(dateOnly(date))).split(' ')[1].toUpperCase();
 
 // 12 hour clock the way the design shows it: "08:56 AM".
 export const formatClock = (iso: string) => clockFormat.format(new Date(iso));

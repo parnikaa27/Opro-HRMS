@@ -59,7 +59,7 @@ const sizeOf = ({ size }: File) => (size < KILOBYTE * KILOBYTE ? `${Math.max(1, 
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="uploadForm().submitting()" [attr.aria-busy]="uploadForm().submitting()" data-testid="document-submit">{{ uploadForm().submitting() ? 'Uploading…' : files().length > 1 ? 'Upload ' + files().length + ' files' : 'Upload' }}</button>
+        <button type="submit" class="primary-button" [disabled]="uploadForm().submitting()" [attr.aria-busy]="uploadForm().submitting()" data-testid="document-submit">{{ files().length > 1 ? 'Upload ' + files().length + ' files' : 'Upload' }}</button>
       </div>
     </form>
   `,

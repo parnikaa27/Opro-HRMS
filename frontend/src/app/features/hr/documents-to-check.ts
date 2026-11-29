@@ -37,7 +37,7 @@ import { inSentence } from '../../shared/utils/text';
               <span>{{ document.name }} · {{ submittedAgo(document.updatedOn ?? '') }}</span>
             </div>
             <div>
-              <small>{{ document.files.length > 1 ? 'FILES' : 'FILE' }}</small>
+              <small>{{ document.files.length > 1 ? 'Files' : 'File' }}</small>
               <app-document-files [files]="document.files" [name]="document.name" [basePath]="basePath(document)" />
             </div>
             <div class="request-actions labeled">

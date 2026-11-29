@@ -88,7 +88,7 @@ describe('TeamOverviewPage', () => {
     expect(text(root.querySelector('[data-testid=greeting]') as HTMLElement)).toBe('Good morning, Vikram.');
     expect(text(root.querySelector('[data-testid=welcome-line]') as HTMLElement)).toBe('2 of 3 people on your team are checked in.');
     expect([stat(root, 'members'), stat(root, 'pending'), stat(root, 'attendance'), stat(root, 'away')]).toEqual(['3', '3', '100%', '1']);
-    expect(text(root)).toContain('+50 pts on last month');
+    expect(text(root)).toContain('50 points up on last month');
   });
 
   it('counts every kind of request waiting, the same as the sidebar, but not what has gone on to HR', async () => {

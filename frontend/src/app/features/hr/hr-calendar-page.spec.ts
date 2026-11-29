@@ -35,8 +35,8 @@ describe('HrCalendarPage', () => {
   it('lists the year’s holidays by date with their status, and events', async () => {
     const root = await render();
 
-    expect(texts(root, 'holiday-row')).toEqual(["New Year's Day Thu 1 Jan Edit Delete Confirmed", 'Mawlid al Nabi Wed 26 Aug Confirm date Edit Delete Tentative']);
-    expect(texts(root, 'event-row')).toEqual(['Team review Wed 2 Dec Edit Delete']);
+    expect(texts(root, 'holiday-row')).toEqual(["1 JAN New Year's Day Thursday Edit Delete Confirmed", '26 AUG Mawlid al Nabi Wednesday Confirm date Edit Delete Tentative']);
+    expect(texts(root, 'event-row')).toEqual(['2 DEC Team review Wednesday Edit Delete']);
   });
 
   it('confirms a tentative date', async () => {

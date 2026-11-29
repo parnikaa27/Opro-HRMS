@@ -21,7 +21,7 @@ type Editing = DocumentType | 'new' | undefined;
         <div>
           <h2>Documents</h2>
         </div>
-        <button type="button" class="primary-button compact" (click)="editing.set('new')" data-testid="add-doc-type">Add document</button>
+        <button type="button" class="secondary-button" (click)="editing.set('new')" data-testid="add-doc-type">Add document</button>
       </div>
       @if (types.error()) {
         <p class="attendance-off">The document list didn't load. Refresh the page to try again.</p>

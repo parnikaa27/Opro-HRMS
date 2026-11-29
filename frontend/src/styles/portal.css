@@ -368,7 +368,7 @@ main {
   font-size: 13px;
 }
 .welcome h1 {
-  font: 650 26px "Hanken Grotesk Variable";
+  font: 650 24px "Hanken Grotesk Variable";
   letter-spacing: -0.025em;
 }
 .welcome span {
@@ -405,7 +405,7 @@ main {
   letter-spacing: -0.01em;
 }
 .attendance-hero {
-  padding: 21px 23px 17px;
+  padding: 20px 20px 16px;
 }
 .synced {
   display: flex;
@@ -478,8 +478,8 @@ main {
   display: block;
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.2px;
-  color: #6b6d70;
+  letter-spacing: 0;
+  color: var(--muted);
   margin-bottom: 5px;
 }
 .punch-timeline strong {
@@ -726,7 +726,7 @@ main {
 }
 .recent-section > .card-heading,
 .full-table > .card-heading {
-  padding: 0 21px 15px;
+  padding: 0 20px 15px;
 }
 .table-wrap {
   overflow-x: auto;
@@ -883,7 +883,7 @@ td b {
 }
 .holiday-card,
 .approval-card {
-  padding: 19px;
+  padding: 20px;
 }
 .next-holiday,
 .holiday-list-item {
@@ -998,7 +998,7 @@ td b {
 }
 .stat-card strong {
   display: block;
-  font: 650 26px "Hanken Grotesk Variable";
+  font: 650 24px "Hanken Grotesk Variable";
   letter-spacing: -0.02em;
   margin: 6px 0 2px;
 }
@@ -1061,6 +1061,7 @@ td b {
 }
 .request-actions button {
   border-radius: 5px;
+  font-weight: 700;
   height: 30px;
   min-width: 30px;
   display: flex;
@@ -1300,7 +1301,7 @@ td b {
   display: flex;
   align-items: center;
   gap: 17px;
-  padding: 19px;
+  padding: 20px;
 }
 .leave-balance .circle-progress {
   flex: 0 0 80px;
@@ -1392,6 +1393,7 @@ td b {
 }
 .request-tabs b {
   margin-left: 5px;
+  font-weight: 600;
 }
 .large-request {
   min-height: 75px;
@@ -1418,7 +1420,7 @@ td b {
 .request-actions.labeled button {
   padding: 0 9px;
   gap: 5px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .calendar-nav {
   display: flex;
@@ -1506,7 +1508,7 @@ td b {
   gap: 18px;
 }
 .calendar-side .card {
-  padding: 19px;
+  padding: 20px;
 }
 .holiday-list-item {
   border-bottom: 1px solid var(--line);
@@ -1555,7 +1557,7 @@ td b {
   gap: 16px;
 }
 .person-card {
-  padding: 22px;
+  padding: 20px;
   text-align: center;
   position: relative;
 }
@@ -1898,7 +1900,8 @@ td b {
   .profile-button > svg {
     display: none;
   }
-  .welcome h1 {
+  .welcome h1,
+  .page-title h1 {
     font-size: 22px;
   }
   .side-column {

@@ -331,6 +331,23 @@ main > :not(div) > * + .contents > .card:first-child,
 }
 
 /* ---- Loaders ---- */
+/* Inside a card the list skeleton is rows under the heading, not a second card drawn in the first. */
+.card app-list-skeleton > ul {
+  margin-top: 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.card app-list-skeleton li {
+  padding-inline: 0;
+}
+
+:is(.full-table, .recent-section) app-list-skeleton li {
+  padding-inline: 20px;
+}
+
 /* The line across the top while the next page loads. */
 .route-progress {
   position: fixed;
@@ -489,17 +506,6 @@ a.visa-alert:hover,
   animation: fade-in 0.22s ease-out;
 }
 
-/* Field labels inside cards read as words, not as shouting. The markup writes some in capitals; table headers keep theirs. */
-.punch-timeline span,
-.stat-card span,
-.large-request small {
-  text-transform: lowercase;
-
-  &::first-letter {
-    text-transform: uppercase;
-  }
-}
-
 /* On a phone the figures sit two by two, still as one strip with hairlines between. One to a row made four tall cells
    with thick gaps, and pushed everything else down the page. */
 @media (max-width: 620px) {
@@ -533,15 +539,18 @@ a.visa-alert:hover,
   font-size: 13px;
 }
 
+/* The browser's own file button, dressed as a secondary button like Cancel beside it. */
 input[type='file']::file-selector-button {
   margin-right: 12px;
-  padding: 8px 14px;
-  border: 1px solid #d5d8de;
-  border-radius: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #e3e4e7;
+  border-radius: 5px;
   background: var(--color-card);
-  color: var(--color-ink);
+  color: #5d5f62;
   font: inherit;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
   transition: border-color 0.15s;
 }

@@ -78,7 +78,7 @@ const standing = ({ form, appraisal }: TeamMemberPerformance): { text: string; t
               <div class="large-request plan-row" data-testid="probation-row">
                 <app-avatar [name]="person.fullName" />
                 <div><strong>{{ person.fullName }}</strong><span>{{ person.designation }}</span></div>
-                <div><small>PROBATION ENDS</small><strong>{{ formatFullDate(person.probationEndsOn ?? '') }}</strong></div>
+                <div><small>Probation ends</small><strong>{{ formatFullDate(person.probationEndsOn ?? '') }}</strong></div>
                 <div class="request-actions labeled">
                   <button type="button" class="approve" (click)="open.set({ kind: 'probation', person })" data-testid="review-probation">Review</button>
                 </div>
@@ -192,8 +192,8 @@ export class TeamPerformancePage {
       return 'No appraisal cycle is open. HR opens one each year, and you’ll be told when they do.';
     }
     return this.scope() === 'company'
-      ? `${cycle.name} is open until ${formatFullDate(cycle.dueOn)}. Step in for an HOD who is away: approve a plan or appraise someone. Never HR’s step.`
-      : `${cycle.name} is open until ${formatFullDate(cycle.dueOn)}. Here’s what each of your team needs from you.`;
+      ? `${cycle.name}: open until ${formatFullDate(cycle.dueOn)}. Step in for an HOD who is away: approve a plan or appraise someone. Never HR’s step.`
+      : `${cycle.name}: open until ${formatFullDate(cycle.dueOn)}. Here’s what each of your team needs from you.`;
   });
   protected readonly dialogHeading = computed(
     () => ({ plan: 'Their plan', view: 'Their plan', appraise: 'Appraise', probation: 'Probation review' })[this.open()?.kind ?? 'plan'],

@@ -23,7 +23,7 @@ import { RequestScope, TeamApi, TeamMember } from './team-api';
         <div class="title-actions">
           <div class="header-search people-search">
             <app-icon name="search" [size]="17" />
-            <input #box placeholder="Search employee" aria-label="Search employee" [value]="query()" (input)="query.set(box.value)" data-testid="people-search" />
+            <input #box placeholder="Search by name or role" aria-label="Search by name or role" [value]="query()" (input)="query.set(box.value)" data-testid="people-search" />
           </div>
           @if (scope() === 'hr') {
             <a class="primary-button compact" routerLink="/hr/people/new" data-testid="add-person"><app-icon name="plus" [size]="17" /> Add person</a>
@@ -41,7 +41,7 @@ import { RequestScope, TeamApi, TeamMember } from './team-api';
         @if (scope() === 'company') {
           <p class="where-today" data-testid="where-today">
             @for (place of whereToday(); track place.label) {
-              <app-status-pill [tone]="place.tone">{{ place.count }} {{ place.label }}</app-status-pill>
+              <app-status-pill [tone]="place.count ? place.tone : 'neutral'">{{ place.count }} {{ place.label }}</app-status-pill>
             }
           </p>
         }

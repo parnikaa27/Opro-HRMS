@@ -56,7 +56,7 @@ const PLAN_TONE: Record<keyof typeof PLAN_STATUS, Tone> = { draft: 'neutral', su
             <div class="large-request plan-row" data-testid="plan-for-hr-row">
               <app-avatar [name]="row.fullName" />
               <div><strong>{{ row.fullName }}</strong><span>{{ row.department }}</span></div>
-              <div><small>APPROVED BY</small><strong>{{ row.form?.hodApprovedByName }}, {{ formatShortDate(row.form?.hodApprovedOn ?? '') }}</strong></div>
+              <div><small>Approved by</small><strong>{{ row.form?.hodApprovedByName }}, {{ formatShortDate(row.form?.hodApprovedOn ?? '') }}</strong></div>
               <div class="request-actions labeled">
                 <button type="button" class="approve" (click)="deciding.set(row)" data-testid="review-plan">Review plan</button>
               </div>
@@ -93,8 +93,8 @@ const PLAN_TONE: Record<keyof typeof PLAN_STATUS, Tone> = { draft: 'neutral', su
             <div class="large-request" data-testid="probation-review">
               <app-avatar [name]="review.employeeName ?? ''" />
               <div><strong>{{ review.employeeName }}</strong><span>by {{ review.reviewedByName }}, {{ formatShortDate(review.reviewedOn) }}</span></div>
-              <div><small>OUTCOME</small><strong>{{ outcomes[review.outcome] }}{{ review.extendedTo ? ' to ' + formatShortDate(review.extendedTo) : '' }}</strong></div>
-              <div><small>COMMENTS</small><strong>{{ review.comments }}</strong></div>
+              <div><small>Outcome</small><strong>{{ outcomes[review.outcome] }}{{ review.extendedTo ? ' to ' + formatShortDate(review.extendedTo) : '' }}</strong></div>
+              <div><small>Comments</small><strong>{{ review.comments }}</strong></div>
             </div>
           } @empty {
             <p class="attendance-off">No probation reviews yet. HODs review their people before probation ends.</p>

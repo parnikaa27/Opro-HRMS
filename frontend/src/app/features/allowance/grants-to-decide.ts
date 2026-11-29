@@ -29,7 +29,7 @@ import { AllowanceApi, money } from './allowance-api';
               <a [routerLink]="['/hr/people', grant.employeeId]" class="person-cell"><strong>{{ grant.employeeName }}</strong></a>
               <span>From {{ grant.grantedByName }} · “{{ grant.reason }}”</span>
             </div>
-            <div><small>{{ grant.typeName.toUpperCase() }}</small><strong>{{ money(grant.amount, grant.currency) }}</strong></div>
+            <div><small>{{ grant.typeName }}</small><strong>{{ money(grant.amount, grant.currency) }}</strong></div>
             <div class="request-actions labeled">
               <button type="button" class="decline" [disabled]="decisions.isBusy(grant.id)" (click)="declining.set(grant)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
               <button type="button" class="approve" [disabled]="decisions.isBusy(grant.id)" [attr.aria-busy]="decisions.isBusy(grant.id)" (click)="approve(grant)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
