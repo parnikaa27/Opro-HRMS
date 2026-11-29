@@ -1,4 +1,5 @@
 import { LeaveRequest } from '../../models/leave';
+import { IconName } from '../../shared/ui/icon';
 import { dayOfMonth, formatDayMonth, formatFullDate, monthOf, yearOf } from '../../shared/utils/date-time';
 import { plural } from '../../shared/utils/text';
 
@@ -25,3 +26,14 @@ export const describeExtras = ({ kind, usesFlightEntitlement, wantsSalaryAdvance
   [kind && kind !== 'initial' && KIND_LABEL[kind], usesFlightEntitlement && 'Uses flight entitlement', wantsSalaryAdvance && 'Salary in advance']
     .filter((part) => typeof part === 'string')
     .join(' · ');
+
+// The icon beside a leave request, from the name HR gave its type, since HR names the types. Anything else gets the calendar.
+const LEAVE_ICONS: readonly (readonly [RegExp, IconName])[] = [
+  [/sick|medical/i, 'thermometer'],
+  [/maternity|paternity|parental/i, 'baby'],
+  [/family/i, 'users'],
+  [/compensatory|comp off/i, 'timer'],
+  [/annual|vacation/i, 'palm'],
+];
+
+export const leaveIcon = (typeName: string): IconName => LEAVE_ICONS.find(([pattern]) => pattern.test(typeName))?.[1] ?? 'calendar';

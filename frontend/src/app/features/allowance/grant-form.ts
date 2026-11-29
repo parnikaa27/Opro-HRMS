@@ -18,16 +18,16 @@ const FAILED = "That didn't save. Try again in a moment.";
   template: `
     <app-modal-heading [heading]="'A one-off allowance for ' + name()" intro="HR approves it, then they're told. Nothing is paid until payroll runs." />
     <form novalidate (submit)="save($event)">
+      <label>
+        Kind
+        <select [formField]="grantForm.type" data-testid="grant-type">
+          @for (type of types(); track type.code) {
+            <option [value]="type.code">{{ type.name }}</option>
+          }
+        </select>
+      </label>
       <div class="form-row">
-        <label>
-          Kind
-          <select [formField]="grantForm.type" data-testid="grant-type">
-            @for (type of types(); track type.code) {
-              <option [value]="type.code">{{ type.name }}</option>
-            }
-          </select>
-        </label>
-        <label>Amount <input type="number" step="0.01" [formField]="grantForm.amount" data-testid="grant-amount" aria-describedby="grant-amount-error" /></label>
+        <label>Amount <input type="number" step="0.01" placeholder="1500" [formField]="grantForm.amount" data-testid="grant-amount" aria-describedby="grant-amount-error" /></label>
         <label>
           Currency
           <select [formField]="grantForm.currency" data-testid="grant-currency">
@@ -60,9 +60,10 @@ export class GrantForm {
   readonly cancelled = output();
 
   protected readonly failure = signal<string | undefined>(undefined);
-  protected readonly draft = linkedSignal(() => ({ type: this.types()[0]?.code ?? '', amount: 0, currency: 'MVR' as AllowanceCurrency, reason: '' }));
+  protected readonly draft = linkedSignal(() => ({ type: this.types()[0]?.code ?? '', amount: null as number | null, currency: 'MVR' as AllowanceCurrency, reason: '' }));
   protected readonly grantForm = form(this.draft, (path) => {
     required(path.type, { message: 'Pick a kind.' });
+    required(path.amount, { message: 'Enter an amount.' });
     min(path.amount, MIN_AMOUNT, { message: 'Enter an amount.' });
     max(path.amount, MAX_AMOUNT, { message: 'That’s more than an allowance.' });
     required(path.reason, { message: 'Say why, for HR and for them.' });

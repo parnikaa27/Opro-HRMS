@@ -111,29 +111,30 @@ describe('TeamOverviewPage', () => {
 
     expect(texts(root, 'pending-leave').map((item) => item.split(' 1 December')[0].split(' 20 to')[0])).toEqual(['KM Karan Mehta Annual leave · Wedding', 'PN Priya Nair Annual leave · Home']);
     expect(texts(root, 'team-member')).toEqual([
-      'KM Karan Mehta Site Engineer Present 08:50 AM',
       'PN Priya Nair Site Engineer Late 09:30 AM',
       'RV Rohit Verma Site Engineer On leave All day',
+      'KM Karan Mehta Site Engineer Present 08:50 AM',
     ]);
     expect(texts(root, 'visa-alert')).toEqual(['RV Rohit Verma Visa expired 2 Nov 2026 Expired', 'RV Rohit Verma Passport expires 1 Dec 2026 19 days']);
   });
 
-  it('charts every working day of the month, with future days faint', async () => {
+  it('charts every working day of the month but public holidays, with future days faint', async () => {
     const root = await render();
     const bars = [...root.querySelectorAll<HTMLElement>('.chart-area i')];
 
-    expect(bars).toHaveLength(26);
+    expect(bars).toHaveLength(25);
+    expect(bars.some((bar) => bar.dataset['tip']?.startsWith('11 Nov'))).toBe(false);
     expect(bars.filter((bar) => bar.classList.contains('today'))).toHaveLength(1);
     expect(bars.filter((bar) => bar.classList.contains('future')).length).toBeGreaterThan(10);
-    expect([...root.querySelectorAll('.chart-labels span')].map((label) => text(label))).toEqual(['1 Nov', '10 Nov', '19 Nov', '30 Nov']);
+    expect([...root.querySelectorAll('.chart-labels span')].map((label) => text(label))).toEqual(['1 Nov', '10 Nov', '21 Nov', '30 Nov']);
   });
 
   it('puts each date under the bar it names', async () => {
     const root = await render();
     const labels = [...root.querySelectorAll<HTMLElement>('.chart-labels span')];
 
-    expect(root.querySelector<HTMLElement>('.chart-labels')?.style.getPropertyValue('--bars')).toBe('26');
-    expect(labels.map((label) => label.style.gridColumn)).toEqual(['1', '9', '17', '26']);
+    expect(root.querySelector<HTMLElement>('.chart-labels')?.style.getPropertyValue('--bars')).toBe('25');
+    expect(labels.map((label) => label.style.gridColumn)).toEqual(['1', '9', '17', '25']);
   });
 
   it('approves in one click and declines with a reason', async () => {

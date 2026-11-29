@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { interval } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { WEEKEND_DAYS } from '../../core/config';
 import { Session } from '../../core/session';
@@ -28,12 +30,15 @@ import { TeamOnboardingCard } from '../onboarding/team-onboarding-card';
 
 const PREVIEW_COUNT = 3;
 const TEAM_PREVIEW = 4;
+// Team today says Live, so it asks again every minute.
+const LIVE_MS = 60_000;
 const PERCENT = 100;
 const CHART_SECTIONS = 3;
 const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', 'incomplete'];
 const OFF: readonly AttendanceStatus[] = ['weekend', 'holiday'];
 
 const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status ?? 'not-in-yet';
+const ATTENTION: Record<AttendanceStatus, number> = { absent: 0, incomplete: 1, 'not-in-yet': 2, late: 3, 'half-day': 4, 'on-leave': 5, present: 6, holiday: 7, weekend: 8 };
 
 @Component({
   selector: 'app-team-overview-page',
@@ -48,7 +53,7 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
           <div>
             <span>Team members</span>
             <strong data-testid="stat-members">{{ members().length }}</strong>
-            <small>{{ checkedIn() }} checked in</small>
+            <small>{{ teamNote() }}</small>
           </div>
         </div>
         <div class="stat-card">
@@ -60,7 +65,7 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
         </div>
         <div class="stat-card">
           <div>
-            <span>Avg. attendance</span>
+            <span>Attendance this month</span>
             <strong data-testid="stat-attendance">{{ thisMonthPercent() }}%</strong>
             <small>{{ changeLabel() }}</small>
           </div>
@@ -185,7 +190,7 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
               <strong>{{ alert.name }}</strong>
               <span>{{ alert.detail }}</span>
             </div>
-            <b>{{ alert.days }}</b>
+            <b [class.expiring]="alert.daysLeft >= 0">{{ alert.days }}</b>
           </a>
         } @empty {
           @if (isTeamLoading()) {
@@ -203,7 +208,7 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
 
     <app-dialog heading="Decline request" [isOpen]="declining() !== undefined" (isOpenChange)="$event || declining.set(undefined)">
       @if (declining(); as request) {
-        <app-decline-form [name]="request.employeeName ?? ''" (declined)="decline(request, $event)" (cancelled)="declining.set(undefined)" />
+        <app-decline-form [name]="request.employeeName ?? ''" [summary]="typeName(request.type) + ', ' + describeDates(request)" (declined)="decline(request, $event)" (cancelled)="declining.set(undefined)" />
       }
     </app-dialog>
   `,
@@ -215,6 +220,7 @@ export class TeamOverviewPage {
   protected readonly today = maldivesToday();
 
   private readonly team = this.api.members();
+  private readonly tick = toSignal(interval(LIVE_MS));
   private readonly waiting = waitingForYou();
   private readonly pendingLeave = this.waiting.leave;
   private readonly thisMonth = this.api.attendance(() => monthOf(this.today));
@@ -235,6 +241,13 @@ export class TeamOverviewPage {
 
   protected readonly members = computed(() => [...valueOr(this.team, [])].sort((first, second) => first.fullName.localeCompare(second.fullName)));
   protected readonly checkedIn = computed(() => this.members().filter((member) => IN_OFFICE.includes(statusOf(member))).length);
+  // What the greeting doesn't say: who came in late and who isn't in yet.
+  protected readonly teamNote = computed(() => {
+    const count = (statuses: readonly AttendanceStatus[]) => this.members().filter((member) => statuses.includes(statusOf(member))).length;
+    const late = count(['late']);
+    const notIn = count(['not-in-yet', 'absent']);
+    return [late && `${late} late`, notIn && `${notIn} not in yet`].filter(Boolean).join(', ') || 'Everyone’s on time';
+  });
   protected readonly awayCount = computed(() => this.members().filter((member) => statusOf(member) === 'on-leave').length);
   protected readonly line = computed(() => {
     if (this.isTeamLoading()) {
@@ -254,7 +267,10 @@ export class TeamOverviewPage {
   private readonly leaveWaiting = computed(() => [...this.waiting.openLeave()].sort((first, second) => first.appliedOn.localeCompare(second.appliedOn)));
   protected readonly preview = computed(() => this.leaveWaiting().slice(0, PREVIEW_COUNT));
   protected readonly pendingCount = this.waiting.count;
-  protected readonly teamPreview = computed(() => this.members().slice(0, TEAM_PREVIEW));
+  // Who needs a look comes first: not in, missing a punch, late. Then everyone else by name.
+  protected readonly teamPreview = computed(() =>
+    [...this.members()].sort((first, second) => ATTENTION[statusOf(first)] - ATTENTION[statusOf(second)] || first.fullName.localeCompare(second.fullName)).slice(0, TEAM_PREVIEW),
+  );
 
   protected readonly thisMonthPercent = computed(
     () => summarise(valueOr(this.thisMonth, []).filter(({ date }) => date <= this.today)).attendancePercent,
@@ -268,12 +284,12 @@ export class TeamOverviewPage {
   protected readonly bars = computed(() => {
     const total = this.members().length;
     const month = monthOf(this.today);
-    const workdays = datesBetween(`${month}-01`, addDays(`${addMonths(month, 1)}-01`, -1)).filter((date) => !WEEKEND_DAYS.includes(weekdayOf(date)));
     const days = valueOr(this.thisMonth, []);
+    const holidays = new Set(days.filter(({ status }) => status === 'holiday').map(({ date }) => date));
+    const workdays = datesBetween(`${month}-01`, addDays(`${addMonths(month, 1)}-01`, -1)).filter((date) => !WEEKEND_DAYS.includes(weekdayOf(date)) && !holidays.has(date));
     return workdays.map((date) => {
       const present = days.filter((day) => day.date === date && IN_OFFICE.includes(day.status)).length;
-      const isHoliday = days.some((day) => day.date === date && day.status === 'holiday');
-      return { date, present, isFuture: date > this.today || isHoliday, percent: total > 0 && date <= this.today ? Math.round((present / total) * PERCENT) : 0 };
+      return { date, present, isFuture: date > this.today, percent: total > 0 && date <= this.today ? Math.round((present / total) * PERCENT) : 0 };
     });
   });
   // Each label sits under its own bar: the first, every third of the month, and the last.
@@ -298,6 +314,14 @@ export class TeamOverviewPage {
   protected readonly describeDates = describeDates;
   protected readonly describeLength = describeLength;
   protected readonly formatShortDate = formatShortDate;
+
+  constructor() {
+    effect(() => {
+      if (this.tick() !== undefined) {
+        untracked(() => this.team.reload());
+      }
+    });
+  }
 
   protected approve({ id }: LeaveRequest) {
     return this.decisions.run(id, () => this.api.decideLeave(id, { decision: 'approved' }), () => this.pendingLeave.reload());

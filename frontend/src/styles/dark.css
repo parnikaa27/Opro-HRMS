@@ -1354,6 +1354,15 @@
 :root[data-theme='dark'] .history-row > .date-box.pending {
   color: #b99efe;
 }
+:root[data-theme='dark'] .visa-alert > b.expiring {
+  color: #dda55e;
+}
+:root[data-theme='dark'] .request-actions .neutral {
+  background: var(--color-card);
+}
+:root[data-theme='dark'] .request-actions .neutral {
+  color: #a7a9ac;
+}
 :root[data-theme='dark'] .calendar-key small {
   border: 1px solid transparent;
 }
@@ -3085,6 +3094,15 @@
 :root:not([data-theme='light']) .month-agenda .date-box.pending,
 :root:not([data-theme='light']) .history-row > .date-box.pending {
   color: #b99efe;
+}
+:root:not([data-theme='light']) .visa-alert > b.expiring {
+  color: #dda55e;
+}
+:root:not([data-theme='light']) .request-actions .neutral {
+  background: var(--color-card);
+}
+:root:not([data-theme='light']) .request-actions .neutral {
+  color: #a7a9ac;
 }
 :root:not([data-theme='light']) .calendar-key small {
   border: 1px solid transparent;

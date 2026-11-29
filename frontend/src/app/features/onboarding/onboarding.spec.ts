@@ -58,7 +58,7 @@ describe('onboarding', () => {
         'Contract signed HR · Done 24 Oct by Ananya Iyer',
         'ID card printed HR · Due 1 Nov Overdue',
         'First week planned HOD · Due 20 Nov',
-        'Upload your documents Joiner · Due 4 Nov Mark done',
+        'Upload your documents Joiner · Due 4 Nov Overdue Mark done',
       ]);
 
       click(root, 'do-task');

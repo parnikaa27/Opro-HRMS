@@ -35,10 +35,10 @@ export const toAttendanceRow = (day: AttendanceDay, today: string, now = new Dat
   return {
     date: day.date,
     day: dayName(day.date, today),
-    dateLabel: `${formatShortDate(day.date)}, ${formatWeekday(day.date).slice(0, WEEKDAY_LETTERS)}`,
+    dateLabel: day.date === today || day.date === addDays(today, -1) ? `${formatShortDate(day.date)}, ${formatWeekday(day.date).slice(0, WEEKDAY_LETTERS)}` : formatShortDate(day.date),
     punchIn: first ? formatClock(first.at) : EMPTY,
     punchOut: last?.direction === 'out' ? formatClock(last.at) : isWorkingNow ? 'Not yet' : EMPTY,
-    hours: day.punches.length === 0 ? EMPTY : formatHours(day.date === today && !isDeclined ? minutesWorkedSoFar(day.punches, now) : day.workedMinutes),
+    hours: day.punches.length === 0 || (day.status === 'incomplete' && !isWorkingNow) ? EMPTY : formatHours(day.date === today && !isDeclined ? minutesWorkedSoFar(day.punches, now) : day.workedMinutes),
     status: isWorkingNow ? workingNow(day) : ATTENDANCE_STATUS[day.status],
     isEdited: day.isCorrected ?? false,
     homeNote: isHome && day.homeStatus ? HOME_NOTE[day.homeStatus] : undefined,

@@ -8,7 +8,7 @@ import { Icon } from '../../shared/ui/icon';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { StatusPill } from '../../shared/ui/status-pill';
 import { isWaitingForHr } from '../../shared/utils/approval-step';
-import { formatDayShort, formatShortDate, formatTimeOfDay } from '../../shared/utils/date-time';
+import { formatDayShort, formatFullDate, formatShortDate, formatTimeOfDay } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { fixCategoryLabel } from '../attendance/fix-categories';
 import { LeaveApi, needsCertificate } from '../leave/leave-api';
@@ -28,6 +28,7 @@ interface Declining {
   id: string;
   name: string;
   kind: 'leave' | 'fix' | 'home' | 'comp-off' | 'overtime' | 'resignation';
+  summary: string;
 }
 
 // Still the HOD's to decide: not yet passed on to HR.
@@ -69,7 +70,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
             [busyIds]="decisions.busyIds()"
             [failedId]="decisions.failedId()"
             (approved)="approveCompOff($event)"
-            (declined)="declining.set({ id: $event.id, name: $event.employeeName ?? '', kind: 'comp-off' })"
+            (declined)="declining.set({ id: $event.id, name: $event.employeeName ?? '', kind: 'comp-off', summary: onDay('Comp off', $event.date) })"
           />
           @if (pendingCompOffs().length === 0) {
             <p class="attendance-off">{{ emptyText['comp-off'] }}</p>
@@ -80,7 +81,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
             [busyIds]="decisions.busyIds()"
             [failedId]="decisions.failedId()"
             (approved)="approveResignation($event)"
-            (declined)="declining.set({ id: $event.id, name: $event.employeeName ?? '', kind: 'resignation' })"
+            (declined)="declining.set({ id: $event.id, name: $event.employeeName ?? '', kind: 'resignation', summary: 'Resignation, last day asked for ' + formatFullDate($event.releaseOn) })"
           />
           @if (pendingResignations().length === 0) {
             <p class="attendance-off">{{ emptyText.resignations }}</p>
@@ -91,7 +92,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
             [busyIds]="decisions.busyIds()"
             [failedId]="decisions.failedId()"
             (approved)="approveOvertime($event)"
-            (declined)="declining.set({ id: $event.id, name: $event.employeeName ?? '', kind: 'overtime' })"
+            (declined)="declining.set({ id: $event.id, name: $event.employeeName ?? '', kind: 'overtime', summary: onDay('Overtime', $event.date) })"
           />
           @if (pendingOvertime().length === 0) {
             <p class="attendance-off">{{ emptyText.overtime }}</p>
@@ -102,7 +103,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
             [busyIds]="decisions.busyIds()"
             [failedId]="decisions.failedId()"
             (approved)="approveHomeDay($event)"
-            (declined)="declining.set({ id: $event.id, name: $event.employeeName ?? '', kind: 'home' })"
+            (declined)="declining.set({ id: $event.id, name: $event.employeeName ?? '', kind: 'home', summary: onDay('Working from home', $event.date) })"
           />
           @if (pendingHomeDays().length === 0) {
             <p class="attendance-off">{{ emptyText.home }}</p>
@@ -119,7 +120,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
               <div><small>{{ fix.kind === 'missed-in' ? 'Punch in' : 'Punch out' }}</small><strong>{{ formatTimeOfDay(fix.requestedTime) }}</strong></div>
               <div><small>Reason</small><strong>{{ fix.reason ?? 'None given' }}</strong></div>
               <div class="request-actions labeled">
-                <button type="button" class="decline" [disabled]="decisions.isBusy(fix.id)" (click)="declining.set({ id: fix.id, name: fix.employeeName ?? '', kind: 'fix' })" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
+                <button type="button" class="decline" [disabled]="decisions.isBusy(fix.id)" (click)="declining.set({ id: fix.id, name: fix.employeeName ?? '', kind: 'fix', summary: onDay(fix.kind === 'missed-in' ? 'Punch in' : 'Punch out', fix.date) })" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
                 <button type="button" class="approve" [disabled]="decisions.isBusy(fix.id)" [attr.aria-busy]="decisions.isBusy(fix.id)" (click)="approveFix(fix)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
               </div>
               @if (decisions.failedId() === fix.id) {
@@ -158,7 +159,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
                 <app-status-pill tone="late">Waiting for HR</app-status-pill>
               } @else if (request.status === 'pending') {
                 <div class="request-actions labeled">
-                  <button type="button" class="decline" [disabled]="decisions.isBusy(request.id)" (click)="declining.set({ id: request.id, name: request.employeeName ?? '', kind: 'leave' })" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
+                  <button type="button" class="decline" [disabled]="decisions.isBusy(request.id)" (click)="declining.set({ id: request.id, name: request.employeeName ?? '', kind: 'leave', summary: typeName(request.type) + ', ' + describeDates(request) })" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
                   <button type="button" class="approve" [disabled]="decisions.isBusy(request.id)" [attr.aria-busy]="decisions.isBusy(request.id)" (click)="approveLeave(request)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
                 </div>
               } @else {
@@ -177,7 +178,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
 
     <app-dialog heading="Decline request" [isOpen]="declining() !== undefined" (isOpenChange)="$event || declining.set(undefined)">
       @if (declining(); as target) {
-        <app-decline-form [name]="target.name" [placeholder]="declineExample[target.kind]" (declined)="decline(target, $event)" (cancelled)="declining.set(undefined)" />
+        <app-decline-form [name]="target.name" [summary]="target.summary" [placeholder]="declineExample[target.kind]" (declined)="decline(target, $event)" (cancelled)="declining.set(undefined)" />
       }
     </app-dialog>
   `,
@@ -238,10 +239,10 @@ export class ApprovalsPage {
   protected readonly emptyText: Record<Tab, string> = {
     pending: 'Nothing waiting for you.',
     fixes: 'No punch fixes waiting for you.',
-    home: 'Nobody is waiting for a home working decision.',
-    'comp-off': 'Nobody worked a day off that needs compensatory off.',
-    overtime: 'Nobody stayed past the shift long enough to count.',
-    resignations: 'Nobody has resigned.',
+    home: 'No days from home waiting for you.',
+    'comp-off': 'No days off worked waiting for you.',
+    overtime: 'No overtime waiting for you.',
+    resignations: 'No resignations waiting for you.',
     approved: 'No approved requests yet.',
     rejected: 'You haven’t declined anything.',
   };
@@ -271,6 +272,8 @@ export class ApprovalsPage {
   protected readonly describeLength = describeLength;
   protected readonly describeExtras = describeExtras;
   protected readonly formatDayShort = formatDayShort;
+  protected readonly formatFullDate = formatFullDate;
+  protected readonly onDay = (what: string, date: string) => `${what}, ${formatDayShort(date)}`;
   protected readonly formatTimeOfDay = formatTimeOfDay;
   protected readonly formatShortDate = formatShortDate;
   protected readonly fixCategoryLabel = fixCategoryLabel;

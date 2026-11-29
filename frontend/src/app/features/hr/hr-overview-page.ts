@@ -139,7 +139,7 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
               <strong>{{ alert.name }}</strong>
               <span>{{ alert.detail }}</span>
             </div>
-            <b>{{ alert.days }}</b>
+            <b [class.expiring]="alert.daysLeft >= 0">{{ alert.days }}</b>
           </a>
         } @empty {
           @if (isLoading()) {

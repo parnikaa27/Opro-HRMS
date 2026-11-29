@@ -39,7 +39,7 @@ describe('TeamMemberPage', () => {
 
     expect(text(root.querySelector('h1') as HTMLElement)).toBe('Arjun Reddy');
     expect(texts(root, 'leave-balance')).toEqual(['12 annual days Annual leave 12 of 30 days available']);
-    expect(texts(root, 'attendance-row')).toEqual(['Tuesday 10 Nov, Tue — — — Absent']);
+    expect(texts(root, 'attendance-row')).toEqual(['Tuesday 10 Nov — — — Absent']);
     expect(text(root.querySelector('[data-testid=visa-card]') as HTMLElement)).toContain('Missing');
     expect(texts(root, 'leave-request')).toHaveLength(1);
     expect(root.querySelector('[data-testid=cancel-request]')).toBeNull();
@@ -65,7 +65,7 @@ describe('TeamMemberPage', () => {
       '/api/company/attendance?month=2026-10': [{ employeeId: 'OPR-0018', date: '2026-10-05', status: 'present', punches: [], workedMinutes: 480}],
     });
 
-    expect(texts(root, 'attendance-row')).toEqual(['Monday 5 Oct, Mon — — — Present']);
+    expect(texts(root, 'attendance-row')).toEqual(['Monday 5 Oct — — — Present']);
     expect(picker.value).toBe('2026-10');
   });
 

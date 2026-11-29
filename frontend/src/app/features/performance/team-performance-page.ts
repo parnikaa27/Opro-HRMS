@@ -113,7 +113,7 @@ const standing = ({ form, appraisal }: TeamMemberPerformance): { text: string; t
                   }
                   @default {
                     @if (person.form && person.form.status !== 'draft') {
-                      <button type="button" class="secondary-button" (click)="open.set({ kind: 'view', person })" data-testid="view-plan">View plan</button>
+                      <button type="button" class="neutral" (click)="open.set({ kind: 'view', person })" data-testid="view-plan">View plan</button>
                     }
                   }
                 }

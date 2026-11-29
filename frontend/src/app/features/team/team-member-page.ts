@@ -57,7 +57,7 @@ const LOG_DAYS = 7;
               </div>
               <app-attendance-table [rows]="rows()" [pageSize]="logDays" />
             </section>
-            <app-leave-requests [requests]="requests()" [types]="typeList()" [isReadOnly]="true" heading="Their leave requests" />
+            <app-leave-requests [requests]="requests()" [types]="typeList()" [isReadOnly]="true" heading="Their leave requests" emptyText="They haven’t asked for any leave this year." />
             @if (scope() === 'team') {
               <app-team-grants-card [employeeId]="employee.id" [name]="employee.fullName" />
             }

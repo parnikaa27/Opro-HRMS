@@ -9,6 +9,7 @@ import { statusToday } from '../../shared/utils/attendance-status';
 import { downloadCsv } from '../../shared/utils/csv';
 import { formatHours, maldivesToday, monthOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
+import { plural } from '../../shared/utils/text';
 import { summarise } from '../attendance/attendance-summary';
 import { SummaryRow } from '../attendance/summary-row';
 import { TeamApi, ViewScope } from './team-api';
@@ -29,7 +30,7 @@ import { TeamApi, ViewScope } from './team-api';
       @if (attendance.error()) {
         <p class="attendance-off">Attendance didn't load. Refresh the page to try again.</p>
       } @else {
-        <app-summary-row [summary]="teamSummary()" [isLoading]="attendance.isLoading() && rows().length === 0" />
+        <app-summary-row [summary]="teamSummary()" [scope]="scope()" [isLoading]="attendance.isLoading() && rows().length === 0" />
         <section class="card full-table">
           <div class="card-heading">
             <div>
@@ -47,7 +48,7 @@ import { TeamApi, ViewScope } from './team-api';
                     <th scope="col">PERSON</th>
                     <th scope="col">DAYS PRESENT</th>
                     <th scope="col">LATE</th>
-                    <th scope="col">MISSED</th>
+                    <th scope="col">ABSENT</th>
                     <th scope="col">WORK HOURS</th>
                     <th scope="col">{{ isCurrentMonth() ? 'TODAY' : 'ON TIME' }}</th>
                   </tr>
@@ -63,7 +64,12 @@ import { TeamApi, ViewScope } from './team-api';
                       </td>
                       <td data-label="Days present">{{ row.present }} / {{ row.workingDays }}</td>
                       <td data-label="Late">{{ row.late }}</td>
-                      <td data-label="Missed">{{ row.missed }}</td>
+                      <td data-label="Absent">
+                        {{ row.absent }}
+                        @if (row.missingPunches) {
+                          <small class="cell-note">{{ plural(row.missingPunches, 'missing punch', 'missing punches') }}</small>
+                        }
+                      </td>
                       <td data-label="Work hours"><b>{{ row.hours }}</b></td>
                       <td [attr.data-label]="isCurrentMonth() ? 'Today' : 'On time'">
                         @if (isCurrentMonth() && row.today; as today) {
@@ -111,7 +117,8 @@ export class TeamAttendancePage {
           workingDays: summary.workingDays,
           present: summary.present,
           late: summary.lateCount,
-          missed: own.filter(({ status }) => status === 'absent' || status === 'incomplete').length,
+          absent: own.filter(({ status }) => status === 'absent').length,
+          missingPunches: own.filter(({ status }) => status === 'incomplete').length,
           hours: formatHours(summary.workedMinutes),
           onTime: summary.onTimePercent,
           today: own.find(({ date }) => date === this.today),
@@ -121,11 +128,12 @@ export class TeamAttendancePage {
   });
 
   protected readonly status = statusToday;
+  protected readonly plural = plural;
 
   protected exportReport() {
     downloadCsv(`${this.scope()}-attendance-${this.month()}.csv`, [
-      ['Person', 'Days present', 'Working days', 'Late', 'Missed', 'Work hours', 'On time %'],
-      ...this.rows().map((row) => [row.name, row.present, row.workingDays, row.late, row.missed, row.hours, row.onTime]),
+      ['Person', 'Days present', 'Working days', 'Late', 'Absent', 'Missing punches', 'Work hours', 'On time %'],
+      ...this.rows().map((row) => [row.name, row.present, row.workingDays, row.late, row.absent, row.missingPunches, row.hours, row.onTime]),
     ]);
   }
 }

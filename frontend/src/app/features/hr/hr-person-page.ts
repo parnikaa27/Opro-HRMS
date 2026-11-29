@@ -98,7 +98,7 @@ const LOG_DAYS = 7;
               <div class="card-heading"><div><h2>Attendance this month</h2></div></div>
               <app-attendance-table [rows]="rows()" [pageSize]="logDays" />
             </section>
-            <app-leave-requests [requests]="requests()" [types]="typeList()" [isReadOnly]="true" heading="Their leave requests" certificatePath="/api/hr/leave-requests" />
+            <app-leave-requests [requests]="requests()" [types]="typeList()" [isReadOnly]="true" heading="Their leave requests" emptyText="They haven’t asked for any leave this year." certificatePath="/api/hr/leave-requests" />
             <section class="card request-history">
               <div class="card-heading"><div><h2>Balance changes</h2></div></div>
               @for (change of adjustments(); track change.id) {

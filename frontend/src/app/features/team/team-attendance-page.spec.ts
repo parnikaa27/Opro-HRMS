@@ -10,6 +10,7 @@ const day = (employeeId: string, employeeName: string, date: string, status: Att
 
 const NOVEMBER = [
   day('R', 'Rohit Verma', '2026-11-10', 'absent'),
+  day('R', 'Rohit Verma', '2026-11-11', 'incomplete', 120),
   day('R', 'Rohit Verma', TODAY, 'late', 300),
   day('A', 'Karan Mehta', TODAY, 'present', 480),
   day('A', 'Karan Mehta', '2026-11-20', 'present', 480),
@@ -38,10 +39,11 @@ describe('TeamAttendancePage', () => {
   it('sums up the team and gives one row per person with today’s status', async () => {
     const root = await render();
 
-    expect(text(root.querySelector('[data-testid=metric-present]') as HTMLElement)).toBe('2 / 3');
+    expect(text(root.querySelector('[data-testid=metric-present]') as HTMLElement)).toBe('3 / 4');
     expect(texts(root, 'team-attendance-row')).toEqual([
       'KM Karan Mehta 1 / 1 0 0 08h 00m Present',
-      'RV Rohit Verma 1 / 2 1 1 05h 00m Late',
+      // Absent counts the day nobody came; the day with a missing punch is said under it, not added to it.
+      'RV Rohit Verma 2 / 3 1 1 1 missing punch 07h 00m Late',
     ]);
     expect(root.querySelector('[data-testid=team-attendance-row] a')?.getAttribute('href')).toBe('/team/A');
   });

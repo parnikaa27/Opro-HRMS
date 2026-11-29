@@ -5,7 +5,7 @@ import { StatusPill, Tone } from '../../shared/ui/status-pill';
 import { isWaitingForHr } from '../../shared/utils/approval-step';
 import { maldivesToday } from '../../shared/utils/date-time';
 import { CERTIFICATE_ACCEPT, certificateProblem, LeaveApi, needsCertificate } from './leave-api';
-import { describeDates, describeExtras, describeLength } from './leave-format';
+import { describeDates, describeExtras, describeLength, leaveIcon } from './leave-format';
 
 const STATUS: Record<LeaveStatus, { label: string; tone: Tone }> = {
   pending: { label: 'Pending', tone: 'late' },
@@ -26,10 +26,13 @@ const STATUS: Record<LeaveStatus, { label: string; tone: Tone }> = {
       </div>
       @for (request of sorted(); track request.id) {
         <div class="history-row" data-testid="leave-request">
-          <div class="leave-type-icon"><app-icon name="palm" [size]="18" /></div>
+          <div class="leave-type-icon"><app-icon [name]="leaveIcon(nameOf(request.type))" [size]="18" /></div>
           <div>
             <strong>{{ nameOf(request.type) }}</strong>
-            <span>{{ dates(request) }}@if (request.decisionNote) { · “{{ request.decisionNote }}”}</span>
+            <span>{{ dates(request) }}</span>
+            @if (request.decisionNote) {
+              <span data-testid="decision-note-shown">“{{ request.decisionNote }}”</span>
+            }
             @if (describeExtras(request); as extras) {
               <span data-testid="leave-extras">{{ extras }}</span>
             }
@@ -67,7 +70,7 @@ const STATUS: Record<LeaveStatus, { label: string; tone: Tone }> = {
           <app-status-pill [tone]="status[request.status].tone">{{ isWaitingForHr(request) ? 'Waiting for HR' : status[request.status].label }}</app-status-pill>
         </div>
       } @empty {
-        <p class="attendance-off">No requests yet. When you apply for leave, it shows up here with its status.</p>
+        <p class="attendance-off">{{ emptyText() }}</p>
       }
     </section>
   `,
@@ -81,6 +84,7 @@ export class LeaveRequests {
   readonly types = input.required<readonly LeaveType[]>();
   readonly isReadOnly = input(false);
   readonly heading = input('My leave requests');
+  readonly emptyText = input('No requests yet. When you apply for leave, it shows up here with its status.');
   // Where this reader can open certificates from. Managers get none: they only see that one is attached.
   readonly certificatePath = input<string>();
   readonly changed = output();
@@ -93,6 +97,7 @@ export class LeaveRequests {
   protected readonly status = STATUS;
   protected readonly isWaitingForHr = isWaitingForHr;
   protected readonly describeExtras = describeExtras;
+  protected readonly leaveIcon = leaveIcon;
 
   protected readonly nameOf = (code: string) => this.types().find((type) => type.code === code)?.name ?? code;
   protected readonly isMissingCertificate = (request: LeaveRequest) =>

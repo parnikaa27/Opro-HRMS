@@ -53,7 +53,7 @@ describe('HrPersonPage', () => {
 
     expect(text(root.querySelector('h1') as HTMLElement)).toBe('Rohit Verma');
     expect(texts(root, 'leave-balance')).toEqual(['12 annual days Annual leave 12 of 32 days available']);
-    expect(texts(root, 'attendance-row')).toEqual(['Tuesday 10 Nov, Tue — — — Absent']);
+    expect(texts(root, 'attendance-row')).toEqual(['Tuesday 10 Nov — — — Absent']);
     expect(root.querySelector('[data-testid=edit-punches]')).toBeNull();
     expect(root.querySelector('[data-testid=open-record]')).toBeNull();
     expect(texts(root, 'leave-request')).toHaveLength(1);

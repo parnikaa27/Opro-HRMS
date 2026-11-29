@@ -46,7 +46,7 @@ const isLeave = (kind: CalendarKind) => kind === 'leave' || kind === 'pending';
     <div class="page-view">
       <div class="page-title">
         <div>
-          <h1>Holidays &amp; events</h1>
+          <h1>{{ showsTeamLeave() ? (scope() === 'company' ? 'Who’s away' : 'Team calendar') : 'Holidays & events' }}</h1>
           <p>{{ showsTeamLeave() ? 'Public holidays, company dates and who ' + (scope() === 'company' ? 'at Opro' : 'on your team') + ' is away.' : 'Public holidays and company events.' }}</p>
         </div>
         <div class="calendar-nav">

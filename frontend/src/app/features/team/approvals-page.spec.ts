@@ -126,6 +126,9 @@ describe('ApprovalsPage', () => {
     expect((root.querySelector('dialog') as HTMLDialogElement).open).toBe(false);
 
     click(row(root, 'Priya Nair'), 'reject');
+    await settle();
+    // The dialog says what's being declined before it asks why.
+    expect(text(root.querySelector('dialog') as HTMLElement)).toContain('Annual leave, 20 to 24 December 2026. Tell them why');
     fill(root, 'decision-note', 'Busy week');
     click(root, 'confirm-reject');
     http.expectOne('/api/team/leave-requests/LR-2/decision').flush({});
@@ -155,11 +158,11 @@ describe('ApprovalsPage', () => {
     click(root, 'tab-fixes');
     expect(text(root)).toContain('No punch fixes waiting for you.');
     click(root, 'tab-home');
-    expect(text(root)).toContain('Nobody is waiting for a home working decision.');
+    expect(text(root)).toContain('No days from home waiting for you.');
     click(root, 'tab-comp-off');
-    expect(text(root)).toContain('Nobody worked a day off that needs compensatory off.');
+    expect(text(root)).toContain('No days off worked waiting for you.');
     click(root, 'tab-overtime');
-    expect(text(root)).toContain('Nobody stayed past the shift long enough to count.');
+    expect(text(root)).toContain('No overtime waiting for you.');
   });
 
   it('gives compensatory off for a day off worked, or declines it with a reason', async () => {

@@ -848,6 +848,54 @@ td span.confirm-ask {
   flex: 1;
 }
 
+/* A visa or passport still in date reads amber, one past its date coral, like their statuses everywhere else. */
+.visa-alert > b.expiring {
+  color: #95610e;
+}
+
+/* A people card opens the person from anywhere on it, since the whole card lifts under the pointer. Its contact lines
+   sit above the link, so they can still be selected and copied. */
+.person-card .secondary-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.person-card > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* A row action that only opens something (View plan) is a plain button at the row buttons' size. A disabled one looks
+   it, unless it's only busy saving. */
+.request-actions .neutral {
+  background: var(--color-card);
+  color: #5d5f62;
+}
+
+.request-actions button:disabled:not([aria-busy='true']) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* An onboarding task's Overdue sits beside the button that ticks it. */
+.onboarding-checklist .onboarding-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* A leave request's words keep clear of its length in the next column. */
+.history-row > .leave-type-icon + div {
+  padding-right: 16px;
+}
+
+/* A plan opened to read starts clear of the dialog's intro. */
+app-modal-heading + app-plan-view > .plan-view {
+  margin-top: 22px;
+}
+
 /* What each chip means, under the month, in words, so colour is never the only signal. */
 .calendar-key {
   display: flex;
@@ -1152,10 +1200,15 @@ app-work-schedule-card + app-exchange-rates-card > .card {
     }
 
     > div:not(:first-of-type, .request-actions) {
-      display: flex;
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
       grid-column: 2 / -1;
-      gap: 6px;
+      column-gap: 8px;
       align-items: baseline;
+
+      > small {
+        text-wrap: balance;
+      }
     }
   }
 }

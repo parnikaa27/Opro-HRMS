@@ -87,7 +87,7 @@ export class AppraisalForm {
     rating: MIDDLE,
     comments: '',
     promotion: false,
-    increment: 0,
+    increment: null as number | null,
     selfReviewComment: '',
   }));
   protected readonly goalAverage = computed(() => {
