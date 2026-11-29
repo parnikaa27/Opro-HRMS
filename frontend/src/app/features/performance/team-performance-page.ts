@@ -101,7 +101,7 @@ const standing = ({ form, appraisal }: TeamMemberPerformance): { text: string; t
           @for (person of shown(); track person.employeeId) {
             <div class="large-request plan-row" data-testid="team-appraisal-row">
               <app-avatar [name]="person.fullName" />
-              <div><strong>{{ person.fullName }}</strong><span>{{ person.designation }}{{ scope() === 'company' && person.managerName ? ', HOD ' + person.managerName : '' }}</span></div>
+              <div><strong>{{ person.fullName }}</strong><span>{{ person.designation }}{{ scope() === 'company' && person.managerName ? ', HOD\u00a0' + person.managerName : '' }}</span></div>
               <app-status-pill [tone]="standing(person).tone" data-testid="plan-standing">{{ standing(person).text }}</app-status-pill>
               <div class="request-actions labeled">
                 @switch (tab()) {

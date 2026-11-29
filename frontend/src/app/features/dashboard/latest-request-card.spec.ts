@@ -21,15 +21,15 @@ describe('LatestRequestCard', () => {
       request({ id: 'LR-2', status: 'cancelled', appliedOn: '2026-11-01' }),
     ]);
 
-    expect(shown).toBe('Leave approval Annual leave approved 6 to 8 October 2026 · 3 days Approved by Vikram Singh Approved');
+    expect(shown).toBe('Latest leave request Annual leave 6 to 8 October 2026 · 3 days Approved by Vikram Singh Approved');
   });
 
   it('words a declined request', async () => {
-    expect(await render([request({ status: 'rejected', decidedOn: '2026-11-01' })])).toContain('Annual leave not approved 6 to 8 October 2026 · 3 days Declined by your manager Declined');
+    expect(await render([request({ status: 'rejected', decidedOn: '2026-11-01' })])).toContain('Annual leave 6 to 8 October 2026 · 3 days Declined by your manager Declined');
   });
 
   it('words a waiting request', async () => {
-    expect(await render([request({ status: 'pending', appliedOn: '2026-11-10' })])).toContain('Annual leave waiting 6 to 8 October 2026 · 3 days Asked on 10 Nov Waiting');
+    expect(await render([request({ status: 'pending', appliedOn: '2026-11-10' })])).toContain('Annual leave 6 to 8 October 2026 · 3 days Asked on 10 Nov Waiting');
   });
 
   it('invites a first request when there are none', async () => {

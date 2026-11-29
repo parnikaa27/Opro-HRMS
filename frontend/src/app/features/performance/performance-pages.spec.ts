@@ -59,7 +59,7 @@ describe('Performance pages', () => {
       expect(root.querySelector('[data-testid=send-plan]')).toBeNull();
       click(root, 'plan-tile-certification');
       await settle();
-      expect(text(root.querySelector('[data-testid=plan-view]') as HTMLElement)).toBe('2 Plan for certifications CX certificate Online · By 30 June 2027');
+      expect(text(root.querySelector('[data-testid=plan-view]') as HTMLElement)).toBe('CX certificate Online · By 30 June 2027');
       expect(text(root.querySelector('[data-testid=self-review-comment-shown]') as HTMLElement)).toBe('On your plan: “Go for the certificate.”');
       const appraisal = root.querySelector('[data-testid=my-appraisal]') as HTMLElement;
       expect(text(appraisal)).toContain('2026 appraisals: Exceeds expectations, 4 out of 5');
@@ -81,12 +81,25 @@ describe('Performance pages', () => {
       expect(http.match('/api/performance')).toHaveLength(1);
     });
 
+    it('keeps this cycle’s appraisal above the plan once accepted, and earlier accepted ones below it', async () => {
+      const current = { ...KARAN_APPRAISAL, acceptedOn: '2026-11-12' };
+      const earlier = { ...KARAN_APPRAISAL, id: 'AP-0', cycleId: 'AY-2025', cycleName: '2025 appraisals', acceptedOn: '2025-12-20' };
+      const root = await render({ ...MINE, appraisals: [earlier, current] });
+
+      const plan = root.querySelector('[data-testid=plan-status]') as HTMLElement;
+      const [above, below] = Array.from(root.querySelectorAll<HTMLElement>('[data-testid=my-appraisal]'));
+      expect(text(above)).toContain('2026 appraisals');
+      expect(above.compareDocumentPosition(plan) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(text(below)).toContain('2025 appraisals');
+      expect(below.compareDocumentPosition(plan) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+    });
+
     it('says what happens next at each step', async () => {
       const waiting = await render({ ...DRAFT, form: { status: 'hod-approved', hodApprovedByName: 'Vikram Singh', hodApprovedOn: '2026-11-11' } });
       expect(text(waiting.querySelector('[data-testid=plan-next]') as HTMLElement)).toBe('Vikram Singh approved it on 11 Nov. It’s with HR now.'.replace('’', "'"));
 
       const earlier = await render({ ...DRAFT, form: { status: 'approved' } });
-      expect(text(earlier.querySelector('[data-testid=plan-next]') as HTMLElement)).toBe('Approved. Your HOD appraises you against it at the end of the cycle.');
+      expect(text(earlier.querySelector('[data-testid=plan-next]') as HTMLElement)).toBe('Your HOD appraises you against it at the end of the cycle.');
 
       const back = await render({ ...DRAFT, form: { status: 'rejected', note: 'Add a customs goal', decidedByName: 'Vikram Singh', decidedOn: '2026-11-12' } });
       expect(text(back.querySelector('[data-testid=plan-note-shown]') as HTMLElement)).toBe('Vikram Singh sent it back: “Add a customs goal”');
@@ -310,7 +323,7 @@ describe('Performance pages', () => {
         'Arjun Reddy Operations Vikram Singh Waiting for HR Not yet Not yet Not yet',
         'Karan Mehta Operations Vikram Singh Approved 4, Exceeds expectations Promotion, 8% increment 12 Nov',
       ]);
-      expect(texts(root, 'probation-review')).toEqual(['KM Kavya Menon by Vikram Singh, 12 Nov Outcome Confirmed Comments Settled in well']);
+      expect(texts(root, 'probation-review')).toEqual(['KM Kavya Menon by Vikram Singh, 12 Nov Comments Settled in well Confirmed']);
       expect(root.querySelector('app-cycle-form')).toBeNull();
     });
 

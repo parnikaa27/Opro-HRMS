@@ -17,10 +17,10 @@ const RINGS = 2;
     <div class="leave-balance-row">
       @for (balance of ringed(); track balance.type) {
         <div class="card leave-balance" data-testid="leave-balance">
-          <app-circle-progress [percent]="share(balance)" [label]="'' + left(balance)" [sub]="ringLabel(balance)" colour="aqua" />
+          <app-circle-progress [percent]="share(balance)" [label]="'' + left(balance)" [sub]="ringLabel(balance)" />
           <div>
             <h3>{{ nameOf(balance.type) }}</h3>
-            <span>{{ left(balance) }} of {{ plural(balance.entitled, 'day') }} available{{ balance.carriedOver ? ', ' + balance.carriedOver + ' carried over' : '' }}</span>
+            <span>{{ left(balance) }} of {{ plural(balance.entitled, 'day') }} available{{ balance.carriedOver ? ', ' + balance.carriedOver + ' carried forward' : '' }}</span>
             <div class="progress-track"><i [style.width.%]="share(balance)"></i></div>
           </div>
         </div>

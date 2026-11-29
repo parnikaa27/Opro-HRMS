@@ -2,7 +2,7 @@ import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { AllowanceGrant, Allowances, MonthlyAllowance } from '../../models/allowance';
 import { click, fail, fill, NOW, respond, settle, setupHttp, text, texts } from '../../../testing/fixtures';
-import { describeMonthly, money } from './allowance-api';
+import { describeMonthly } from './allowance-api';
 import { AllowanceTypesCard } from './allowance-types-card';
 import { AllowancesCard } from './allowances-card';
 import { GrantsToDecide } from './grants-to-decide';
@@ -37,10 +37,9 @@ describe('allowances', () => {
   });
 
   it('says amounts and spans the way people read them', () => {
-    expect(money(750.5, 'MVR')).toBe('MVR 750.5');
-    expect(describeMonthly(HOUSING, '2026-11-12')).toBe('MVR 6,000 a month since January 2024');
-    expect(describeMonthly({ ...HOUSING, startsOn: '2026-12-01' }, '2026-11-12')).toBe('MVR 6,000 a month from December 2026');
-    expect(describeMonthly(FOOD_ENDED, '2026-11-12')).toBe('MVR 1,500 a month since January 2024, until December 2025');
+    expect(describeMonthly(HOUSING, '2026-11-12')).toBe('MVR\u00a06,000.00 a month since January 2024');
+    expect(describeMonthly({ ...HOUSING, startsOn: '2026-12-01' }, '2026-11-12')).toBe('MVR\u00a06,000.00 a month from December 2026');
+    expect(describeMonthly(FOOD_ENDED, '2026-11-12')).toBe('MVR\u00a01,500.00 a month since January 2024, until December 2025');
   });
 
   describe('AllowancesCard', () => {
@@ -49,8 +48,8 @@ describe('allowances', () => {
       await respond(http, { '/api/allowances': ALLOWANCES });
       const root = fixture.nativeElement as HTMLElement;
 
-      expect(texts(root, 'my-allowance')).toEqual(['Housing MVR 6,000 a month since January 2024']);
-      expect(texts(root, 'my-grant')).toEqual(['Transport, MVR 750.5 once Taxis during the ferry strike Waiting for HR']);
+      expect(texts(root, 'my-allowance')).toEqual(['Housing MVR 6,000.00 a month since January 2024']);
+      expect(texts(root, 'my-grant')).toEqual(['Transport, MVR 750.50 once Taxis during the ferry strike Waiting for HR']);
     });
 
     it('says when it failed to load', async () => {
@@ -74,8 +73,8 @@ describe('allowances', () => {
     it('lists monthly allowances and grants, and stops one after this month', async () => {
       const root = await render();
       expect(texts(root, 'hr-allowance')).toEqual([
-        'Housing MVR 6,000 a month since January 2024 Change Stop after this month',
-        'Food MVR 1,500 a month since January 2024, until December 2025',
+        'Housing MVR 6,000.00 a month since January 2024 Change Stop after this month',
+        'Food MVR 1,500.00 a month since January 2024, until December 2025',
       ]);
       expect(texts(root, 'hr-grant')[1]).toContain('Declined');
 
@@ -140,7 +139,7 @@ describe('allowances', () => {
 
     it('shows only this report’s grants and grants another with a reason', async () => {
       const root = await render();
-      expect(texts(root, 'team-grant')).toEqual(['Transport, MVR 750.5 Taxis during the ferry strike · 10 Nov Waiting for HR']);
+      expect(texts(root, 'team-grant')).toEqual(['Transport, MVR 750.50 Taxis during the ferry strike · 10 Nov Waiting for HR']);
 
       click(root, 'grant-allowance');
       click(root, 'grant-submit');
@@ -169,7 +168,7 @@ describe('allowances', () => {
 
     it('approves in one click and declines with a reason', async () => {
       const root = await render();
-      expect(texts(root, 'waiting-grant')[0]).toContain('Rohit Verma From Vikram Singh · “Taxis during the ferry strike” Transport MVR 750.5');
+      expect(texts(root, 'waiting-grant')[0]).toContain('Rohit Verma From Vikram Singh · “Taxis during the ferry strike” Transport MVR 750.50');
 
       click(root, 'approve');
       const approved = http.expectOne('/api/hr/allowance-grants/AG-1/decision');

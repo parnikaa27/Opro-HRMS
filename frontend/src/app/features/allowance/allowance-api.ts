@@ -3,18 +3,15 @@ import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { AllowanceCurrency, AllowanceGrant, Allowances, AllowanceType, MonthlyAllowance } from '../../models/allowance';
 import { formatMonth, monthOf } from '../../shared/utils/date-time';
+import { formatMoney } from '../../shared/utils/money';
 
 const enc = encodeURIComponent;
 const NONE: Allowances = { monthly: [], grants: [] };
-const moneyFormat = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
 
-// "MVR 6,000"
-export const money = (amount: number, currency: AllowanceCurrency) => `${currency} ${moneyFormat.format(amount)}`;
-
-// "MVR 6,000 a month since January 2024", or "… until …" once it has stopped.
+// "MVR 6,000.00 a month since January 2024", or "… until …" once it has stopped.
 export const describeMonthly = ({ amount, currency, startsOn, endsOn }: MonthlyAllowance, today: string) => {
   const span = startsOn > today ? `from ${formatMonth(monthOf(startsOn))}` : `since ${formatMonth(monthOf(startsOn))}`;
-  return `${money(amount, currency)} a month ${span}${endsOn ? `, until ${formatMonth(monthOf(endsOn))}` : ''}`;
+  return `${formatMoney(amount, currency)} a month ${span}${endsOn ? `, until ${formatMonth(monthOf(endsOn))}` : ''}`;
 };
 
 export const GRANT_STATUS = { pending: 'Waiting for HR', approved: 'Approved', rejected: 'Declined' } as const;

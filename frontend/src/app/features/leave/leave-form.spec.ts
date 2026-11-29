@@ -202,7 +202,7 @@ describe('LeaveForm', () => {
   });
 
   it('hints at what counts before dates are picked, and can be cancelled', () => {
-    expect(text(root.querySelector('[data-testid=leave-preview]') as HTMLElement)).toBe('Pick your dates Weekends and public holidays don’t count.');
+    expect(text(root.querySelector('[data-testid=leave-preview]') as HTMLElement)).toBe('Pick your dates Fridays and public holidays don’t count.');
 
     (root.querySelector('.secondary-button') as HTMLButtonElement).click();
 

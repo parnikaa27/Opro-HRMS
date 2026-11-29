@@ -70,7 +70,7 @@ test('HR adds a document to the list, and expatriates are asked for it', async (
 test('HR asks one person for a document, and sees who still has things to hand in', async ({ page }) => {
   await signInAs(page, 'OPR-0002');
   await page.goto('/hr');
-  await expect(page.getByTestId('to-collect').filter({ hasText: 'Kavya Menon' })).toContainText('National ID (missing)');
+  await expect(page.getByTestId('to-collect').filter({ hasText: 'Kavya Menon' })).toContainText('Missing: National ID');
 
   await page.goto('/hr/people/OPR-0023');
   await page.getByTestId('ask-document').selectOption('marriage-certificate');

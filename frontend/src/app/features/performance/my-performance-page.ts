@@ -3,6 +3,7 @@ import { Session } from '../../core/session';
 import { Appraisal } from '../../models/performance';
 import { Dialog } from '../../shared/ui/dialog';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
+import { ModalHeading } from '../../shared/ui/modal-heading';
 import { StatusPill, Tone } from '../../shared/ui/status-pill';
 import { formatFullDate, formatShortDate } from '../../shared/utils/date-time';
 import { serverReason } from '../../shared/utils/form-submit';
@@ -24,7 +25,7 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
 // appraisals to accept, and any probation review.
 @Component({
   selector: 'app-my-performance-page',
-  imports: [AppraisalCard, Dialog, EntriesForm, GoalsForm, ListSkeleton, PlanView, StatusPill],
+  imports: [AppraisalCard, Dialog, EntriesForm, GoalsForm, ListSkeleton, ModalHeading, PlanView, StatusPill],
   template: `
     <div class="page-view">
       <div class="page-title">
@@ -38,7 +39,7 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
       } @else if (mine.isLoading() && !performance()) {
         <app-list-skeleton [count]="3" />
       } @else {
-        @for (appraisal of waitingAppraisals(); track appraisal.id) {
+        @for (appraisal of currentAppraisals(); track appraisal.id) {
           <app-appraisal-card [appraisal]="appraisal" [isBusy]="decisions.isBusy(appraisal.id)" [hasFailed]="decisions.failedId() === appraisal.id" (accepted)="accept(appraisal)" />
         }
         @if (performance()?.cycle && !hasHod()) {
@@ -74,7 +75,7 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
                   <span class="plan-tile-text">
                     <strong>{{ section.title }}</strong>
                     <small>{{ section.ask }}</small>
-                    <span class="plan-count" data-testid="plan-count">{{ countLine(section.key) }}</span>
+                    <span class="plan-count" [class.is-empty]="isEmpty(section.key)" data-testid="plan-count">{{ countLine(section.key) }}</span>
                   </span>
                   <span class="plan-action">{{ actionFor(section.key) }}</span>
                 </button>
@@ -86,7 +87,7 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
             <p class="attendance-off">No appraisal cycle is open right now. HR opens one each year, and you'll be told.</p>
           </section>
         }
-        @for (appraisal of acceptedAppraisals(); track appraisal.id) {
+        @for (appraisal of pastAppraisals(); track appraisal.id) {
           <app-appraisal-card [appraisal]="appraisal" [isBusy]="decisions.isBusy(appraisal.id)" [hasFailed]="decisions.failedId() === appraisal.id" (accepted)="accept(appraisal)" />
         }
         @for (review of performance()?.probationReviews; track review.id) {
@@ -101,6 +102,7 @@ const SEND_FAILED = "That didn't send. Try again in a moment.";
     <app-dialog [heading]="dialogHeading()" [isOpen]="opened() !== undefined" (isOpenChange)="$event || opened.set(undefined)">
       @if (opened(); as key) {
         @if (!canEdit()) {
+          <app-modal-heading [heading]="dialogHeading()" [intro]="sectionAsk()" />
           <app-plan-view [goals]="performance()?.goals ?? []" [entries]="performance()?.entries ?? []" [only]="key" />
           <div class="modal-actions"><button type="button" class="secondary-button" (click)="opened.set(undefined)">Close</button></div>
         } @else if (key === 'goals') {
@@ -120,13 +122,15 @@ export class MyPerformancePage {
   // A plan goes to an HOD. Someone without one (a super admin) has nobody to send it to, and the server refuses it.
   protected readonly hasHod = computed(() => !!this.session.user()?.managerId);
   protected readonly intro = computed(() =>
-    this.hasHod() ? 'Your plan for the year has five parts. Open each one to add what fits, then send the whole plan to your HOD.' : 'Your appraisals and probation reviews.',
+    !this.hasHod() ? 'Your appraisals and probation reviews.' : this.canEdit() ? 'Your plan for the year has five parts. Open each one to add what fits, then send the whole plan to your HOD.' : 'Your plan for the year, your appraisals and any probation review.',
   );
   protected readonly performance = computed(() => valueOr(this.mine, undefined));
   protected readonly form = computed(() => this.performance()?.form);
-  // An appraisal to accept comes first on the page: it's the one thing the page needs from them. Accepted ones follow the plan.
-  protected readonly waitingAppraisals = computed(() => (this.performance()?.appraisals ?? []).filter(({ acceptedOn }) => !acceptedOn));
-  protected readonly acceptedAppraisals = computed(() => (this.performance()?.appraisals ?? []).filter(({ acceptedOn }) => acceptedOn));
+  // This cycle's appraisal comes first, above the plan it rates, and stays there once accepted, as does any still to
+  // accept. Accepted ones from earlier cycles follow the plan.
+  private readonly isCurrent = ({ cycleId, acceptedOn }: Appraisal) => cycleId === this.performance()?.cycle?.id || !acceptedOn;
+  protected readonly currentAppraisals = computed(() => (this.performance()?.appraisals ?? []).filter(this.isCurrent));
+  protected readonly pastAppraisals = computed(() => (this.performance()?.appraisals ?? []).filter((appraisal) => !this.isCurrent(appraisal)));
   private readonly status = computed(() => this.form()?.status ?? 'draft');
   private readonly isAppraised = computed(() => this.performance()?.appraisals.some(({ cycleId }) => cycleId === this.performance()?.cycle?.id) ?? false);
   protected readonly canEdit = computed(() => ['draft', 'rejected'].includes(this.status()) && !this.isAppraised());
@@ -138,7 +142,7 @@ export class MyPerformancePage {
     const form = this.form();
     const due = this.performance()?.cycle?.dueOn;
     if (this.isAppraised()) {
-      return 'Your HOD has appraised you. Read it below and accept your rating.';
+      return 'Your HOD appraised you against this plan.';
     }
     switch (form?.status) {
       case 'submitted':
@@ -147,7 +151,9 @@ export class MyPerformancePage {
         return `${form.hodApprovedByName} approved it on ${formatShortDate(form.hodApprovedOn ?? '')}. It's with HR now.`;
       case 'approved':
         // Plans approved before approvers were recorded have no name.
-        return `Approved${form.decidedByName ? ` by ${form.decidedByName}` : ''}${form.decidedOn ? ` on ${formatShortDate(form.decidedOn)}` : ''}. Your HOD appraises you against it at the end of the cycle.`;
+        return form.decidedByName
+          ? `Approved by ${form.decidedByName}${form.decidedOn ? ` on ${formatShortDate(form.decidedOn)}` : ''}. Your HOD appraises you against it at the end of the cycle.`
+          : 'Your HOD appraises you against it at the end of the cycle.';
       case 'rejected':
         return 'Change what was asked, then send it again.';
       default:
@@ -156,12 +162,17 @@ export class MyPerformancePage {
   });
   protected readonly opened = signal<SectionKey | undefined>(undefined);
   protected readonly dialogHeading = computed(() => sectionInfo(this.opened() ?? 'goals').title);
+  protected readonly sectionAsk = computed(() => sectionInfo(this.opened() ?? 'goals').ask);
   protected readonly isSending = signal(false);
   protected readonly sendFailure = signal<string | undefined>(undefined);
   protected readonly decisions = new DecisionState();
   protected readonly sections = SECTIONS;
   protected readonly outcomes = OUTCOMES;
   protected readonly formatFullDate = formatFullDate;
+
+  protected isEmpty(key: SectionKey) {
+    return entriesIn(key, this.performance()?.goals ?? [], this.performance()?.entries ?? []).length === 0;
+  }
 
   protected countLine(key: SectionKey) {
     const performance = this.performance();

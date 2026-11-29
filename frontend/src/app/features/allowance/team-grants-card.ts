@@ -3,7 +3,8 @@ import { Dialog } from '../../shared/ui/dialog';
 import { StatusPill } from '../../shared/ui/status-pill';
 import { formatShortDate } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
-import { AllowanceApi, GRANT_STATUS, money } from './allowance-api';
+import { AllowanceApi, GRANT_STATUS } from './allowance-api';
+import { formatMoney } from '../../shared/utils/money';
 import { GrantForm } from './grant-form';
 
 // On an HOD's page for one report: one-off allowances they've had, and granting another.
@@ -50,7 +51,7 @@ export class TeamGrantsCard {
   protected readonly activeTypes = computed(() => valueOr(this.types, []).filter(({ retiredOn }) => !retiredOn));
   protected readonly theirs = computed(() => valueOr(this.grants, []).filter(({ employeeId }) => employeeId === this.employeeId()));
   protected readonly isGranting = signal(false);
-  protected readonly money = money;
+  protected readonly money = formatMoney;
   protected readonly status = GRANT_STATUS;
   protected readonly formatShortDate = formatShortDate;
 

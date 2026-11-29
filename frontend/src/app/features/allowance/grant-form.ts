@@ -26,7 +26,7 @@ const FAILED = "That didn't save. Try again in a moment.";
           }
         </select>
       </label>
-      <div class="form-row">
+      <div class="form-row money-row">
         <label>Amount <input type="number" step="0.01" placeholder="1500" [formField]="grantForm.amount" data-testid="grant-amount" aria-describedby="grant-amount-error" /></label>
         <label>
           Currency

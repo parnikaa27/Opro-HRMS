@@ -25,9 +25,10 @@ const RECEIPT_FAILED = "Your claim is in, but the receipt didn't upload. Give it
         <input [formField]="claimForm.route" placeholder="Malé to Colombo and back" data-testid="claim-route" aria-describedby="claim-route-error" />
       </label>
       <app-field-error id="claim-route-error" [errors]="claimForm.route().errors()" [isTouched]="claimForm.route().touched()" />
-      <div class="form-row">
-        <label>Flight date <input type="date" [formField]="claimForm.flightDate" data-testid="claim-date" aria-describedby="claim-date-error" /></label>
-        <label>Amount <input type="number" step="0.01" [formField]="claimForm.amount" data-testid="claim-amount" aria-describedby="claim-amount-error" /></label>
+      <label>Flight date <input type="date" [formField]="claimForm.flightDate" data-testid="claim-date" aria-describedby="claim-date-error" /></label>
+      <app-field-error id="claim-date-error" [errors]="claimForm.flightDate().errors()" [isTouched]="claimForm.flightDate().touched()" />
+      <div class="form-row money-row">
+        <label>Amount <input type="number" step="0.01" placeholder="450" [formField]="claimForm.amount" data-testid="claim-amount" aria-describedby="claim-amount-error" /></label>
         <label>
           Currency
           <select [formField]="claimForm.currency" data-testid="claim-currency">
@@ -37,7 +38,6 @@ const RECEIPT_FAILED = "Your claim is in, but the receipt didn't upload. Give it
           </select>
         </label>
       </div>
-      <app-field-error id="claim-date-error" [errors]="claimForm.flightDate().errors()" [isTouched]="claimForm.flightDate().touched()" />
       <app-field-error id="claim-amount-error" [errors]="claimForm.amount().errors()" [isTouched]="claimForm.amount().touched()" />
       <label>
         Receipt or ticket
@@ -66,11 +66,12 @@ export class FlightClaimForm {
   protected readonly failure = signal<string | undefined>(undefined);
   protected readonly receiptProblem = signal<string | undefined>(undefined);
   private readonly receipt = signal<File | undefined>(undefined);
-  protected readonly draft = signal({ route: '', flightDate: '', amount: 0, currency: 'USD' as Currency });
+  protected readonly draft = signal({ route: '', flightDate: '', amount: null as number | null, currency: 'USD' as Currency });
   protected readonly claimForm = form(this.draft, (path) => {
     required(path.route, { message: 'Say where you flew.' });
     maxLength(path.route, MAX_ROUTE, { message: `Keep it under ${MAX_ROUTE} characters.` });
     required(path.flightDate, { message: 'Pick the date you flew.' });
+    required(path.amount, { message: 'Enter what the ticket cost.' });
     min(path.amount, ONE_CENT, { message: 'Enter what the ticket cost.' });
   });
 
@@ -97,7 +98,7 @@ export class FlightClaimForm {
   private async send() {
     const { route, flightDate, amount, currency } = this.draft();
     try {
-      return await this.api.claim({ route: route.trim(), flightDate, amount, currency });
+      return await this.api.claim({ route: route.trim(), flightDate, amount: Number(amount), currency });
     } catch (error) {
       console.error('Claiming a flight failed', error);
       this.failure.set(serverReason(error) ?? FAILED);

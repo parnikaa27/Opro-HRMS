@@ -27,8 +27,8 @@ interface LeaveDraft {
 }
 
 const KINDS: readonly { value: LeaveKind; label: string }[] = [
-  { value: 'initial', label: 'A new request' },
-  { value: 'amended', label: 'A change to a request (amended)' },
+  { value: 'initial', label: 'New request' },
+  { value: 'amended', label: 'Change to a request (amended)' },
   { value: 'extended', label: 'More days after a request (extended)' },
 ];
 
@@ -39,7 +39,7 @@ const KINDS: readonly { value: LeaveKind; label: string }[] = [
     <app-modal-heading heading="Request leave" [intro]="isSuperAdmin() ? 'Your leave is approved as soon as you send it.' : 'Submit your leave dates for manager approval.'" />
     <form novalidate (submit)="save($event)">
       <label>
-        This is
+        Kind of request
         <select [formField]="leaveForm.kind" (change)="prefill()" data-testid="leave-kind">
           @for (kind of kinds; track kind.value) {
             <option [value]="kind.value">{{ kind.label }}</option>
@@ -100,7 +100,7 @@ const KINDS: readonly { value: LeaveKind; label: string }[] = [
       <app-field-error id="leave-reason-error" [errors]="leaveForm.reason().errors()" [isTouched]="leaveForm.reason().touched()" />
 
       <div class="step-checks">
-        <label class="check-label"><input type="checkbox" [formField]="leaveForm.usesFlightEntitlement" data-testid="leave-flight" /> I wish to use my flight entitlement</label>
+        <label class="check-label"><input type="checkbox" [formField]="leaveForm.usesFlightEntitlement" data-testid="leave-flight" /> I'd like to use my flight entitlement</label>
         <label class="check-label"><input type="checkbox" [formField]="leaveForm.wantsSalaryAdvance" data-testid="leave-advance" /> I'd like my salary in advance</label>
       </div>
 
@@ -201,7 +201,7 @@ export class LeaveForm {
   protected readonly summaryLine = computed(() => {
     const available = this.available();
     if (this.days() === 0) {
-      return 'Weekends and public holidays don’t count.';
+      return 'Fridays and public holidays don’t count.';
     }
     return available === undefined ? 'Unpaid, so it doesn’t use a balance.' : `${plural(available - this.days(), 'day')} will remain after approval`;
   });

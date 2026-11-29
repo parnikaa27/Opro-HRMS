@@ -85,10 +85,10 @@ export class VisaDetails {
     const { employmentApprovalNumber: approval, employmentApprovalExpiry: approvalExpiry, medicalDueOn } = visa;
     return [
       describe('Work visa', 'globe', visa.visaNumber, visa.visaExpiry, visa.visaIssuedOn),
-      describe('Passport', 'file', `Ending ${visa.passportLast4}`, visa.passportExpiry),
-      { name: 'Work permit', icon: 'badgeCheck', number: visa.workPermitNumber, dates: '', countdown: '' },
+      describe('Passport', 'bookUser', `Ending ${visa.passportLast4}`, visa.passportExpiry),
+      { name: 'Work permit', icon: 'idCard', number: visa.workPermitNumber, dates: '', countdown: '' },
       ...(approval && approvalExpiry ? [describe('Employment approval', 'badgeCheck', approval, approvalExpiry)] : []),
-      ...(medicalDueOn ? [{ ...describe('Work permit medical', 'shieldCheck', '', medicalDueOn), dates: `Due ${formatFullDate(medicalDueOn)}` }] : []),
+      ...(medicalDueOn ? [{ ...describe('Work permit medical', 'stethoscope', '', medicalDueOn), dates: `Due ${formatFullDate(medicalDueOn)}` }] : []),
     ];
   });
 }

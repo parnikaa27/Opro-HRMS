@@ -8,7 +8,8 @@ import { maldivesToday, monthOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { inSentence } from '../../shared/utils/text';
 import { DecisionState } from '../team/decision-state';
-import { AllowanceApi, describeMonthly, GRANT_STATUS, money } from './allowance-api';
+import { AllowanceApi, describeMonthly, GRANT_STATUS } from './allowance-api';
+import { formatMoney } from '../../shared/utils/money';
 import { MonthlyAllowanceForm } from './monthly-allowance-form';
 
 // On HR's page for someone: their monthly allowances to add, change or stop, and their one-off grants. Never HR's own.
@@ -83,7 +84,7 @@ export class HrAllowancesCard {
   protected readonly today = maldivesToday();
   protected readonly inSentence = inSentence;
   protected readonly describe = describeMonthly;
-  protected readonly money = money;
+  protected readonly money = formatMoney;
   protected readonly status = GRANT_STATUS;
 
   protected stop({ id, typeCode }: MonthlyAllowance) {

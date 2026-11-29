@@ -9,7 +9,8 @@ import { valueOr } from '../../shared/utils/resource';
 import { firstName } from '../../shared/utils/text';
 import { DecisionState } from '../team/decision-state';
 import { DeclineForm } from '../team/decline-form';
-import { AllowanceApi, money } from './allowance-api';
+import { AllowanceApi } from './allowance-api';
+import { formatMoney } from '../../shared/utils/money';
 
 // One-off allowances HODs granted, for HR to approve or decline. Part of the inbox.
 @Component({
@@ -60,7 +61,7 @@ export class GrantsToDecide {
   protected readonly list = computed(() => valueOr(this.waiting, []));
   protected readonly decisions = new DecisionState();
   protected readonly declining = signal<AllowanceGrant | undefined>(undefined);
-  protected readonly money = money;
+  protected readonly money = formatMoney;
   // "Decline Vikram’s grant for Rohit?"
   protected readonly declineHeading = ({ grantedByName, employeeName }: AllowanceGrant) =>
     `Decline ${grantedByName ? `${firstName(grantedByName)}’s` : 'this'} grant${employeeName ? ` for ${firstName(employeeName)}` : ''}?`;

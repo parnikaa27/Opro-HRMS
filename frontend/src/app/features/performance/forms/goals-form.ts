@@ -17,7 +17,7 @@ const FAILED = "That didn't save. Try again in a moment.";
   selector: 'app-goals-form',
   imports: [FieldError, FormField, Icon, ModalHeading],
   template: `
-    <app-modal-heading heading="Goals and KPIs" intro="Say how each goal will be measured, so the rating at the end of the year is easy to agree on. Weights add up to 100%." />
+    <app-modal-heading heading="Goals and KPIs" intro="Say how each goal will be measured, so the rating at the end of the year is easy to agree on." />
     <form novalidate (submit)="save($event)">
       @for (goal of goalsForm.goals; track $index; let index = $index) {
         <fieldset class="entry-fields" data-testid="goal-fields">
@@ -30,16 +30,16 @@ const FAILED = "That didn't save. Try again in a moment.";
           <label>Goal <input [formField]="goal.title" placeholder="Hand over phase 2 of the site" data-testid="goal-title" [attr.aria-describedby]="'goal-title-error-' + index" /></label>
           <app-field-error [id]="'goal-title-error-' + index" [errors]="goal.title().errors()" [isTouched]="goal.title().touched()" />
           <div class="form-row">
-            <label>Measured by <input [formField]="goal.measure" placeholder="Snag list closed by 30 November" data-testid="goal-measure" [attr.aria-describedby]="'goal-measure-error-' + index" /></label>
+            <label>Measured by <input [formField]="goal.measure" placeholder="Snag list closed in November" data-testid="goal-measure" [attr.aria-describedby]="'goal-measure-error-' + index" /></label>
             <label>Weight (%) <input type="number" [formField]="goal.weight" data-testid="goal-weight" /></label>
           </div>
           <app-field-error [id]="'goal-measure-error-' + index" [errors]="goal.measure().errors()" [isTouched]="goal.measure().touched()" />
         </fieldset>
       }
+      <p class="weight-total" [class.is-off]="total() !== fullWeight" data-testid="weight-total">Weights add up to {{ total() }}%{{ total() === fullWeight ? '' : ', they need to make 100%' }}</p>
       @if (draft().goals.length < maxGoals) {
         <button type="button" class="secondary-button add-entry" (click)="add()" data-testid="add-goal"><app-icon name="plus" [size]="16" /> Add another goal</button>
       }
-      <p class="weight-total" [class.is-off]="total() !== fullWeight" data-testid="weight-total">Weights add up to {{ total() }}%{{ total() === fullWeight ? '' : ', they need to make 100%' }}</p>
       @if (failure()) {
         <p role="alert" data-testid="goals-error">{{ failure() }}</p>
       }

@@ -649,7 +649,16 @@ dialog.modal {
   padding-block: 0;
 
   select {
-    padding-block: 7px;
+    padding-block: 8px;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &:has(select:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 }
 
@@ -749,7 +758,7 @@ span.confirm-ask {
   color: var(--ink);
 }
 
-.text-link:hover {
+.text-link:not(:disabled):hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -901,8 +910,30 @@ app-modal-heading + app-plan-view > .plan-view {
 }
 
 /* A card heading with a button, a select or a picker centres them on the title instead of hanging them from its top. */
-.card-heading:has(> :is(button, select, .inline-select, .primary-button, .secondary-button)) {
+.card-heading:has(> :is(select, .inline-select, .primary-button, .secondary-button, .small-calendar)) {
   align-items: center;
+}
+
+/* A long title never runs into what sits beside it. On a phone a button that doesn't fit goes under it, and the line
+   below starts clear of the button. */
+.card-heading {
+  column-gap: 16px;
+}
+
+@media (max-width: 620px) {
+  .card-heading:has(> :is(.primary-button, .secondary-button)) {
+    flex-wrap: wrap;
+    row-gap: 12px;
+
+    & + p {
+      margin-top: 12px;
+    }
+  }
+}
+
+/* A padded card ends on its padding, not on its last paragraph's margin as well. */
+.card-pad > :last-child {
+  margin-bottom: 0;
 }
 
 /* A list of one-word rows (Policies' lists, allowances) sits as tall as its words, with Remove level with them. */
@@ -919,8 +950,9 @@ app-modal-heading + app-plan-view > .plan-view {
   grid-column: 1 / -1;
 }
 
+/* Inside a form, a modal intro is a field's note and sits with that field. */
 .modal form > .modal-intro {
-  margin-top: -6px;
+  margin-top: -8px;
 }
 
 /* A form in a card (flights home) starts clear of the heading, and its button is as tall as the fields. */
@@ -930,6 +962,96 @@ app-modal-heading + app-plan-view > .plan-view {
 
 .inline-form > .secondary-button {
   min-height: 41px;
+}
+
+/* On a desktop the dialog's close button sits level with the heading. Phones keep it sticky at the top. */
+@media (min-width: 621px) {
+  dialog.modal > .modal-close {
+    top: 24px;
+  }
+}
+
+/* Phones: list rows have room above and below their words, and a report's stacked rows sit on its card's padding. */
+@media (max-width: 620px) {
+  .history-row {
+    padding-block: 10px;
+  }
+
+  .all-requests .table-wrap table.stacks tr {
+    padding-inline: 0;
+  }
+}
+
+/* From 621 to 860px the side column's cards keep their own height, so the staff card isn't stretched into an empty
+   navy block beside a taller card. */
+@media (min-width: 621px) and (max-width: 860px) {
+  .side-column {
+    align-items: start;
+  }
+}
+
+/* On a wide screen the footer's company line sits in the middle, between the logo and the links. */
+@media (min-width: 1101px) {
+  .site-footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: 24px;
+
+    > div:last-child {
+      justify-self: end;
+    }
+  }
+}
+
+/* A select still showing its prompt reads as a prompt; its options keep the ink colour in the open list. */
+:is(.employee-form, .modal) select:has(option[value='']:checked) {
+  color: var(--muted);
+}
+
+:is(.employee-form, .modal) select option {
+  color: var(--ink);
+}
+
+/* Where the profile's card body is wide enough, the ID card's two sides sit side by side again and the note about
+   changes goes under them. */
+@container (min-width: 48rem) {
+  .id-card-layout > app-id-card {
+    flex-basis: 100%;
+  }
+}
+
+/* An amount and its currency share a row, the currency narrow. */
+@media (min-width: 621px) {
+  .modal .form-row.money-row {
+    grid-template-columns: minmax(0, 1fr) 120px;
+  }
+}
+
+/* The today card's title sits level with its punch button's words. */
+.attendance-hero > .card-heading {
+  align-items: baseline;
+}
+
+/* On phones the leave rings start at the card's edge; the today card's ring stays centred. */
+@media (max-width: 620px) {
+  .leave-balance .circle-progress {
+    margin: 0;
+  }
+}
+
+/* A plan tile with nothing in it says so quietly, and the tile's number sits on its title's line. */
+.plan-count.is-empty {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.plan-tile .plan-number {
+  margin-top: -4px;
+}
+
+/* One section opened to read: its entries start at the dialog's edge, under the dialog's own heading. */
+.plan-view.single :is(.plan-entry, .card-note) {
+  padding-left: 0;
 }
 
 /* What each chip means, under the month, in words, so colour is never the only signal. */
@@ -1460,6 +1582,7 @@ a.stat-card:focus-visible {
 
 /* The profile's ID card and, beside it where there's room, the way to ask HR to change what's on it. */
 .id-card-layout {
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -1807,7 +1930,7 @@ td.row-actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px 14px;
-      padding: 14px 18px;
+      padding: 14px 20px;
       border-top: 1px solid var(--line);
     }
 
@@ -2205,6 +2328,11 @@ label.check-label {
   margin-bottom: 14px;
 }
 
+/* In a dialog the ticks sit in the form's own rhythm, without a second gap under them. */
+dialog.modal form > .step-checks {
+  margin-bottom: 0;
+}
+
 /* A line under a table cell's main value, like when compensatory off runs out. */
 .cell-note {
   display: block;
@@ -2233,7 +2361,8 @@ label.check-label {
   }
 
   li.off {
-    background: #f3f4f7;
+    background: white;
+    box-shadow: inset 0 0 0 1px var(--line);
     color: var(--muted);
   }
 
@@ -2264,6 +2393,20 @@ label.check-label {
     display: inline-flex;
     align-items: center;
     gap: 5px;
+  }
+}
+
+/* A document's files and the link to upload share one line. */
+.document-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 4px;
+
+  .document-files,
+  .text-link {
+    margin: 0;
   }
 }
 
@@ -2594,7 +2737,7 @@ label.check-label {
   display: grid;
   gap: 10px;
   margin: 0 0 12px;
-  padding: 12px 44px 14px 14px;
+  padding: 12px 14px 14px;
   border: 1px solid var(--line);
   border-radius: 6px;
 
@@ -2602,6 +2745,11 @@ label.check-label {
     padding: 0 6px;
     font-weight: 700;
   }
+}
+
+/* Room for the cross only on an entry that has one. */
+.entry-fields:has(> .entry-remove) {
+  padding-right: 44px;
 }
 
 @media (min-width: 621px) {

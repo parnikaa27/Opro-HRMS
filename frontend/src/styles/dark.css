@@ -1226,6 +1226,12 @@
 :root[data-theme='dark'] .filter-chip select {
   color: inherit;
 }
+:root[data-theme='dark'] .filter-chip:has(select) select:focus-visible {
+  outline: none;
+}
+:root[data-theme='dark'] .filter-chip:has(select):has(select:focus-visible) {
+  outline: 2px solid var(--focus);
+}
 :root[data-theme='dark'] .request-history > .history-row:first-child {
   border-top: 0;
 }
@@ -1365,6 +1371,15 @@
 }
 :root[data-theme='dark'] .request-actions .neutral {
   color: #a7a9ac;
+}
+:root[data-theme='dark'] :is(.employee-form, .modal) select:has(option[value='']:checked) {
+  color: var(--muted);
+}
+:root[data-theme='dark'] :is(.employee-form, .modal) select option {
+  color: var(--ink);
+}
+:root[data-theme='dark'] .plan-count.is-empty {
+  color: var(--muted);
 }
 :root[data-theme='dark'] .calendar-key small {
   border: 1px solid transparent;
@@ -1644,7 +1659,10 @@
   color: #95aef7;
 }
 :root[data-theme='dark'] .day-strip li.off {
-  background: #262a35;
+  background: #1f222e;
+}
+:root[data-theme='dark'] .day-strip li.off {
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 :root[data-theme='dark'] .day-strip li.off {
   color: var(--muted);
@@ -2970,6 +2988,12 @@
 :root:not([data-theme='light']) .filter-chip select {
   color: inherit;
 }
+:root:not([data-theme='light']) .filter-chip:has(select) select:focus-visible {
+  outline: none;
+}
+:root:not([data-theme='light']) .filter-chip:has(select):has(select:focus-visible) {
+  outline: 2px solid var(--focus);
+}
 :root:not([data-theme='light']) .request-history > .history-row:first-child {
   border-top: 0;
 }
@@ -3109,6 +3133,15 @@
 }
 :root:not([data-theme='light']) .request-actions .neutral {
   color: #a7a9ac;
+}
+:root:not([data-theme='light']) :is(.employee-form, .modal) select:has(option[value='']:checked) {
+  color: var(--muted);
+}
+:root:not([data-theme='light']) :is(.employee-form, .modal) select option {
+  color: var(--ink);
+}
+:root:not([data-theme='light']) .plan-count.is-empty {
+  color: var(--muted);
 }
 :root:not([data-theme='light']) .calendar-key small {
   border: 1px solid transparent;
@@ -3388,7 +3421,10 @@
   color: #95aef7;
 }
 :root:not([data-theme='light']) .day-strip li.off {
-  background: #262a35;
+  background: #1f222e;
+}
+:root:not([data-theme='light']) .day-strip li.off {
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 :root:not([data-theme='light']) .day-strip li.off {
   color: var(--muted);

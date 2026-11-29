@@ -3,7 +3,7 @@ import { Dialog } from '../../shared/ui/dialog';
 import { Icon } from '../../shared/ui/icon';
 import { StatusPill } from '../../shared/ui/status-pill';
 import { SuccessState } from '../../shared/ui/success-state';
-import { formatCompactDate } from '../../shared/utils/date-time';
+import { formatFullDate } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { BankForm } from './bank-form';
 import { ProfileApi } from './profile-api';
@@ -48,7 +48,7 @@ import { bankStatus, describeExperience } from './record-format';
           <div class="leave-type-icon"><app-icon name="shieldCheck" [size]="18" /></div>
           <div>
             <strong>Medical insurance</strong>
-            <span>{{ details.insurance ? details.insurance.provider + ' · ' + details.insurance.policyNumber + ' · Expires ' + formatCompactDate(details.insurance.expiresOn) : 'None through Opro' }}</span>
+            <span>{{ details.insurance ? details.insurance.provider + ' · ' + details.insurance.policyNumber + ' · Expires ' + formatFullDate(details.insurance.expiresOn) : 'None through Opro' }}</span>
           </div>
           <span></span><span></span>
         </div>
@@ -88,7 +88,7 @@ export class RecordCard {
   protected readonly wasSent = signal(false);
   protected readonly bankStatus = bankStatus;
   protected readonly describeExperience = describeExperience;
-  protected readonly formatCompactDate = formatCompactDate;
+  protected readonly formatFullDate = formatFullDate;
 
   protected sent() {
     this.wasSent.set(true);

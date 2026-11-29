@@ -31,7 +31,7 @@ describe('LeaveBalances', () => {
   it('rings the first two balances and says what carried over', async () => {
     const root = await render();
 
-    expect(texts(root, 'leave-balance')).toEqual(['13 annual days Annual leave 13 of 30 days available, 5 carried over', '0 sick days Sick leave 0 of 0 days available']);
+    expect(texts(root, 'leave-balance')).toEqual(['13 annual days Annual leave 13 of 30 days available, 5 carried forward', '0 sick days Sick leave 0 of 0 days available']);
     expect((root.querySelector('.progress-track i') as HTMLElement).style.width).toBe('43.3333%');
     // Days left are one colour: amber is for warnings, and sick leave isn't one.
     expect(root.querySelectorAll('.progress-track.amber')).toHaveLength(0);

@@ -143,6 +143,18 @@ main > :not(div) > * + .contents > .card:first-child,
   }
 }
 
+/* The plate's padding is taken back from the space around it, so switching to dark doesn't move the rail, the footer
+   or the sign in heading. The staff card's plate shows in both themes, so it keeps its place. */
+:root[data-theme='dark'] :is(.sidebar-brand, .site-footer, .login-pick) .logo-wrap {
+  margin: -5px -8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) :is(.sidebar-brand, .site-footer, .login-pick) .logo-wrap {
+    margin: -5px -8px;
+  }
+}
+
 .id-card .logo-image {
   height: 24px;
 }

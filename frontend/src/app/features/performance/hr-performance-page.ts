@@ -15,6 +15,7 @@ import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-ap
 
 // Where a plan stands, as a status: amber while it's HR's turn, as on the HOD's page.
 const PLAN_TONE: Record<keyof typeof PLAN_STATUS, Tone> = { draft: 'neutral', submitted: 'neutral', 'hod-approved': 'late', approved: 'ok', rejected: 'danger' };
+const OUTCOME_TONE: Record<keyof typeof OUTCOMES, Tone> = { confirmed: 'ok', extended: 'late', 'not-confirmed': 'danger' };
 
 // HR opens and closes appraisal cycles, follows how far the latest one has got, and sees every probation review.
 @Component({
@@ -95,8 +96,8 @@ const PLAN_TONE: Record<keyof typeof PLAN_STATUS, Tone> = { draft: 'neutral', su
             <div class="large-request" data-testid="probation-review">
               <app-avatar [name]="review.employeeName ?? ''" />
               <div><strong>{{ review.employeeName }}</strong><span>by {{ review.reviewedByName }}, {{ formatShortDate(review.reviewedOn) }}</span></div>
-              <div><small>Outcome</small><strong>{{ outcomes[review.outcome] }}{{ review.extendedTo ? ' to ' + formatShortDate(review.extendedTo) : '' }}</strong></div>
               <div><small>Comments</small><strong>{{ review.comments }}</strong></div>
+              <app-status-pill [tone]="outcomeTone[review.outcome]">{{ outcomes[review.outcome] }}{{ review.extendedTo ? ' to ' + formatShortDate(review.extendedTo) : '' }}</app-status-pill>
             </div>
           } @empty {
             <p class="attendance-off">No probation reviews yet. HODs review their people before probation ends.</p>
@@ -128,6 +129,7 @@ export class HrPerformancePage {
   protected readonly formatShortDate = formatShortDate;
   protected readonly planStatus = PLAN_STATUS;
   protected readonly planTone = PLAN_TONE;
+  protected readonly outcomeTone = OUTCOME_TONE;
   protected readonly deciding = signal<HrPerformanceRow | undefined>(undefined);
   // Plans their HOD approved, for HR's step. Never HR's own: another HR person approves those.
   protected readonly plansForHr = computed(() => this.rows().filter(({ form, employeeId }) => form?.status === 'hod-approved' && employeeId !== this.myId()));

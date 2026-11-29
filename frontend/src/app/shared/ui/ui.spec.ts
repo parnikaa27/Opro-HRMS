@@ -24,7 +24,7 @@ import { WelcomeBanner } from './welcome-banner';
     <app-icon name="megaphone" data-testid="lines" />
     <app-logo data-testid="logo" />
     <app-logo [isCompact]="true" data-testid="compact-logo" />
-    <app-circle-progress [percent]="150" label="9h" sub="of 8 hours" colour="amber" />
+    <app-circle-progress [percent]="150" label="9h" sub="of 8 hours" />
     <app-welcome-banner dateLabel="Thursday, 12 November" heading="Good morning, Arjun." line="Here’s your day." />
     <app-list-skeleton [count]="2" />
   `,
@@ -80,7 +80,6 @@ describe('shared UI', () => {
     const ring = (await render()).querySelector('.circle-progress') as HTMLElement;
 
     expect(ring.style.getPropertyValue('--progress')).toBe('360deg');
-    expect(ring.style.getPropertyValue('--ring')).toBe('#fdba4a');
     expect(ring.getAttribute('aria-label')).toBe('9h of 8 hours');
   });
 

@@ -9,10 +9,10 @@ import { valueOr } from '../../shared/utils/resource';
 import { LeaveApi } from '../leave/leave-api';
 import { describeDates, describeLength } from '../leave/leave-format';
 
-const VIEW: Record<'approved' | 'rejected' | 'pending', { verb: string; icon: IconName; iconClass: string; pill: string; tone: Tone }> = {
-  approved: { verb: 'approved', icon: 'checkCircle', iconClass: '', pill: 'Approved', tone: 'ok' },
-  rejected: { verb: 'not approved', icon: 'xCircle', iconClass: 'declined', pill: 'Declined', tone: 'danger' },
-  pending: { verb: 'waiting', icon: 'clock', iconClass: 'pending', pill: 'Waiting', tone: 'late' },
+const VIEW: Record<'approved' | 'rejected' | 'pending', { icon: IconName; iconClass: string; pill: string; tone: Tone }> = {
+  approved: { icon: 'checkCircle', iconClass: '', pill: 'Approved', tone: 'ok' },
+  rejected: { icon: 'xCircle', iconClass: 'declined', pill: 'Declined', tone: 'danger' },
+  pending: { icon: 'clock', iconClass: 'pending', pill: 'Waiting', tone: 'late' },
 };
 
 const lastTouched = ({ decidedOn, appliedOn }: LeaveRequest) => decidedOn ?? appliedOn;
@@ -24,7 +24,7 @@ const lastTouched = ({ decidedOn, appliedOn }: LeaveRequest) => decidedOn ?? app
     <section class="card approval-card" data-testid="latest-request">
       <div class="card-heading">
         <div>
-          <h2>Leave approval</h2>
+          <h2>Latest leave request</h2>
         </div>
       </div>
       @if (requests.error()) {
@@ -35,7 +35,7 @@ const lastTouched = ({ decidedOn, appliedOn }: LeaveRequest) => decidedOn ?? app
         <div class="approval-row">
           <div class="approval-icon" [class]="view(request).iconClass"><app-icon [name]="view(request).icon" [size]="22" /></div>
           <div>
-            <strong>{{ typeName(request.type) }} {{ view(request).verb }}</strong>
+            <strong>{{ typeName(request.type) }}</strong>
             <span>{{ describeDates(request) }} · {{ describeLength(request) }}</span>
           </div>
         </div>

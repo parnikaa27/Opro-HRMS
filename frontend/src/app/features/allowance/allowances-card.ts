@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { StatusPill } from '../../shared/ui/status-pill';
 import { maldivesToday } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
-import { AllowanceApi, describeMonthly, GRANT_STATUS, money } from './allowance-api';
+import { AllowanceApi, describeMonthly, GRANT_STATUS } from './allowance-api';
+import { formatMoney } from '../../shared/utils/money';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 
 // On someone's profile: what they get every month, and one-off grants. Read only; HR changes them.
@@ -47,6 +48,6 @@ export class AllowancesCard {
   protected readonly current = computed(() => valueOr(this.allowances, { monthly: [], grants: [] }).monthly.filter(({ endsOn }) => !endsOn || endsOn >= this.today));
   protected readonly grants = computed(() => valueOr(this.allowances, { monthly: [], grants: [] }).grants.filter(({ status }) => status !== 'rejected'));
   protected readonly describe = describeMonthly;
-  protected readonly money = money;
+  protected readonly money = formatMoney;
   protected readonly status = GRANT_STATUS;
 }

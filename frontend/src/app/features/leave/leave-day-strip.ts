@@ -20,7 +20,7 @@ const MAX_DAYS_SHOWN = 31;
         }
       </ol>
     }
-    <p class="card-note" data-testid="return-date">Back at work on {{ formatFullDate(backOn()) }}. PH is a public holiday, OFF a Friday.</p>
+    <p class="card-note" data-testid="return-date">Back at work on {{ formatFullDate(backOn()) }}.{{ legend() }}</p>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -34,6 +34,11 @@ export class LeaveDayStrip {
   protected readonly maxDays = MAX_DAYS_SHOWN;
   protected readonly days = computed(() => dayCodes(this.from(), this.to(), this.code(), this.holidays()));
   protected readonly backOn = computed(() => returnDate(this.to(), this.holidays()));
+  // Only the codes on show: " PH is a public holiday.", " OFF is a Friday."
+  protected readonly legend = computed(() => {
+    const codes = new Set(this.days().map(({ code }) => code));
+    return `${codes.has('PH') ? ' PH is a public holiday.' : ''}${codes.has('OFF') ? ' OFF is a Friday.' : ''}`;
+  });
   protected readonly meaning = (code: string) => (code === 'PH' ? 'public holiday' : code === 'OFF' ? 'day off' : 'leave');
   protected readonly formatWeekday = formatWeekday;
   protected readonly formatFullDate = formatFullDate;

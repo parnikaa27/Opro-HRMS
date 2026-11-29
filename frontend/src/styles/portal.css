@@ -434,6 +434,7 @@ main {
   padding-top: 9px;
 }
 .circle-progress {
+  --ring: var(--aqua-mark);
   width: 98px;
   height: 98px;
   border-radius: 50%;
@@ -493,7 +494,7 @@ main {
 .timeline-line {
   position: absolute;
   left: 0;
-  right: 15px;
+  right: 0;
   top: -13px;
   height: 2px;
   background: #e6e7ea;
@@ -508,7 +509,8 @@ main {
   border: 2px solid #eaecf0;
 }
 .timeline-line i:last-child {
-  left: 51%;
+  /* Expected out starts half the timeline's 23px gap past the middle. */
+  left: calc(50% + 23px / 2);
   background: color-mix(in oklab, var(--muted) 25%, var(--color-card));
   border-color: #f2f3f6;
 }

@@ -33,10 +33,12 @@ import { DocumentUploadForm } from './document-upload-form';
               <div>
                 <strong>{{ document.name }}</strong>
                 <span>{{ describe(document) }}</span>
-                <app-document-files [files]="document.files" [name]="document.name" [basePath]="'/api/documents/' + document.type" [canRemove]="canRemove(document)" [isDownload]="true" [busyId]="removing()" (removed)="remove(document, $event)" />
-                @if (document.uploadedBy === 'employee') {
-                  <button type="button" class="text-link" (click)="uploading.set(document)" data-testid="upload-document">{{ document.files.length ? 'Add a page or a new copy' : 'Upload' }}</button>
-                }
+                <div class="document-actions">
+                  <app-document-files [files]="document.files" [name]="document.name" [basePath]="'/api/documents/' + document.type" [canRemove]="canRemove(document)" [isDownload]="true" [busyId]="removing()" (removed)="remove(document, $event)" />
+                  @if (document.uploadedBy === 'employee') {
+                    <button type="button" class="text-link" (click)="uploading.set(document)" data-testid="upload-document">{{ document.files.length ? 'Add a page or a new copy' : 'Upload' }}</button>
+                  }
+                </div>
                 @if (failedType() === document.type) {
                   <p class="row-error" role="alert">That file didn't come off. Try again in a moment.</p>
                 }
@@ -64,7 +66,9 @@ export class DocumentsPage {
   protected readonly list = computed(() => valueOr(this.documents, []));
   protected readonly uploading = signal<DocumentEntry | undefined>(undefined);
   protected readonly describe = describeDocument;
-  protected readonly status = documentStatus;
+  // On their own page, something still to send is what they need to act on, so Missing is amber, not grey.
+  protected readonly status = (document: DocumentEntry) =>
+    document.status === 'missing' && document.uploadedBy === 'employee' ? { label: 'Missing', tone: 'late' as const } : documentStatus(document);
 
   protected readonly removing = signal<string | undefined>(undefined);
   protected readonly failedType = signal<string | undefined>(undefined);

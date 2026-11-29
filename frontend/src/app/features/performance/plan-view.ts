@@ -7,10 +7,12 @@ import { SectionKey, SECTIONS } from './plan-sections';
 @Component({
   selector: 'app-plan-view',
   template: `
-    <ol class="plan-view" data-testid="plan-view">
+    <ol class="plan-view" [class.single]="only()" data-testid="plan-view">
       @for (section of sections(); track section.key) {
         <li data-testid="plan-view-section">
-          <h3><span class="plan-number" aria-hidden="true">{{ section.number }}</span>{{ section.title }}</h3>
+          @if (!only()) {
+            <h3><span class="plan-number" aria-hidden="true">{{ section.number }}</span>{{ section.title }}</h3>
+          }
           @if (section.key === 'goals') {
             @for (goal of goals(); track goal.id) {
               <div class="plan-entry"><strong>{{ goal.title }}</strong><span>{{ goal.measure }} · {{ goal.weight }}%</span></div>

@@ -4,7 +4,7 @@ import { Dialog } from '../../shared/ui/dialog';
 import { Icon } from '../../shared/ui/icon';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { StatusPill } from '../../shared/ui/status-pill';
-import { formatCompactDate } from '../../shared/utils/date-time';
+import { formatFullDate } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { bankStatus, describeExperience } from '../profile/record-format';
 import { DecisionState } from '../team/decision-state';
@@ -33,7 +33,7 @@ type Editing = 'insurance' | 'education' | 'experience' | undefined;
           <div class="leave-type-icon"><app-icon name="shieldCheck" [size]="18" /></div>
           <div>
             <strong>Medical insurance</strong>
-            <span>{{ details.insurance ? details.insurance.provider + ' · ' + details.insurance.policyNumber + ' · Expires ' + formatCompactDate(details.insurance.expiresOn) : 'None on record' }}</span>
+            <span>{{ details.insurance ? details.insurance.provider + ' · ' + details.insurance.policyNumber + ' · Expires ' + formatFullDate(details.insurance.expiresOn) : 'None on record' }}</span>
           </div>
           <span></span>
           <span class="row-actions">
@@ -154,7 +154,7 @@ export class HrRecordCard {
   protected readonly removeFailed = signal(false);
   protected readonly bankStatus = bankStatus;
   protected readonly describeExperience = describeExperience;
-  protected readonly formatCompactDate = formatCompactDate;
+  protected readonly formatFullDate = formatFullDate;
 
   protected saved() {
     this.editing.set(undefined);

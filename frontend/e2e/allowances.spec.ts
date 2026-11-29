@@ -13,11 +13,11 @@ test('HR sets a monthly allowance and the person sees it on their profile', asyn
   await page.getByTestId('monthly-type').selectOption('phone');
   await page.getByTestId('monthly-amount').fill('350');
   await page.getByTestId('monthly-submit').click();
-  await expect(page.getByTestId('hr-allowance').filter({ hasText: 'Phone' })).toContainText('MVR 350 a month');
+  await expect(page.getByTestId('hr-allowance').filter({ hasText: 'Phone' })).toContainText('MVR 350.00 a month');
 
   await signInAs(page, 'OPR-0011');
   await page.goto('/profile');
-  await expect(page.getByTestId('my-allowance').filter({ hasText: 'Phone' })).toContainText('MVR 350 a month');
+  await expect(page.getByTestId('my-allowance').filter({ hasText: 'Phone' })).toContainText('MVR 350.00 a month');
 });
 
 test('an HOD grants a one-off allowance, HR approves it, and the person sees it', async ({ page }) => {

@@ -11,9 +11,9 @@ import { FIX_CATEGORIES, NEEDS_REASON } from './fix-categories';
 
 const MAX_REASON = 300;
 const PLACEHOLDERS: Record<FixCategory, string> = {
-  resort: 'At the Client resort all day for the handover',
+  resort: 'At the client resort all day for the handover',
   forgot: 'Rushed into a meeting and forgot',
-  late: 'There was a queue at the gate, I was in at 8:55',
+  late: 'There was a queue at the gate. I was in by 08:55 AM.',
   other: 'Tell your manager what happened',
 };
 
