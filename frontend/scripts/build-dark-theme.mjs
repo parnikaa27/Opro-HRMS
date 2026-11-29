@@ -7,7 +7,7 @@ const SOURCES = ['src/styles/portal.css', 'src/styles/brand.css', 'src/styles.cs
 const OUTPUT = 'src/styles/dark.css';
 
 // Pieces that are dark or coloured on purpose (the staff card, the sign in picture, main buttons, count badges) stay as they are.
-const KEEP = /\.id-side|focus-within|aria-busy|::selection|\.sidebar nav a::before|checkbox|\.logo-wrap|\.login-art|\.id-card|\.id-top|\.id-profile|\.portrait-|\.id-details|\.id-footer|\.primary-button|\.approve\b|\.success-state > div|\.today span|\.sidebar nav a b|\.route-progress|backdrop/;
+const KEEP = /\.id-side|aria-busy|::selection|\.sidebar nav a::before|checkbox|\.logo-wrap|\.login-art|\.id-card|\.id-top|\.id-profile|\.portrait-|\.id-details|\.id-footer|\.primary-button|\.approve\b|\.success-state > div|\.today span|\.sidebar nav a b|\.route-progress|backdrop/;
 
 // The dark surfaces, as OKLCH lightness: page, then cards a step above it, then lines a step above that.
 const PAGE = 0.19;
@@ -24,6 +24,15 @@ const TINT_CHROMA = 0.035;
 const NEUTRAL_CHROMA = 0.012;
 const NAVY_TINT = 0.022;
 
+// The chosen option in a switch sits raised on its track in light, so it's a step lighter than the track in dark.
+const RAISED = /\.role-switch button\.active|\.currency-switch button\[aria-pressed='true'\]/;
+const RAISED_LIGHTNESS = 0.345;
+// Light mode's navy shadows can't be seen on dark surfaces, so a see-through one turns black and three times as strong.
+const SHADOW_DARKNESS = 0.4;
+const SHADOW_STRENGTH = 3;
+const MAX_SHADOW = 0.6;
+const SCROLLBAR_LIGHTNESS = 0.42;
+
 const TEXT = /^(color|fill|stroke|caret-color|text-decoration-color)$/;
 const BACKGROUND = /^background/;
 const EDGE = /^(border|outline|box-shadow|column-rule)/;
@@ -31,6 +40,7 @@ const EDGE = /^(border|outline|box-shadow|column-rule)/;
 // Custom properties by role. Anything not listed keeps its light value.
 const VARIABLES = {
   '--ink': 'text', '--muted': 'text', '--aqua-mark': 'text', '--ok-text': 'text', '--coral-text': 'text', '--line': 'line', '--bg': 'page', '--aqua-light': 'background',
+  '--hover-fill': 'background', '--focus': 'text',
   '--color-canvas': 'page', '--color-card': 'background', '--color-line': 'line', '--color-ink': 'text', '--color-soft': 'text',
   '--color-sea-soft': 'background', '--color-coral-soft': 'background', '--color-ok-soft': 'background', '--color-late-soft': 'background',
   '--color-danger-soft': 'background', '--color-leave-soft': 'background',
@@ -121,19 +131,31 @@ const darken = (role, { rgb, alpha }) => {
   if (role === 'page') {
     return toRgb({ ...colour, ...surfaceTint(colour), lightness: PAGE });
   }
+  // A see-through light surface (the frosted top bar) becomes a see-through dark one. Anything else see-through is left.
   if (alpha < 1) {
-    return undefined;
+    return role === 'background' && colour.lightness >= SURFACE_LIGHTNESS ? toRgb({ ...colour, ...surfaceTint(colour), lightness: SURFACE }) : undefined;
+  }
+  if (role === 'raised') {
+    return toRgb({ ...colour, ...surfaceTint(colour), lightness: RAISED_LIGHTNESS });
+  }
+  if (role === 'scrollbar') {
+    return toRgb({ ...colour, ...surfaceTint(colour), lightness: SCROLLBAR_LIGHTNESS });
   }
   if (role === 'text') {
     if (colour.lightness >= SURFACE_LIGHTNESS) {
       return undefined;
     }
+    // Greys keep light's distance between ink and muted text, so secondary text still reads as secondary.
     return colour.chroma < GREY_CHROMA
-      ? toRgb({ ...colour, chroma: Math.min(colour.chroma, NAVY_TINT), lightness: Math.min(0.96, Math.max(0.5, 0.96 - (colour.lightness - 0.25) * 0.62)) })
+      ? toRgb({ ...colour, chroma: Math.min(colour.chroma, NAVY_TINT), lightness: Math.min(0.96, Math.max(0.68, 0.94 - (colour.lightness - 0.278))) })
       : toRgb({ ...colour, lightness: Math.max(colour.lightness, LIFTED_TEXT) });
   }
   if (role === 'background' && colour.lightness >= SURFACE_LIGHTNESS) {
     return toRgb({ ...colour, ...surfaceTint(colour), lightness: SURFACE + (1 - colour.lightness) * 0.9 });
+  }
+  // An accent edge (a focused field, a chosen tile) lifts like accent text, so focus still shows on dark.
+  if (role === 'line' && colour.chroma >= GREY_CHROMA) {
+    return toRgb({ ...colour, lightness: Math.max(colour.lightness, LIFTED_TEXT) });
   }
   if (role === 'line' && colour.lightness >= LINE_LIGHTNESS) {
     // A pure white edge is a cut out against the card, so it matches the card.
@@ -143,7 +165,20 @@ const darken = (role, { rgb, alpha }) => {
   return undefined;
 };
 
-const roleOf = (property) => (TEXT.test(property) ? 'text' : BACKGROUND.test(property) ? 'background' : EDGE.test(property) ? 'line' : undefined);
+// Edge properties that never hold a colour (corners, widths, styles) have nothing to restate.
+const NO_COLOUR = /radius|collapse|spacing|offset|width$|style$/;
+const roleOf = (property) => {
+  if (NO_COLOUR.test(property)) {
+    return undefined;
+  }
+  if (property === 'box-shadow') {
+    return 'shadow';
+  }
+  if (property === 'scrollbar-color') {
+    return 'scrollbar';
+  }
+  return TEXT.test(property) ? 'text' : BACKGROUND.test(property) ? 'background' : EDGE.test(property) ? 'line' : undefined;
+};
 
 // ---- A small CSS parser: rules, nesting with &, @media and @layer. Enough for these two files. ----
 const parse = (css) => {
@@ -232,10 +267,22 @@ const changes = [];
 const report = [];
 const card = darken('background', { rgb: [255, 255, 255], alpha: 1 });
 
-for (const { selectors, media, property, value } of declarations) {
+// Every colour declaration is written out again under the dark prefix, changed or not. The prefix raises them all by
+// the same amount, so a light override (a transparent loading figure, a strip's missing border) still beats the general
+// rule it beats in light, instead of losing to that rule's dark version.
+for (const { selectors: written, media, property, value } of declarations) {
+  // Selectors the light files already write for dark mode only (the logo's white plate) stay where they are.
+  const selectors = media.some((query) => query.includes('prefers-color-scheme')) ? [] : written.filter((selector) => !selector.includes('data-theme'));
   const isVariable = property.startsWith('--');
-  const role = isVariable ? (selectors.includes(':root') ? VARIABLES[property] : undefined) : roleOf(property);
-  if (!role || selectors.some((selector) => KEEP.test(selector))) {
+  const ownRole = isVariable ? (selectors.includes(':root') ? VARIABLES[property] : undefined) : roleOf(property);
+  const role = ownRole === 'background' && selectors.some((selector) => RAISED.test(selector)) ? 'raised' : ownRole;
+  if (!role || !selectors.length) {
+    continue;
+  }
+  if (selectors.some((selector) => KEEP.test(selector))) {
+    if (!isVariable) {
+      changes.push({ selectors, media, property, value });
+    }
     continue;
   }
   let changed = false;
@@ -245,7 +292,12 @@ for (const { selectors, media, property, value } of declarations) {
       return token;
     }
     const colour = parseColour(token, variables);
-    const dark = colour && darken(role, colour);
+    if (role === 'shadow' && colour && colour.alpha < 1 && toOklch(colour.rgb).lightness < SHADOW_DARKNESS) {
+      changed = true;
+      return `rgba(0, 0, 0, ${Math.min(MAX_SHADOW, colour.alpha * SHADOW_STRENGTH).toFixed(2)})`;
+    }
+    // An opaque shadow is a ring, which is an edge like any other.
+    const dark = colour && darken(role === 'shadow' ? 'line' : role, colour);
     if (!dark) {
       return token;
     }
@@ -260,6 +312,8 @@ for (const { selectors, media, property, value } of declarations) {
       overridden.add(property);
     }
     changes.push({ selectors, media, property, value: next });
+  } else if (!isVariable) {
+    changes.push({ selectors, media, property, value });
   }
 }
 
@@ -267,9 +321,15 @@ for (const { selectors, media, property, value } of declarations) {
 const scope = (prefix, selectors) =>
   selectors.map((selector) => (/^(:root|html)\b/.test(selector) ? selector.replace(/^(:root|html)/, prefix) : `${prefix} ${selector}`)).join(',\n');
 
+// Rules stay in source order, so a later light rule still wins in dark. A run of rules under one media query shares a block.
+const runs = changes.reduce((all, change) => {
+  const media = change.media.join(' and ');
+  const last = all.at(-1);
+  return last && last[0] === media ? [...all.slice(0, -1), [media, [...last[1], change]]] : [...all, [media, [change]]];
+}, []);
+
 const render = (prefix) => {
-  const byMedia = Map.groupBy(changes, ({ media }) => media.join(' and '));
-  return [...byMedia]
+  return runs
     .map(([media, entries]) => {
       const rules = entries.map(({ selectors, property, value }) => `${scope(prefix, selectors)} {\n  ${property}: ${value};\n}`).join('\n');
       return media ? `@media ${media} {\n${rules}\n}` : rules;
@@ -304,6 +364,6 @@ if (process.argv.includes('--check')) {
 } else {
   writeFileSync(OUTPUT, css);
   const weak = report.filter(({ ratio }) => ratio < 4.5);
-  console.log(`Wrote ${OUTPUT}: ${changes.length} colour changes, ${report.length} text colours checked against the dark card.`);
+  console.log(`Wrote ${OUTPUT}: ${changes.length} colour rules, ${report.length} text colours checked against the dark card.`);
   weak.forEach(({ selector, from, to, ratio }) => console.log(`  under 4.5:1  ${ratio.toFixed(2)}  ${selector}  ${from} -> ${to}`));
 }

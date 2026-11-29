@@ -11,16 +11,25 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   /* Where the keyboard is, on fields and search boxes. Lighter in dark mode, where a deep blue would vanish. */
   --focus-ring: 0 0 0 3px rgba(64, 87, 168, 0.2);
+  /* Selected text, a wash of the action blue. Stronger in dark, where a faint one would vanish. */
+  --selection: rgba(64, 87, 168, 0.18);
 }
 
 :root[data-theme='dark'] {
   --focus-ring: 0 0 0 3px rgba(150, 170, 240, 0.35);
+  --selection: rgba(149, 174, 247, 0.32);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --focus-ring: 0 0 0 3px rgba(150, 170, 240, 0.35);
+    --selection: rgba(149, 174, 247, 0.32);
   }
+}
+
+/* Light chosen on a dark device: the browser draws its own parts (date pickers, checkboxes, scrollbars) for light too. */
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 /* ---- Type ---- */
@@ -177,8 +186,9 @@ main > :not(div) > * + .contents > .card:first-child,
     border-color 0.2s,
     box-shadow 0.25s var(--ease-out);
 
+  /* A step darker than the card's edge, mixed from the theme's own colours so dark mode gets a dark edge too. */
   &:hover {
-    border-color: #caccd0;
+    border-color: color-mix(in oklab, var(--color-soft) 30%, var(--color-card));
     box-shadow: 0 8px 20px -14px rgba(31, 36, 51, 0.3);
   }
 
@@ -255,7 +265,7 @@ main > :not(div) > * + .contents > .card:first-child,
 
     &:hover:enabled,
     &:focus-visible {
-      background: var(--color-canvas);
+      background: var(--hover-fill);
     }
 
     &:disabled {
@@ -401,9 +411,11 @@ button[aria-busy='true'] {
 
 /* ---- The small things that make it feel finished ---- */
 ::selection {
-  background: rgba(64, 87, 168, 0.18);
+  background: var(--selection);
 }
 
+/* The page's own scrollbar takes its colours from the root, every other scroller from itself. */
+:root,
 * {
   scrollbar-width: thin;
   scrollbar-color: #c9ccd3 transparent;
@@ -459,10 +471,10 @@ input[type='radio'] {
 .history-row:hover,
 a.visa-alert:hover,
 .document-list > div:hover {
-  background: var(--color-canvas);
+  background: var(--hover-fill);
   box-shadow:
-    -12px 0 0 var(--color-canvas),
-    12px 0 0 var(--color-canvas);
+    -12px 0 0 var(--hover-fill),
+    12px 0 0 var(--hover-fill);
 }
 
 /* Tabs and request rows sit a line below the card's title, not on it. */
@@ -594,7 +606,7 @@ tbody tr {
   transition: background-color 0.12s;
 
   &:hover {
-    background: var(--color-canvas);
+    background: var(--hover-fill);
   }
 }
 

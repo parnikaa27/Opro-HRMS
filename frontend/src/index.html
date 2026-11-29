@@ -7,7 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff">
+  <!-- The phone browser's bar matches the top bar. Theme sets both when someone picks Light or Dark. -->
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f222e" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
   <!-- The first thing on screen, before the app's own styles arrive: the logo's mark, breathing. Angular replaces it. -->
@@ -15,7 +17,7 @@
     .boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; background: #f6f7fa; color: #626467; font: 500 13px system-ui, sans-serif; letter-spacing: 0.4px; }
     .boot img { width: 52px; height: auto; animation: boot-breathe 1.4s ease-in-out infinite; }
     @keyframes boot-breathe { 50% { opacity: 0.45; transform: scale(0.94); } }
-    @media (prefers-color-scheme: dark) { .boot { background: #14161c; color: #a9adb8; } }
+    @media (prefers-color-scheme: dark) { .boot { background: #10131e; color: #a9adb8; } .boot img { padding: 9px; border-radius: 10px; background: #fff; } }
     @media (prefers-reduced-motion: reduce) { .boot img { animation: none; } }
   </style>
 </head>

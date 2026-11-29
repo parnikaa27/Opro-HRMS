@@ -7,6 +7,10 @@
   --muted: #626467;
   --line: #e1e2e5;
   --bg: #f6f7fa;
+  /* A hovered or chosen row or rail item. The page's own colour in light, a step above the card in dark. */
+  --hover-fill: #f6f7fa;
+  /* Where the keyboard is: the action blue, lifted in dark. */
+  --focus: #4057a8;
   --aqua: #4057a8;
   --aqua-dark: #314383;
   --aqua-light: #eef1fa;
@@ -118,12 +122,12 @@
 .sidebar-bottom > button:hover,
 .sidebar-bottom > a:hover {
   color: var(--ink);
-  background: var(--bg);
+  background: var(--hover-fill);
 }
 .sidebar nav button.active,
 .sidebar nav a.active {
   color: var(--ink);
-  background: var(--bg);
+  background: var(--hover-fill);
   font-weight: 650;
 }
 .sidebar nav a.active app-icon {
@@ -505,7 +509,7 @@ main {
 }
 .timeline-line i:last-child {
   left: 51%;
-  background: #dcdde0;
+  background: color-mix(in oklab, var(--muted) 25%, var(--color-card));
   border-color: #f2f3f6;
 }
 .work-metric {

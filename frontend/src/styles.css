@@ -47,7 +47,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--aqua-mark);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -306,8 +306,8 @@ body {
   display: flex;
   flex-direction: column;
 
-  a,
-  button {
+  > a,
+  > button {
     border: 0;
     background: none;
     padding: 10px 6px;
@@ -554,7 +554,7 @@ dialog.modal {
   cursor: pointer;
 
   &:has(:focus-visible) {
-    outline: 2px solid var(--aqua-mark);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 }
@@ -1252,7 +1252,7 @@ a.stat-card {
 }
 
 .manager-stats > a.stat-card:hover {
-  background: var(--color-canvas);
+  background: var(--hover-fill);
 }
 
 a.stat-card:focus-visible {
@@ -1338,7 +1338,7 @@ a.stat-card:focus-visible {
   }
 
   label:has(:focus-visible) {
-    outline: 2px solid var(--aqua);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 }
@@ -1364,7 +1364,7 @@ a.stat-card:focus-visible {
   font-size: 12px;
 
   &:has(:focus-visible) {
-    outline: 2px solid var(--aqua);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 }

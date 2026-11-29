@@ -210,6 +210,33 @@ for (const { role, id, routes } of ROLES) {
   });
 }
 
+// Dark mode is generated from the light styles, so a light rule that hides a loading figure has to win in dark too.
+test('a figure still loading paints no zero in dark mode either', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await signInAs(page, 'OPR-0018');
+  let open: () => void = () => undefined;
+  const gate = new Promise<void>((resolve) => (open = resolve));
+  await page.route('**/api/**', async (route) => {
+    if (!/\/api\/(me|session)/.test(route.request().url())) {
+      await gate;
+    }
+    await route.continue().catch(() => undefined);
+  });
+
+  await page.goto('/');
+  await expect(page.getByTestId('boot-splash')).toHaveCount(0);
+  const loading = await page.evaluate(() =>
+    [...document.querySelectorAll('main .is-loading :is(strong, small, p)')]
+      .filter((text) => text.getClientRects().length > 0)
+      .map((text) => getComputedStyle(text).color),
+  );
+
+  expect(loading.length).toBeGreaterThan(0);
+  expect(loading.filter((colour) => colour !== 'rgba(0, 0, 0, 0)')).toEqual([]);
+  open();
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+});
+
 for (const { role, id, routes } of ROLES) {
   test(`when the server fails, every page ${role} opens says so, with no "nothing here" and no zeros`, async ({ page }) => {
     test.slow();
