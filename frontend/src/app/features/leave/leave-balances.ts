@@ -83,7 +83,7 @@ export class LeaveBalances {
       return 'This leave year';
     }
     const { start, end } = leaveYearOf(joinedOn, maldivesToday());
-    return `${formatCompactDate(start)} to ${formatCompactDate(end)}`;
+    return `${formatCompactDate(start).replaceAll(' ', '\u00a0')} to ${formatCompactDate(end).replaceAll(' ', '\u00a0')}`;
   });
   protected readonly nameOf = (code: string) => this.types().find((type) => type.code === code)?.name ?? code;
   protected readonly left = (balance: LeaveBalance) => balance.entitled - balance.taken - balance.pending;

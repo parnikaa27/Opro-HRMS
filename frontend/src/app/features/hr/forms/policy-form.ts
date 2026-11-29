@@ -39,6 +39,9 @@ const FAILED = "That didn't save. Try again in a moment.";
             <option value="no">Not allowed</option>
           </select>
         </label>
+      </div>
+      <app-field-error id="policy-days-error" [errors]="policyForm.days().errors()" [isTouched]="policyForm.days().touched()" />
+      <div class="form-row">
         <label>
           Given to
           <select [formField]="policyForm.givenTo" data-testid="policy-given">
@@ -46,24 +49,6 @@ const FAILED = "That didn't save. Try again in a moment.";
             <option value="individual">People HR picks</option>
           </select>
         </label>
-      </div>
-      <app-field-error id="policy-days-error" [errors]="policyForm.days().errors()" [isTouched]="policyForm.days().touched()" />
-      @if (!isUnlimited()) {
-        <div class="form-row">
-          <label>
-            At year end
-            <select [formField]="policyForm.yearEnd" data-testid="policy-year-end">
-              <option value="lapse">Unused days lapse</option>
-              <option value="carry">Unused days carry forward</option>
-            </select>
-          </label>
-          @if (draft().yearEnd === 'carry') {
-            <label>Carry up to (days) <input type="number" step="0.5" [formField]="policyForm.cap" data-testid="policy-cap" aria-describedby="policy-cap-error" /></label>
-          }
-        </div>
-        <app-field-error id="policy-cap-error" [errors]="policyForm.cap().errors()" [isTouched]="policyForm.cap().touched()" />
-      }
-      <div class="form-row">
         <label>
           Approved by
           <select [formField]="policyForm.approval" data-testid="policy-approval">
@@ -71,9 +56,24 @@ const FAILED = "That didn't save. Try again in a moment.";
             <option value="hr">The HOD, then HR</option>
           </select>
         </label>
+      </div>
+      <div class="form-row">
+        @if (!isUnlimited()) {
+          <label>
+            At year end
+            <select [formField]="policyForm.yearEnd" data-testid="policy-year-end">
+              <option value="lapse">Unused days lapse</option>
+              <option value="carry">Unused days carry forward</option>
+            </select>
+          </label>
+        }
         <label>Asked for (days ahead) <input type="number" step="1" [formField]="policyForm.notice" data-testid="policy-notice" aria-describedby="policy-notice-error policy-notice-note" /></label>
       </div>
       <app-field-error id="policy-notice-error" [errors]="policyForm.notice().errors()" [isTouched]="policyForm.notice().touched()" />
+      @if (!isUnlimited() && draft().yearEnd === 'carry') {
+        <label>Carry up to (days) <input type="number" step="0.5" [formField]="policyForm.cap" data-testid="policy-cap" aria-describedby="policy-cap-error" /></label>
+        <app-field-error id="policy-cap-error" [errors]="policyForm.cap().errors()" [isTouched]="policyForm.cap().touched()" />
+      }
       <p class="card-note" id="policy-notice-note">0 means it can be asked for any time, like sick leave. The paper form asks a month ahead for annual leave.</p>
       @if (failure()) {
         <p role="alert" data-testid="policy-error">{{ failure() }}</p>

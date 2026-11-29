@@ -216,7 +216,7 @@ describe('HR documents', () => {
       });
       const root = fixture.nativeElement as HTMLElement;
 
-      expect(texts(root, 'to-collect')).toEqual(['AR Arjun Reddy Employment contract (missing), Passport copy (expired) 2']);
+      expect(texts(root, 'to-collect')).toEqual(['AR Arjun Reddy Missing: Employment contract · Expired: Passport copy 2 documents']);
       expect(root.querySelector('[data-testid=to-collect]')?.getAttribute('href')).toBe('/hr/people/OPR-0018');
     });
 

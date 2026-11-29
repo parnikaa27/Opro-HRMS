@@ -4,7 +4,6 @@ import { addDays, formatClock, formatHours, formatShortDate, formatWeekday, minu
 import { AttendanceRow, EMPTY_CELL } from './attendance-table';
 
 const EMPTY = EMPTY_CELL;
-const WEEKDAY_LETTERS = 3;
 
 const dayName = (date: string, today: string) =>
   date === today ? 'Today' : date === addDays(today, -1) ? 'Yesterday' : formatWeekday(date);
@@ -35,7 +34,7 @@ export const toAttendanceRow = (day: AttendanceDay, today: string, now = new Dat
   return {
     date: day.date,
     day: dayName(day.date, today),
-    dateLabel: day.date === today || day.date === addDays(today, -1) ? `${formatShortDate(day.date)}, ${formatWeekday(day.date).slice(0, WEEKDAY_LETTERS)}` : formatShortDate(day.date),
+    dateLabel: formatShortDate(day.date),
     punchIn: first ? formatClock(first.at) : EMPTY,
     punchOut: last?.direction === 'out' ? formatClock(last.at) : isWorkingNow ? 'Not yet' : EMPTY,
     hours: day.punches.length === 0 || (day.status === 'incomplete' && !isWorkingNow) ? EMPTY : formatHours(day.date === today && !isDeclined ? minutesWorkedSoFar(day.punches, now) : day.workedMinutes),

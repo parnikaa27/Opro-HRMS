@@ -30,13 +30,6 @@ const FAILED = "That didn't save. Try again in a moment.";
           </select>
         </label>
         <label>
-          Expires
-          <select [formField]="typeForm.expires" data-testid="doc-type-expires">
-            <option value="no">No</option>
-            <option value="yes">Yes, ask for the date</option>
-          </select>
-        </label>
-        <label>
           Needed from
           <select [formField]="typeForm.neededFrom" data-testid="doc-type-who">
             <option value="everyone">Everyone</option>
@@ -45,8 +38,19 @@ const FAILED = "That didn't save. Try again in a moment.";
           </select>
         </label>
       </div>
+      <div class="form-row">
+        <label>
+          Expires
+          <select [formField]="typeForm.expires" data-testid="doc-type-expires">
+            <option value="no">No</option>
+            <option value="yes">Yes, ask for the date</option>
+          </select>
+        </label>
+        @if (draft().expires === 'yes') {
+          <label>Remind (days before) <input type="number" step="1" [formField]="typeForm.remindDays" data-testid="doc-type-remind" aria-describedby="doc-type-remind-error doc-type-remind-note" /></label>
+        }
+      </div>
       @if (draft().expires === 'yes') {
-        <label>Remind this many days before it expires <input type="number" step="1" [formField]="typeForm.remindDays" data-testid="doc-type-remind" aria-describedby="doc-type-remind-error doc-type-remind-note" /></label>
         <app-field-error id="doc-type-remind-error" [errors]="typeForm.remindDays().errors()" [isTouched]="typeForm.remindDays().touched()" />
         <p class="card-note" id="doc-type-remind-note">The person and HR hear then. Super admins hear too in the last 7 days, and everyone on the day.</p>
       }

@@ -38,7 +38,7 @@ import { HrApi } from './hr-api';
                 <div class="row-actions">
                   Posted {{ formatShortDate(note.publishedOn) }}
                   <button type="button" class="text-link" (click)="editing.set({ item: note })" data-testid="edit-announcement">Edit</button>
-                  <app-confirm-button label="Delete" question="Take this down for everyone?" yes="Yes, take it down" (confirmed)="remove(note.id)" />
+                  <app-confirm-button label="Take down" question="Take this down for everyone?" yes="Yes, take it down" (confirmed)="remove(note.id)" />
                 </div>
                 @if (rows.failedId() === note.id) {
                   <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>

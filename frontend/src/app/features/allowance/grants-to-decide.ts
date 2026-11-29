@@ -6,6 +6,7 @@ import { Dialog } from '../../shared/ui/dialog';
 import { Icon } from '../../shared/ui/icon';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { valueOr } from '../../shared/utils/resource';
+import { firstName } from '../../shared/utils/text';
 import { DecisionState } from '../team/decision-state';
 import { DeclineForm } from '../team/decline-form';
 import { AllowanceApi, money } from './allowance-api';
@@ -39,14 +40,14 @@ import { AllowanceApi, money } from './allowance-api';
             }
           </div>
         } @empty {
-          <p class="attendance-off">No one-off allowances waiting.</p>
+          <p class="attendance-off">No one-off grants waiting.</p>
         }
       }
     </section>
 
     <app-dialog heading="Decline allowance" [isOpen]="declining() !== undefined" (isOpenChange)="$event || declining.set(undefined)">
       @if (declining(); as grant) {
-        <app-decline-form [name]="grant.grantedByName ?? ''" placeholder="The ferry company is paying for the taxis." (declined)="decline(grant, $event)" (cancelled)="declining.set(undefined)" />
+        <app-decline-form [name]="grant.grantedByName ?? ''" [heading]="declineHeading(grant)" placeholder="The ferry company is paying for the taxis." (declined)="decline(grant, $event)" (cancelled)="declining.set(undefined)" />
       }
     </app-dialog>
   `,
@@ -60,6 +61,9 @@ export class GrantsToDecide {
   protected readonly decisions = new DecisionState();
   protected readonly declining = signal<AllowanceGrant | undefined>(undefined);
   protected readonly money = money;
+  // "Decline Vikram’s grant for Rohit?"
+  protected readonly declineHeading = ({ grantedByName, employeeName }: AllowanceGrant) =>
+    `Decline ${grantedByName ? `${firstName(grantedByName)}’s` : 'this'} grant${employeeName ? ` for ${firstName(employeeName)}` : ''}?`;
 
   protected approve({ id }: AllowanceGrant) {
     return this.decisions.run(id, () => this.api.decide(id, { decision: 'approved' }), () => this.waiting.reload());

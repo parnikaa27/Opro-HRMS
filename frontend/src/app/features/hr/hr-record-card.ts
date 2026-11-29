@@ -77,7 +77,7 @@ type Editing = 'insurance' | 'education' | 'experience' | undefined;
 
         @for (entry of details.education; track entry.id) {
           <div class="history-row" data-testid="record-education">
-            <div class="leave-type-icon"><app-icon name="file" [size]="18" /></div>
+            <div class="leave-type-icon"><app-icon name="graduationCap" [size]="18" /></div>
             <div>
               <strong>{{ entry.qualification }}</strong>
               <span>{{ entry.institution }}, {{ entry.completedYear }}</span>

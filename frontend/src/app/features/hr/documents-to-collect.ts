@@ -4,6 +4,7 @@ import { DocumentEntry } from '../../models/company';
 import { Avatar } from '../../shared/ui/avatar';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { valueOr } from '../../shared/utils/resource';
+import { inSentence, plural } from '../../shared/utils/text';
 import { documentStatus } from '../documents/document-status';
 import { HrApi } from './hr-api';
 
@@ -35,7 +36,7 @@ const PREVIEW = 6;
               <strong>{{ person.employeeName }}</strong>
               <span>{{ describe(person.documents) }}</span>
             </div>
-            <b>{{ person.documents.length }}</b>
+            <b>{{ plural(person.documents.length, 'document') }}</b>
           </a>
         } @empty {
           <p class="attendance-off">Everyone has handed in everything on the list.</p>
@@ -57,7 +58,15 @@ export class DocumentsToCollect {
   protected readonly preview = PREVIEW;
   protected readonly isShowingAll = signal(false);
   protected readonly shown = computed(() => (this.isShowingAll() ? this.list() : this.list().slice(0, PREVIEW)));
-  // "National ID (missing), visa copy (expired)"
-  protected readonly describe = (documents: readonly DocumentEntry[]) =>
-    documents.map((document) => `${document.name} (${documentStatus(document).label.toLowerCase()})`).join(', ');
+  protected readonly plural = plural;
+  // "Missing: National ID, educational certificates · Expired: visa copy"
+  protected readonly describe = (documents: readonly DocumentEntry[]) => {
+    const groups = documents.reduce<Record<string, string[]>>((all, document) => {
+      const label = documentStatus(document).label;
+      return { ...all, [label]: [...(all[label] ?? []), document.name] };
+    }, {});
+    return Object.entries(groups)
+      .map(([label, names]) => `${label}: ${names.map((name, index) => (index ? inSentence(name) : name)).join(', ')}`)
+      .join(' · ');
+  };
 }

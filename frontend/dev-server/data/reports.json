@@ -142,7 +142,7 @@
   },
   "mix-employmentType": {
     "title": "Workforce by employment type",
-    "fileName": "workforce-by-employmentType-2026-11-21",
+    "fileName": "workforce-by-employment-type-2026-11-21",
     "columns": ["Employment type", "People", "Share"],
     "rows": [
       ["Permanent", 8, "89%"],

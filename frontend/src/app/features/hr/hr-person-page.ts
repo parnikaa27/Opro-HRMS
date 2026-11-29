@@ -35,6 +35,8 @@ import { HrOnboardingCard } from '../onboarding/hr-onboarding-card';
 
 type Action = 'adjust' | 'visa' | 'leaving' | 'days';
 
+const DIALOG_NAMES: Record<Action, string> = { days: 'Leave days', adjust: 'Adjust balance', visa: 'Update papers', leaving: 'Mark as leaving' };
+
 const RECENT_DAYS = 90;
 const SUCCESS: Record<Action, { heading: string; body: string }> = {
   adjust: { heading: 'Balance adjusted', body: 'The change and your reason are in their log below.' },
@@ -136,7 +138,7 @@ const LOG_DAYS = 7;
           }
         </app-dialog>
 
-        <app-dialog heading="HR action" [isOpen]="action() !== undefined" (isOpenChange)="$event || close()">
+        <app-dialog [heading]="dialogName()" [isOpen]="action() !== undefined" (isOpenChange)="$event || close()">
           @if (done(); as finished) {
             <app-success-state [heading]="success[finished].heading" [body]="success[finished].body" (done)="close()" />
           } @else {
@@ -177,6 +179,7 @@ export class HrPersonPage {
   private readonly everyone = this.hr.employees();
 
   protected readonly action = signal<Action | undefined>(undefined);
+  protected readonly dialogName = computed(() => DIALOG_NAMES[this.action() ?? 'days']);
   protected readonly done = signal<Action | undefined>(undefined);
   protected readonly isChangingPhoto = signal(false);
   protected readonly cancelFailed = signal(false);

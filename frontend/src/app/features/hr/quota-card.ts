@@ -40,7 +40,7 @@ type Editing = Quota | 'new' | undefined;
                 <tr data-testid="quota-row">
                   <td><strong>{{ quota.jobCategory }}</strong></td>
                   <td data-label="Slots used">{{ quota.used }} of {{ quota.slots }} <app-status-pill [tone]="usage(quota).tone">{{ usage(quota).label }}</app-status-pill></td>
-                  <td data-label="Approval">{{ quota.approvalNumber }}</td>
+                  <td data-label="Approval" class="whitespace-nowrap">{{ quota.approvalNumber }}</td>
                   <td data-label="Expires">{{ formatCompactDate(quota.expiresOn) }} <app-status-pill [tone]="expiry(quota).tone">{{ expiry(quota).label }}</app-status-pill></td>
                   <td class="row-actions">
                     <button type="button" class="text-link" (click)="editing.set(quota)" data-testid="edit-quota">Edit</button>

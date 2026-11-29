@@ -26,23 +26,25 @@ const LAST_FOUR = /^[A-Za-z0-9]{4}$/;
       </div>
       <app-field-error id="visa-expiry-error" [errors]="visaForm.visaExpiry().errors()" [isTouched]="visaForm.visaExpiry().touched()" />
       <div class="form-row">
-        <label>Passport, last 4 characters <input [formField]="visaForm.passportLast4" data-testid="visa-passport" aria-describedby="visa-passport-error" /></label>
+        <label>Passport, last 4 characters <input [formField]="visaForm.passportLast4" data-testid="visa-passport" aria-describedby="visa-passport-error visa-passport-note" /></label>
         <label>Passport expires <input type="date" [formField]="visaForm.passportExpiry" data-testid="visa-passport-expiry" /></label>
       </div>
       <app-field-error id="visa-passport-error" [errors]="visaForm.passportLast4().errors()" [isTouched]="visaForm.passportLast4().touched()" />
-      <p class="modal-intro">Only the last 4 passport characters are stored. Keep the full copy in the employee's file.</p>
+      <p class="modal-intro" id="visa-passport-note">Only the last 4 passport characters are stored. Keep the full copy in the employee's file.</p>
       <div class="form-row">
         <label>Employment approval number <input [formField]="visaForm.employmentApprovalNumber" data-testid="visa-approval" aria-describedby="visa-approval-error" /></label>
         <label>Approval expires <input type="date" [formField]="visaForm.employmentApprovalExpiry" data-testid="visa-approval-expiry" /></label>
       </div>
       <app-field-error id="visa-approval-error" [errors]="visaForm.employmentApprovalNumber().errors()" [isTouched]="visaForm.employmentApprovalNumber().touched()" />
-      <label>Work permit medical due <input type="date" [formField]="visaForm.medicalDueOn" data-testid="visa-medical" /></label>
+      <div class="form-row">
+        <label>Work permit medical due <input type="date" [formField]="visaForm.medicalDueOn" data-testid="visa-medical" /></label>
+      </div>
       @if (failed()) {
         <p role="alert">That didn't save. Try again in a moment.</p>
       }
       <div class="modal-actions">
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="primary-button" [disabled]="visaForm().submitting()" [attr.aria-busy]="visaForm().submitting()" data-testid="visa-submit">Save</button>
+        <button type="submit" class="primary-button" [disabled]="visaForm().submitting()" [attr.aria-busy]="visaForm().submitting()" data-testid="visa-submit">Save papers</button>
       </div>
     </form>
   `,

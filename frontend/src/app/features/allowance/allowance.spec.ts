@@ -188,7 +188,7 @@ describe('allowances', () => {
     it('says when nothing is waiting', async () => {
       const root = await render([]);
 
-      expect(text(root)).toContain('No one-off allowances waiting.');
+      expect(text(root)).toContain('No one-off grants waiting.');
     });
   });
 

@@ -47,7 +47,7 @@ test('team attendance and the calendar show the whole team', async ({ page }) =>
   await expect(page.getByTestId('team-attendance-row')).toHaveCount(6);
 
   await page.getByTestId('nav-calendar').click();
-  await expect(page.getByRole('heading', { name: 'Holidays & events' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Team calendar' })).toBeVisible();
   await page.getByTestId('previous-month').click();
   await expect(page.getByTestId('calendar-day').filter({ hasText: 'Karan Mehta' }).first()).toBeVisible();
 });

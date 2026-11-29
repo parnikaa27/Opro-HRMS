@@ -10,6 +10,7 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { ModalHeading } from '../../shared/ui/modal-heading';
 import { formatFullDate, maldivesToday } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
+import { firstName } from '../../shared/utils/text';
 import { DecisionState } from '../team/decision-state';
 import { DeclineForm } from '../team/decline-form';
 import { ExitApi } from './exit-api';
@@ -50,7 +51,7 @@ import { ExitApi } from './exit-api';
 
     <app-dialog heading="Approve resignation" [isOpen]="approving() !== undefined" (isOpenChange)="$event || approving.set(undefined)">
       @if (approving(); as resignation) {
-        <app-modal-heading [heading]="'Accept ' + resignation.employeeName + '’s resignation?'" intro="They hear their exit date and what to hand back. The HOD hears the date too." />
+        <app-modal-heading [heading]="approveHeading(resignation)" intro="They hear their exit date and what to hand back. The HOD hears the date too." />
         <form novalidate (submit)="approve($event, resignation)">
           <label>Exit date <input type="date" [min]="today" [formField]="exitForm.exitOn" data-testid="exit-date-input" aria-describedby="exit-date-error" /></label>
           <app-field-error id="exit-date-error" [errors]="exitForm.exitOn().errors()" [isTouched]="exitForm.exitOn().touched()" />
@@ -78,6 +79,7 @@ export class ResignationsToDecide {
   protected readonly decisions = new DecisionState();
   protected readonly approving = signal<Resignation | undefined>(undefined);
   protected readonly declining = signal<Resignation | undefined>(undefined);
+  protected readonly approveHeading = ({ employeeName }: Resignation) => `Approve ${employeeName ? `${firstName(employeeName)}’s` : 'this'} resignation?`;
   protected readonly today = maldivesToday();
   protected readonly formatFullDate = formatFullDate;
   protected readonly draft = signal({ exitOn: '' });

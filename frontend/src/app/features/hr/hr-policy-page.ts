@@ -26,7 +26,7 @@ type Editing = LeaveType | 'new' | undefined;
       <div class="page-title">
         <div>
           <h1>Policies</h1>
-          <p>Leave each person gets a year, who approves what, the hours everyone works, the documents Opro keeps, and the rates for flight allowances. To change one person's leave, go to their page.</p>
+          <p>The rules HR sets for everyone at Opro. To change one person's leave, go to their page.</p>
         </div>
       </div>
       @if (types.error()) {
@@ -55,7 +55,7 @@ type Editing = LeaveType | 'new' | undefined;
                     <td data-label="Half days">{{ type.allowsHalfDay ? 'Allowed' : 'Full days only' }}</td>
                     <td data-label="Given to">{{ type.code === compOff ? 'Earned by working days off' : type.isForEveryone ? 'Everyone' : 'People HR picks' }}</td>
                     <td data-label="At year end">{{ type.code === compOff ? 'Taken within 14 days of the day worked' : type.isUnlimited ? 'Nothing to carry' : type.carriesForward ? 'Carries up to ' + plural(type.carryForwardCap ?? 0, 'day') : 'Lapses' }}</td>
-                    <td data-label="Approved by">{{ type.code === compOff ? 'Set under Approvals' : type.needsHrApproval ? 'HOD, then HR' : 'HOD' }}</td>
+                    <td data-label="Approved by">{{ type.code === compOff ? 'Set in HR after the HOD' : type.needsHrApproval ? 'HOD, then HR' : 'HOD' }}</td>
                     <td class="row-actions">
                       @if (type.code !== compOff) {
                         <button type="button" class="text-link" (click)="editing.set(type)" data-testid="edit-policy">Edit</button>

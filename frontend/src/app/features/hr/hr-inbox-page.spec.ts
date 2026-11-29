@@ -44,7 +44,7 @@ describe('HrInboxPage', () => {
     ]);
 
     click(root, 'tab-declined');
-    expect(texts(root, 'change-row')).toEqual(['AR Arjun Reddy Phone number · Submitted 3 days ago Your note Need the new passport first Declined, 5 Nov']);
+    expect(texts(root, 'change-row')).toEqual(['AR Arjun Reddy Phone number · Submitted 3 days ago Reason given Need the new passport first Declined, 5 Nov']);
     click(root, 'tab-done');
     expect(text(root)).toContain('Nothing marked done yet.');
   });

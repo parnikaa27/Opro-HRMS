@@ -25,7 +25,7 @@ const PLAN_TONE: Record<keyof typeof PLAN_STATUS, Tone> = { draft: 'neutral', su
       <div class="page-title">
         <div>
           <h1>Performance</h1>
-          <p>People write a plan in five parts, their HOD approves it and then you. HODs appraise their own people; recommendations for promotions and increments land here for you to act on.</p>
+          <p>People write a plan, their HOD approves it, then you. HODs appraise their own people, and their promotion and increment recommendations show in the table.</p>
         </div>
       </div>
       @if (overview.error()) {
@@ -35,13 +35,15 @@ const PLAN_TONE: Record<keyof typeof PLAN_STATUS, Tone> = { draft: 'neutral', su
       } @else {
         <section class="card card-pad" data-testid="cycle-card">
           <div class="card-heading">
-            <div><h2>{{ cycle()?.name ?? 'No appraisal cycle yet' }}</h2></div>
+            <div><h2>{{ cycle()?.name ?? 'Open an appraisal cycle' }}</h2></div>
             @if (cycle() && !cycle()?.closedOn) {
               <app-confirm-button label="Close cycle" [question]="'Close ' + cycle()?.name + '? Appraisals not done stay undone.'" yes="Yes, close it" testId="close-cycle" (confirmed)="close()" />
             }
           </div>
           @if (cycle(); as current) {
-            <p class="card-text" data-testid="cycle-progress">{{ done() }} of {{ rows().length }} appraised. {{ current.closedOn ? 'Closed on ' + formatFullDate(current.closedOn) : 'Due ' + formatFullDate(current.dueOn) }}.</p>
+            <p class="card-text" data-testid="cycle-progress">{{ done() }} of {{ rows().length }} appraised. {{ current.closedOn ? 'Closed on ' + formatFullDate(current.closedOn) + '. Open the next one when you’re ready.' : 'Due ' + formatFullDate(current.dueOn) + '.' }}</p>
+          } @else {
+            <p class="card-text">Opening one asks everyone with an HOD for their plan, and every HOD to approve and appraise it.</p>
           }
           @if (!cycle() || cycle()?.closedOn) {
             <app-cycle-form (opened)="overview.reload()" />
@@ -70,7 +72,7 @@ const PLAN_TONE: Record<keyof typeof PLAN_STATUS, Tone> = { draft: 'neutral', su
             <div class="card-heading"><div><h2>Where each plan stands</h2></div></div>
             <div class="table-wrap">
               <table class="stacks">
-                <thead><tr><th scope="col">NAME</th><th scope="col">HOD</th><th scope="col">PLAN</th><th scope="col">RATING</th><th scope="col">RECOMMENDS</th><th scope="col">ACCEPTED</th></tr></thead>
+                <thead><tr><th scope="col">NAME</th><th scope="col">HOD</th><th scope="col">PLAN</th><th scope="col">RATING</th><th scope="col">HOD RECOMMENDS</th><th scope="col">ACCEPTED</th></tr></thead>
                 <tbody>
                   @for (row of rows(); track row.employeeId) {
                     <tr data-testid="hr-appraisal-row">
@@ -78,7 +80,7 @@ const PLAN_TONE: Record<keyof typeof PLAN_STATUS, Tone> = { draft: 'neutral', su
                       <td data-label="HOD">{{ row.managerName }}</td>
                       <td data-label="Plan"><app-status-pill [tone]="planTone[row.form?.status ?? 'draft']">{{ planStatus[row.form?.status ?? 'draft'] }}</app-status-pill></td>
                       <td data-label="Rating">{{ row.appraisal ? row.appraisal.rating + ', ' + ratings[row.appraisal.rating] : 'Not yet' }}</td>
-                      <td data-label="Recommends">{{ recommends(row.appraisal) }}</td>
+                      <td data-label="HOD recommends">{{ recommends(row.appraisal) }}</td>
                       <td data-label="Accepted">{{ acceptedOn(row.appraisal) }}</td>
                     </tr>
                   }

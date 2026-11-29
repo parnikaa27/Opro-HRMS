@@ -23,6 +23,7 @@ interface Row {
   employeeId: string;
   employeeName: string;
   what: string;
+  label: string;
   detail: string;
   certificate?: 'missing' | 'attached';
   hod: string;
@@ -58,7 +59,7 @@ interface Row {
                 <span class="certificate-note missing" data-testid="certificate-missing">Medical certificate missing</span>
               }
             </div>
-            <div><small>Details</small><strong>{{ row.detail }}</strong></div>
+            <div><small>{{ row.label }}</small><strong>{{ row.detail }}</strong></div>
             <div class="request-actions labeled">
               <button type="button" class="decline" [disabled]="decisions.isBusy(row.id)" (click)="declining.set(row)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
               <button type="button" class="approve" [disabled]="decisions.isBusy(row.id)" [attr.aria-busy]="decisions.isBusy(row.id)" (click)="approve(row)" data-testid="approve"><app-icon name="check" [size]="16" /> Approve</button>
@@ -108,8 +109,11 @@ interface Waiting {
   hodApprovedByName?: string;
 }
 
+// What the detail cell is, by kind.
+const LABELS: Record<ApprovalKind, string> = { leave: 'Dates', corrections: 'Punch', 'home-days': 'Day', 'comp-offs': 'Day worked', overtime: 'Overtime' };
+
 const row = (kind: ApprovalKind, { id, employeeId, employeeName, hodApprovedByName }: Waiting, what: string, detail: string, sortsBy: string): Row => ({
-  kind, id, employeeId, employeeName: employeeName ?? '', what, detail, hod: hodApprovedByName ?? 'their HOD', sortsBy,
+  kind, id, employeeId, employeeName: employeeName ?? '', what, label: LABELS[kind], detail, hod: hodApprovedByName ?? 'their HOD', sortsBy,
 });
 
 // One list across the five kinds, oldest first, with what each one is in plain words.

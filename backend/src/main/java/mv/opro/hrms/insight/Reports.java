@@ -107,7 +107,7 @@ class Reports {
     }
 
     private static ReportTable mix(List<Person> active, MixBy by, LocalDate today) {
-        return new ReportTable("Workforce by " + by.label.toLowerCase(), "workforce-by-" + by.value + "-" + today, List.of(by.label, "People", "Share"),
+        return new ReportTable("Workforce by " + by.label.toLowerCase(), "workforce-by-" + by.label.toLowerCase().replace(' ', '-') + "-" + today, List.of(by.label, "People", "Share"),
                 Facts.shares(active.stream().map(Person::employee).toList(), employee -> by.labelOf(employee, today)).stream()
                         .map(share -> row(share.label(), share.count(), share.percent() + "%")).toList());
     }

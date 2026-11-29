@@ -30,8 +30,8 @@ describe('HrAnnouncementsPage', () => {
     const root = await render();
 
     expect(texts(root, 'announcement-row')).toEqual([
-      'New fingerprint readers Register this month. Posted 12 Nov Edit Delete',
-      'Visa renewals need 60 days Send documents early. Posted 28 Oct Edit Delete',
+      'New fingerprint readers Register this month. Posted 12 Nov Edit Take down',
+      'Visa renewals need 60 days Send documents early. Posted 28 Oct Edit Take down',
     ]);
   });
 

@@ -29,8 +29,8 @@ const toMinutes = (time: string) => {
       </div>
       <app-field-error id="schedule-end-error" [errors]="scheduleForm.shiftEnd().errors()" [isTouched]="scheduleForm.shiftEnd().touched()" />
       <div class="form-row">
-        <label>Grace before late, minutes <input type="number" [formField]="scheduleForm.graceMinutes" data-testid="schedule-grace" aria-describedby="schedule-grace-error" /></label>
-        <label>Half day under, hours <input type="number" step="0.5" [formField]="scheduleForm.halfDayHours" data-testid="schedule-half" aria-describedby="schedule-half-error" /></label>
+        <label>Late after (minutes) <input type="number" [formField]="scheduleForm.graceMinutes" data-testid="schedule-grace" aria-describedby="schedule-grace-error" /></label>
+        <label>Half day under (hours) <input type="number" step="0.5" [formField]="scheduleForm.halfDayHours" data-testid="schedule-half" aria-describedby="schedule-half-error" /></label>
       </div>
       <app-field-error id="schedule-grace-error" [errors]="scheduleForm.graceMinutes().errors()" [isTouched]="scheduleForm.graceMinutes().touched()" />
       <app-field-error id="schedule-half-error" [errors]="scheduleForm.halfDayHours().errors()" [isTouched]="scheduleForm.halfDayHours().touched()" />

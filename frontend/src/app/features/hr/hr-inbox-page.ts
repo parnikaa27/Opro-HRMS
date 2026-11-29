@@ -34,7 +34,7 @@ const TABS: { value: Status; label: string; empty: string }[] = [
       <div class="page-title">
         <div>
           <h1>Inbox</h1>
-          <p>Detail changes people send HR from their profile, requests their HOD approved that HR approves too, and the documents and bank details they send for you to check.</p>
+          <p>Everything waiting for HR, oldest first.</p>
         </div>
       </div>
 
@@ -63,7 +63,7 @@ const TABS: { value: Status; label: string; empty: string }[] = [
                 <a [routerLink]="['/hr/people', request.employeeId]" class="person-cell"><strong>{{ request.employeeName }}</strong></a>
                 <span>{{ request.field }} · {{ submittedAgo(request.raisedOn) }}</span>
               </div>
-              <div><small>{{ request.decisionNote ? 'Your note' : 'What to change' }}</small><strong>{{ request.decisionNote ?? request.details }}</strong></div>
+              <div><small>{{ request.decisionNote ? 'Reason given' : 'What to change' }}</small><strong>{{ request.decisionNote ?? request.details }}</strong></div>
               @if (request.status === 'open') {
                 <div class="request-actions labeled">
                   <button type="button" class="decline" [disabled]="decisions.isBusy(request.id)" (click)="declining.set(request)" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>

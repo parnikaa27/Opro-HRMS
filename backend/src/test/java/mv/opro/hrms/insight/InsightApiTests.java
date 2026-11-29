@@ -65,6 +65,7 @@ class InsightApiTests {
         assertThat(JsonPath.<List<String>>read(papers, "$.rows[?(@[0] == 'Arjun Reddy')][1]")).containsExactly("2026-12-20");
 
         assertThat(JsonPath.<String>read(hr.get("/api/insights/reports/mix?by=gender").body(), "$.title")).isEqualTo("Workforce by gender");
+        assertThat(JsonPath.<String>read(hr.get("/api/insights/reports/mix?by=employmentType").body(), "$.fileName")).isEqualTo("workforce-by-employment-type-2026-11-12");
         assertThat(JsonPath.<List<Object>>read(hr.get("/api/insights/reports/attendance?month=2026-11").body(), "$.rows")).hasSize(9);
         String leave = hr.get("/api/insights/reports/leave?year=2026").body();
         assertThat(JsonPath.<String>read(leave, "$.columns[1]")).isEqualTo("Leave type");

@@ -136,7 +136,9 @@ const below = (people: readonly Employee[], id: string): string[] =>
       </div>
       <app-field-error id="employee-contactName-error" [errors]="employeeForm.contactName().errors()" [isTouched]="employeeForm.contactName().touched()" />
       <app-field-error id="employee-contactRelation-error" [errors]="employeeForm.contactRelation().errors()" [isTouched]="employeeForm.contactRelation().touched()" />
-      <label>Phone <input type="tel" [formField]="employeeForm.contactPhone" data-testid="employee-contact-phone" aria-describedby="employee-contactPhone-error" /></label>
+      <div class="form-row">
+        <label>Phone <input type="tel" [formField]="employeeForm.contactPhone" data-testid="employee-contact-phone" aria-describedby="employee-contactPhone-error" /></label>
+      </div>
       <app-field-error id="employee-contactPhone-error" [errors]="employeeForm.contactPhone().errors()" [isTouched]="employeeForm.contactPhone().touched()" />
 
       @if (failed()) {

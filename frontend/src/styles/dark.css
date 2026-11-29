@@ -1354,6 +1354,9 @@
 :root[data-theme='dark'] .history-row > .date-box.pending {
   color: #b99efe;
 }
+:root[data-theme='dark'] .history-row > .date-box span {
+  color: inherit;
+}
 :root[data-theme='dark'] .visa-alert > b.expiring {
   color: #dda55e;
 }
@@ -1578,7 +1581,7 @@
   background: none;
 }
 :root[data-theme='dark'] .insight-label {
-  color: var(--muted);
+  color: var(--color-ink);
 }
 :root[data-theme='dark'] .breakdown i {
   background: var(--aqua-light);
@@ -3095,6 +3098,9 @@
 :root:not([data-theme='light']) .history-row > .date-box.pending {
   color: #b99efe;
 }
+:root:not([data-theme='light']) .history-row > .date-box span {
+  color: inherit;
+}
 :root:not([data-theme='light']) .visa-alert > b.expiring {
   color: #dda55e;
 }
@@ -3319,7 +3325,7 @@
   background: none;
 }
 :root:not([data-theme='light']) .insight-label {
-  color: var(--muted);
+  color: var(--color-ink);
 }
 :root:not([data-theme='light']) .breakdown i {
   background: var(--aqua-light);

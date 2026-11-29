@@ -61,67 +61,34 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
       </div>
     }
 
-    <!-- Two short cards share the first cell, so neither leaves a tall empty space beside the visa alerts. -->
-    <div class="manager-grid hr-grid">
-      <div class="main-column">
-        <section class="card requests-section">
-          <div class="card-heading">
-            <div>
-              <h2>On leave today</h2>
-            </div>
-            <a routerLink="/hr/people" class="text-link">People <app-icon name="arrow" [size]="15" /></a>
+    <div class="manager-grid">
+      <section class="card requests-section">
+        <div class="card-heading">
+          <div>
+            <h2>On leave today</h2>
           </div>
-          <div class="request-list">
-            @for (person of onLeave().slice(0, preview); track person.id) {
-              <a class="request-item" [routerLink]="['/hr/people', person.id]" data-testid="on-leave">
-                <app-avatar [name]="person.fullName" [photoUrl]="person.photoUrl" />
-                <div class="request-person">
-                  <strong>{{ person.fullName }}</strong>
-                  <span>{{ person.designation }}</span>
-                </div>
-              </a>
-            } @empty {
-              @if (isLoading()) {
-                <app-list-skeleton />
-              } @else if (hasFailed()) {
-                <p class="attendance-off" role="alert">People didn't load. Refresh the page to try again.</p>
-              } @else {
-                <p class="attendance-off">Nobody's on leave today.</p>
-              }
-            }
-          </div>
-        </section>
-        <section class="card card-pad hr-confirm">
-          <div class="card-heading">
-            <div>
-              <h2>Holiday dates to confirm</h2>
-            </div>
-            <a routerLink="/hr/calendar" class="text-link">Holiday calendar <app-icon name="arrow" [size]="15" /></a>
-          </div>
-          @for (holiday of toConfirm(); track holiday.id) {
-            <div class="history-row" data-testid="to-confirm">
-              <div class="date-box tentative">
-                <b>{{ dayOfMonth(holiday.date) }}</b>
-                <span>{{ formatMonthLetters(holiday.date) }}</span>
+          <a routerLink="/hr/people" class="text-link">People <app-icon name="arrow" [size]="15" /></a>
+        </div>
+        <div class="request-list">
+          @for (person of onLeave().slice(0, preview); track person.id) {
+            <a class="request-item" [routerLink]="['/hr/people', person.id]" data-testid="on-leave">
+              <app-avatar [name]="person.fullName" [photoUrl]="person.photoUrl" />
+              <div class="request-person">
+                <strong>{{ person.fullName }}</strong>
+                <span>{{ person.designation }}</span>
               </div>
-              <div>
-                <strong>{{ holiday.name }}</strong>
-                <span>Tentatively {{ formatWeekday(holiday.date) }}</span>
-              </div>
-              <span>in {{ plural(daysUntil(holiday.date, today), 'day') }}</span>
-              <span></span>
-            </div>
+            </a>
           } @empty {
-            @if (isCalendarLoading()) {
+            @if (isLoading()) {
               <app-list-skeleton />
-            } @else if (hasCalendarFailed()) {
-              <p class="attendance-off" role="alert">The holiday calendar didn't load. Refresh the page to try again.</p>
+            } @else if (hasFailed()) {
+              <p class="attendance-off" role="alert">People didn't load. Refresh the page to try again.</p>
             } @else {
-              <p class="attendance-off">No tentative holidays in the next two months.</p>
+              <p class="attendance-off">Nobody's on leave today.</p>
             }
           }
-        </section>
-      </div>
+        </div>
+      </section>
 
       <section class="card visa-alerts">
         <div class="card-heading">
@@ -153,6 +120,37 @@ const IN_OFFICE: readonly AttendanceStatus[] = ['present', 'late', 'half-day', '
         <a routerLink="/hr/visas" class="text-link">All visas <app-icon name="arrow" [size]="15" /></a>
       </section>
     </div>
+
+    <section class="card card-pad hr-confirm">
+      <div class="card-heading">
+        <div>
+          <h2>Holiday dates to confirm</h2>
+        </div>
+        <a routerLink="/hr/calendar" class="text-link">Holiday calendar <app-icon name="arrow" [size]="15" /></a>
+      </div>
+      @for (holiday of toConfirm(); track holiday.id) {
+        <div class="history-row" data-testid="to-confirm">
+          <div class="date-box tentative">
+            <b>{{ dayOfMonth(holiday.date) }}</b>
+            <span>{{ formatMonthLetters(holiday.date) }}</span>
+          </div>
+          <div>
+            <strong>{{ holiday.name }}</strong>
+            <span>Tentatively {{ formatWeekday(holiday.date) }}</span>
+          </div>
+          <span>in {{ plural(daysUntil(holiday.date, today), 'day') }}</span>
+          <span></span>
+        </div>
+      } @empty {
+        @if (isCalendarLoading()) {
+          <app-list-skeleton />
+        } @else if (hasCalendarFailed()) {
+          <p class="attendance-off" role="alert">The holiday calendar didn't load. Refresh the page to try again.</p>
+        } @else {
+          <p class="attendance-off">No tentative holidays in the next two months.</p>
+        }
+      }
+    </section>
 
     <app-onboarding-progress-card />
     <app-documents-to-collect />

@@ -72,8 +72,8 @@ const byDate = <T extends { date: string }>(items: readonly T[]) => [...items].s
               <div class="attendance-off">
                 <strong>No holidays for {{ year() }} yet</strong>
                 Start with the fixed civil holidays, then add the Islamic dates as they're announced.
-                <div class="row-actions">
-                  <button type="button" class="text-link" [disabled]="isStarting()" (click)="startYear()" data-testid="start-year">Add the civil holidays for {{ year() }}</button>
+                <div class="mt-3">
+                  <button type="button" class="secondary-button" [disabled]="isStarting()" [attr.aria-busy]="isStarting()" (click)="startYear()" data-testid="start-year">Add the civil holidays for {{ year() }}</button>
                 </div>
                 @if (startFailed()) {
                   <p class="row-error" role="alert">That didn't save. Try again in a moment.</p>

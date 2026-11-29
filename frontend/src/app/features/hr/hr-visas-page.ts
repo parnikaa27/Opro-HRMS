@@ -47,7 +47,7 @@ const NO_RECORD = Number.MIN_SAFE_INTEGER;
                   <tr data-testid="visa-row">
                     <td><a class="person-cell" [routerLink]="['/hr/people', person.id]"><app-avatar [name]="person.fullName" /><span><strong>{{ person.fullName }}</strong></span></a></td>
                     @if (person.visa; as visa) {
-                      <td data-label="Visa">{{ visa.visaNumber }}</td>
+                      <td data-label="Visa" class="whitespace-nowrap">{{ visa.visaNumber }}</td>
                       <td data-label="Visa expires">{{ formatCompactDate(visa.visaExpiry) }} <app-status-pill [tone]="pill(visa.visaExpiry).tone">{{ pill(visa.visaExpiry).label }}</app-status-pill></td>
                       <td data-label="Passport expires">{{ formatCompactDate(visa.passportExpiry) }} <app-status-pill [tone]="pill(visa.passportExpiry).tone">{{ pill(visa.passportExpiry).label }}</app-status-pill></td>
                     } @else {

@@ -832,7 +832,8 @@ td span.confirm-ask {
   }
 }
 
-/* In a list row (HR's holidays and events) the date box takes the icon's place, at the icon's width. */
+/* In a list row (HR's holidays and events) the date box takes the icon's place, at the icon's width, and its month
+   keeps the box's colour rather than the row's grey. */
 .history-row > .date-box {
   width: 34px;
   height: 40px;
@@ -840,12 +841,10 @@ td span.confirm-ask {
   b {
     font-size: 15px;
   }
-}
 
-/* HR's overview: the last of the two short cards in the first cell stretches, so the cell ends level with the visa
-   alerts beside it. */
-.hr-grid > .main-column > .card:last-child {
-  flex: 1;
+  span {
+    color: inherit;
+  }
 }
 
 /* A visa or passport still in date reads amber, one past its date coral, like their statuses everywhere else. */
@@ -865,6 +864,11 @@ td span.confirm-ask {
 .person-card > div {
   position: relative;
   z-index: 1;
+}
+
+/* A labelled row button keeps its words on one line ("Mark done", "Send back"). */
+.request-actions.labeled button {
+  white-space: nowrap;
 }
 
 /* A row action that only opens something (View plan) is a plain button at the row buttons' size. A disabled one looks
@@ -894,6 +898,38 @@ td span.confirm-ask {
 /* A plan opened to read starts clear of the dialog's intro. */
 app-modal-heading + app-plan-view > .plan-view {
   margin-top: 22px;
+}
+
+/* A card heading with a button, a select or a picker centres them on the title instead of hanging them from its top. */
+.card-heading:has(> :is(button, select, .inline-select, .primary-button, .secondary-button)) {
+  align-items: center;
+}
+
+/* A list of one-word rows (Policies' lists, allowances) sits as tall as its words, with Remove level with them. */
+.history-row > .row-actions {
+  margin-top: 0;
+}
+
+.history-row.exit-row {
+  min-height: 52px;
+}
+
+/* In a dialog a field alone in its row takes the row, and a hint sits with the field above it. */
+.modal .form-row > label:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.modal form > .modal-intro {
+  margin-top: -6px;
+}
+
+/* A form in a card (flights home) starts clear of the heading, and its button is as tall as the fields. */
+.card-heading + .inline-form {
+  margin-top: 14px;
+}
+
+.inline-form > .secondary-button {
+  min-height: 41px;
 }
 
 /* What each chip means, under the month, in words, so colour is never the only signal. */
@@ -1172,12 +1208,35 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   }
 }
 
-/* Inbox rows have one detail cell instead of three. */
+/* Inbox rows have one detail cell instead of three. Every inbox card shares the columns, so the details start at one
+   x and the buttons end at one edge from card to card. */
 .large-request.inbox-request {
-  grid-template-columns: 42px 1fr 1.6fr auto;
+  grid-template-columns: 42px 1fr 1.6fr 196px;
 
   > div:nth-of-type(2) {
     display: block;
+  }
+
+  > .request-actions,
+  > app-status-pill {
+    justify-self: end;
+  }
+}
+
+/* On a wide screen an inbox section with nothing in it is one line, title and "nothing waiting" side by side, so the
+   work below isn't pushed off the screen. */
+@media (min-width: 1101px) {
+  .all-requests:has(> .card-heading + .attendance-off:last-child) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding-block: 16px;
+
+    > .attendance-off {
+      margin: 0;
+    }
   }
 }
 
@@ -1272,6 +1331,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
     border-radius: 5px;
     padding: 9px 10px;
     outline: 0;
+    height: 41px;
     color: var(--ink);
     background: white;
     font-size: 14px;
@@ -1945,11 +2005,9 @@ app-quota-card > .card {
 
 .insight-label {
   margin: 16px 0 8px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 650;
 }
 
 /* A group, its bar, the count and the share. The numbers carry the meaning; the bar only helps the eye. */
