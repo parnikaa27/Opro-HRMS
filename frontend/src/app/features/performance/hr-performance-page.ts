@@ -10,12 +10,16 @@ import { CycleForm } from './forms/cycle-form';
 import { PlanDecisionForm } from './forms/plan-decision-form';
 import { Dialog } from '../../shared/ui/dialog';
 import { HrPerformanceRow, Appraisal } from '../../models/performance';
+import { StatusPill, Tone } from '../../shared/ui/status-pill';
 import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-api';
+
+// Where a plan stands, as a status: amber while it's HR's turn, as on the HOD's page.
+const PLAN_TONE: Record<keyof typeof PLAN_STATUS, Tone> = { draft: 'neutral', submitted: 'neutral', 'hod-approved': 'late', approved: 'ok', rejected: 'danger' };
 
 // HR opens and closes appraisal cycles, follows how far the latest one has got, and sees every probation review.
 @Component({
   selector: 'app-hr-performance-page',
-  imports: [Avatar, ConfirmButton, CycleForm, Dialog, ListSkeleton, PlanDecisionForm, RouterLink],
+  imports: [Avatar, ConfirmButton, CycleForm, Dialog, ListSkeleton, PlanDecisionForm, RouterLink, StatusPill],
   template: `
     <div class="page-view">
       <div class="page-title">
@@ -63,6 +67,7 @@ import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-ap
         </section>
         @if (rows().length) {
           <section class="card full-table">
+            <div class="card-heading"><div><h2>Where each plan stands</h2></div></div>
             <div class="table-wrap">
               <table class="stacks">
                 <thead><tr><th scope="col">NAME</th><th scope="col">HOD</th><th scope="col">PLAN</th><th scope="col">RATING</th><th scope="col">RECOMMENDS</th><th scope="col">ACCEPTED</th></tr></thead>
@@ -71,7 +76,7 @@ import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-ap
                     <tr data-testid="hr-appraisal-row">
                       <td><a [routerLink]="['/hr/people', row.employeeId]" class="person-cell"><strong>{{ row.fullName }}</strong></a><small>{{ row.department }}</small></td>
                       <td data-label="HOD">{{ row.managerName }}</td>
-                      <td data-label="PLAN">{{ planStatus[row.form?.status ?? 'draft'] }}</td>
+                      <td data-label="PLAN"><app-status-pill [tone]="planTone[row.form?.status ?? 'draft']">{{ planStatus[row.form?.status ?? 'draft'] }}</app-status-pill></td>
                       <td data-label="RATING">{{ row.appraisal ? row.appraisal.rating + ', ' + ratings[row.appraisal.rating] : 'Not yet' }}</td>
                       <td data-label="RECOMMENDS">{{ recommends(row.appraisal) }}</td>
                       <td data-label="ACCEPTED">{{ acceptedOn(row.appraisal) }}</td>
@@ -120,6 +125,7 @@ export class HrPerformancePage {
   protected readonly formatFullDate = formatFullDate;
   protected readonly formatShortDate = formatShortDate;
   protected readonly planStatus = PLAN_STATUS;
+  protected readonly planTone = PLAN_TONE;
   protected readonly deciding = signal<HrPerformanceRow | undefined>(undefined);
   // Plans their HOD approved, for HR's step. Never HR's own: another HR person approves those.
   protected readonly plansForHr = computed(() => this.rows().filter(({ form, employeeId }) => form?.status === 'hod-approved' && employeeId !== this.myId()));

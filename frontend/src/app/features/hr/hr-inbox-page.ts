@@ -39,6 +39,7 @@ const TABS: { value: Status; label: string; empty: string }[] = [
       </div>
 
       <section class="card all-requests">
+        <div class="card-heading"><div><h2>Changes to personal details</h2></div></div>
         <div class="request-tabs" role="tablist" aria-label="Request status">
           @for (option of tabs; track option.value) {
             <button type="button" role="tab" [class.active]="tab() === option.value" [attr.aria-selected]="tab() === option.value" (click)="tab.set(option.value)" [attr.data-testid]="'tab-' + option.value">

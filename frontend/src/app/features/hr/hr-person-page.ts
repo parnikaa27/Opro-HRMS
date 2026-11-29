@@ -67,9 +67,13 @@ const LOG_DAYS = 7;
           <div class="title-actions person-actions">
             <!-- Both forms start from the leave types, so they wait for them rather than resetting under someone's typing.
                  Leave and punch fixes are their HOD's to decide, so HR has no buttons for them. -->
-            <button type="button" class="secondary-button" [disabled]="isTypesLoading()" (click)="action.set('days')" data-testid="open-days">Leave days</button>
-            <button type="button" class="secondary-button" [disabled]="isTypesLoading()" (click)="action.set('adjust')" data-testid="open-adjust">Adjust balance</button>
-            <button type="button" class="secondary-button" (click)="action.set('visa')" data-testid="open-visa">Update visa</button>
+            @if (employee.id !== myId()) {
+              <button type="button" class="secondary-button" [disabled]="isTypesLoading()" (click)="action.set('days')" data-testid="open-days">Leave days</button>
+              <button type="button" class="secondary-button" [disabled]="isTypesLoading()" (click)="action.set('adjust')" data-testid="open-adjust">Adjust balance</button>
+              @if (employee.nationality !== 'Maldivian') {
+                <button type="button" class="secondary-button" (click)="action.set('visa')" data-testid="open-visa">Update visa</button>
+              }
+            }
             <app-person-menu [employeeId]="employee.id" [isLeaving]="employee.lastDay !== undefined" [stillOut]="stillOut()" (leaving)="action.set('leaving')" (photo)="isChangingPhoto.set(true)" />
           </div>
         </div>
@@ -122,7 +126,7 @@ const LOG_DAYS = 7;
           <div class="side-column">
             <app-employee-card [employee]="employee" />
             <app-visa-card [employee]="employee" reader="hr" />
-            <app-hr-flight-card [employeeId]="employee.id" />
+            <app-hr-flight-card [employeeId]="employee.id" [isOwn]="employee.id === myId()" />
           </div>
         </div>
 

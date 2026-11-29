@@ -21,10 +21,14 @@ const MAX_ALLOWANCE = 1_000_000;
       @if (flights.error()) {
         <p class="attendance-off">Their flight allowance didn't load. Refresh the page to try again.</p>
       } @else if (year(); as current) {
+        @if (isOwn()) {
+          <p class="card-note">Another HR person sets your own allowance.</p>
+        } @else {
         <form novalidate class="inline-form" (submit)="save($event)">
           <label>Allowance for {{ current.year }} (USD) <input type="number" step="1" [formField]="allowanceForm.amountUsd" data-testid="allowance-amount" /></label>
           <button type="submit" class="secondary-button" [disabled]="allowanceForm().submitting() || allowanceForm().invalid()" [attr.aria-busy]="allowanceForm().submitting()" data-testid="allowance-submit">Set allowance</button>
         </form>
+        }
         @if (failure()) {
           <p class="row-error" role="alert">{{ failure() }}</p>
         }
@@ -38,6 +42,8 @@ const MAX_ALLOWANCE = 1_000_000;
 export class HrFlightCard {
   private readonly api = inject(HrApi);
   readonly employeeId = input.required<string>();
+  // HR never sets their own allowance.
+  readonly isOwn = input(false);
 
   protected readonly flights = this.api.employeeFlights(this.employeeId);
   protected readonly year = computed(() => valueOr(this.flights, undefined));

@@ -28,9 +28,6 @@ type Editing = LeaveType | 'new' | undefined;
           <h1>Policies</h1>
           <p>Leave each person gets a year, who approves what, the hours everyone works, the documents Opro keeps, and the rates for flight allowances. To change one person's leave, go to their page.</p>
         </div>
-        <div class="title-actions">
-          <button type="button" class="primary-button compact" (click)="editing.set('new')" data-testid="add-policy">Add leave type</button>
-        </div>
       </div>
       @if (types.error()) {
         <p class="attendance-off">The leave policy didn't load. Refresh the page to try again.</p>
@@ -38,6 +35,10 @@ type Editing = LeaveType | 'new' | undefined;
         <app-list-skeleton [count]="4" />
       } @else {
         <section class="card full-table">
+          <div class="card-heading">
+            <div><h2>Leave types</h2></div>
+            <button type="button" class="primary-button compact" (click)="editing.set('new')" data-testid="add-policy">Add leave type</button>
+          </div>
           <div class="table-wrap">
             <table class="stacks">
               <thead>

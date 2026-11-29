@@ -484,6 +484,12 @@ dialog.modal {
   }
 }
 
+/* "Take it away" sits on the left of a dialog's buttons, apart from Cancel and Save. */
+.modal-actions > .take-away {
+  margin-inline-end: auto;
+  align-self: center;
+}
+
 /* Two buttons where the design's title has one, and a real select inside the date chip. */
 .title-actions {
   display: flex;

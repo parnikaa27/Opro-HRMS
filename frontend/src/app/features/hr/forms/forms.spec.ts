@@ -256,6 +256,7 @@ describe('HR forms', () => {
       fill(root, 'days-reason', 'Contract changed');
 
       click(root, 'days-remove');
+      click(root, 'confirm-yes');
       await settle();
       const request = http.expectOne('/api/hr/employees/OPR-0021/leave/annual/remove');
       expect(request.request.body).toEqual({ reason: 'Contract changed' });

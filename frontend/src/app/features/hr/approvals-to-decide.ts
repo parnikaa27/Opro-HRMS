@@ -24,6 +24,7 @@ interface Row {
   employeeName: string;
   what: string;
   detail: string;
+  certificate?: 'missing' | 'attached';
   hod: string;
   // Oldest first, across kinds.
   sortsBy: string;
@@ -51,6 +52,11 @@ interface Row {
             <div>
               <a [routerLink]="['/hr/people', row.employeeId]" class="person-cell"><strong>{{ row.employeeName }}</strong></a>
               <span>{{ row.what }} · approved by {{ row.hod }}</span>
+              @if (row.certificate === 'attached') {
+                <span class="certificate-note">Medical certificate attached · <a class="text-link" [href]="'/api/hr/leave-requests/' + row.id + '/certificate'" target="_blank" rel="noopener" data-testid="view-certificate">View</a></span>
+              } @else if (row.certificate === 'missing') {
+                <span class="certificate-note missing" data-testid="certificate-missing">Medical certificate missing</span>
+              }
             </div>
             <div><small>DETAILS</small><strong>{{ row.detail }}</strong></div>
             <div class="request-actions labeled">
@@ -111,8 +117,9 @@ const toRows = (waiting: ApprovalsWaiting, typeOf: (code: string) => LeaveType |
   [
     ...waiting.leave.map((request) => {
       const type = typeOf(request.type);
-      const missing = !request.hasCertificate && needsCertificate(type, request.days) ? 'Medical certificate missing' : '';
-      return row('leave', request, type?.name ?? request.type, [`${describeDates(request)}, ${inSentence(describeLength(request))}`, describeExtras(request), missing].filter(Boolean).join(' · '), request.from);
+      const certificate = request.hasCertificate ? 'attached' : needsCertificate(type, request.days) ? 'missing' : undefined;
+      const detail = [`${describeDates(request)}, ${inSentence(describeLength(request))}`, describeExtras(request)].filter(Boolean).join(' · ');
+      return { ...row('leave', request, type?.name ?? request.type, detail, request.from), certificate } satisfies Row;
     }),
     ...waiting.corrections.map((fix) => row('corrections', fix, 'Punch fix', `${formatDayShort(fix.date)}, punch ${fix.kind === 'missed-in' ? 'in' : 'out'} at ${formatTimeOfDay(fix.requestedTime)}`, fix.date)),
     ...waiting.homeDays.map((day) => row('home-days', day, 'Worked from home', formatDayShort(day.date), day.date)),

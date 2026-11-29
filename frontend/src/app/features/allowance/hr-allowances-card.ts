@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { MonthlyAllowance } from '../../models/allowance';
+import { ConfirmButton } from '../../shared/ui/confirm-button';
 import { Dialog } from '../../shared/ui/dialog';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { StatusPill } from '../../shared/ui/status-pill';
 import { maldivesToday, monthOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
+import { inSentence } from '../../shared/utils/text';
 import { DecisionState } from '../team/decision-state';
 import { AllowanceApi, describeMonthly, GRANT_STATUS, money } from './allowance-api';
 import { MonthlyAllowanceForm } from './monthly-allowance-form';
@@ -12,7 +14,7 @@ import { MonthlyAllowanceForm } from './monthly-allowance-form';
 // On HR's page for someone: their monthly allowances to add, change or stop, and their one-off grants. Never HR's own.
 @Component({
   selector: 'app-hr-allowances-card',
-  imports: [Dialog, ListSkeleton, MonthlyAllowanceForm, StatusPill],
+  imports: [ConfirmButton, Dialog, ListSkeleton, MonthlyAllowanceForm, StatusPill],
   template: `
     <section class="card request-history" data-testid="hr-allowances">
       <div class="card-heading">
@@ -34,7 +36,7 @@ import { MonthlyAllowanceForm } from './monthly-allowance-form';
               <span class="row-actions">
                 <button type="button" class="text-link" (click)="editing.set(allowance)" data-testid="change-allowance">Change</button>
                 @if (allowance.startsOn <= today) {
-                  <button type="button" class="text-link danger" [disabled]="decisions.isBusy(allowance.id)" (click)="stop(allowance)" data-testid="stop-allowance">Stop after this month</button>
+                  <app-confirm-button label="Stop after this month" [question]="'Stop their ' + inSentence(allowance.typeName) + ' allowance after this month?'" yes="Yes, stop it" testId="stop-allowance" (confirmed)="stop(allowance)" />
                 }
               </span>
             } @else {
@@ -79,6 +81,7 @@ export class HrAllowancesCard {
   protected readonly editing = signal<MonthlyAllowance | 'new' | undefined>(undefined);
   protected readonly decisions = new DecisionState();
   protected readonly today = maldivesToday();
+  protected readonly inSentence = inSentence;
   protected readonly describe = describeMonthly;
   protected readonly money = money;
   protected readonly status = GRANT_STATUS;

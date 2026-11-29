@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { FormField, form, max, maxLength, min, required, submit } from '@angular/forms/signals';
 import { COMP_OFF, LeaveBalance, LeaveType } from '../../../models/leave';
+import { ConfirmButton } from '../../../shared/ui/confirm-button';
 import { FieldError } from '../../../shared/ui/field-error';
 import { ModalHeading } from '../../../shared/ui/modal-heading';
 import { serverReason } from '../../../shared/utils/form-submit';
@@ -15,7 +16,7 @@ const FAILED = "That didn't save. Try again in a moment.";
 // A type they hold can also be taken away. Every change needs a reason and is logged.
 @Component({
   selector: 'app-leave-days-form',
-  imports: [FieldError, FormField, ModalHeading],
+  imports: [ConfirmButton, FieldError, FormField, ModalHeading],
   template: `
     <app-modal-heading [heading]="'Leave days for ' + firstName()" intro="Sets what they get this year. Anything carried over from last year comes on top." />
     <form novalidate (submit)="save($event)">
@@ -39,7 +40,7 @@ const FAILED = "That didn't save. Try again in a moment.";
       }
       <div class="modal-actions">
         @if (held(selected())) {
-          <button type="button" class="secondary-button" [disabled]="daysForm().submitting()" (click)="takeAway()" data-testid="days-remove">Take it away</button>
+          <span class="take-away"><app-confirm-button label="Take it away" question="Take this leave away from them?" yes="Yes, take it away" testId="days-remove" (confirmed)="takeAway()" /></span>
         }
         <button type="button" class="secondary-button" (click)="cancelled.emit()">Cancel</button>
         <button type="submit" class="primary-button" [disabled]="daysForm().submitting()" [attr.aria-busy]="daysForm().submitting()" data-testid="days-submit">Save days</button>

@@ -80,6 +80,7 @@ describe('allowances', () => {
       expect(texts(root, 'hr-grant')[1]).toContain('Declined');
 
       click(root, 'stop-allowance');
+      click(root, 'confirm-yes');
       const stop = http.expectOne('/api/hr/employees/OPR-0018/allowances/housing/stop');
       expect(stop.request.body).toEqual({ lastMonth: '2026-11' });
     });
