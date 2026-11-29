@@ -14,10 +14,10 @@ describe('CorrectionList', () => {
     await fixture.whenStable();
 
     expect(texts(fixture.nativeElement, 'correction')).toEqual([
-      'Punch out at 17:20 10 Nov · Forgot to punch · Offline · “Log shows 16:30” Declined',
-      'Punch in at 08:55 5 Nov · Forgot to punch · No device Fixed',
-      'Punch out at 17:00 1 Nov · Working from resort Pending',
-      'Punch in at 09:00 30 Oct · Forgot to punch Waiting for HR',
+      'Punch out at 05:20 PM 10 Nov · Forgot to punch · Offline · “Log shows 16:30” Declined',
+      'Punch in at 08:55 AM 5 Nov · Forgot to punch · No device Fixed',
+      'Punch out at 05:00 PM 1 Nov · Working from resort Pending',
+      'Punch in at 09:00 AM 30 Oct · Forgot to punch Waiting for HR',
     ]);
   });
 

@@ -35,7 +35,7 @@ test('a super admin’s own leave is approved as it is sent', async ({ page }) =
   await expect(page.getByTestId('success-state')).toContainText('Leave booked');
   await page.getByRole('button', { name: 'Done', exact: true }).click();
 
-  await expect(page.getByTestId('leave-request').filter({ hasText: '20 Apr to 21 April 2027' })).toContainText('Approved');
+  await expect(page.getByTestId('leave-request').filter({ hasText: '20 to 21 April 2027' })).toContainText('Approved');
 });
 
 test('a super admin steps in on leave while the HOD is away', async ({ page }) => {

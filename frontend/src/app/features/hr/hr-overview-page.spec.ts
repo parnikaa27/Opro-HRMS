@@ -84,7 +84,7 @@ describe('HrOverviewPage', () => {
 
     expect(texts(root, 'on-leave')).toEqual(['RS Rajesh Sharma Site Engineer']);
     expect(root.querySelector('[data-testid=on-leave]')?.getAttribute('href')).toBe('/hr/people/OPR-0001');
-    expect(texts(root, 'visa-alert')).toEqual(['RV Rohit Verma Visa expired 02 Nov 2026 Expired', 'AR Arjun Reddy Visa expires 20 Dec 2026 38 days']);
+    expect(texts(root, 'visa-alert')).toEqual(['RV Rohit Verma Visa expired 2 Nov 2026 Expired', 'AR Arjun Reddy Visa expires 20 Dec 2026 38 days']);
     expect(root.querySelector('[data-testid=visa-alert]')?.getAttribute('href')).toBe('/hr/people/OPR-0021');
     expect(texts(root, 'to-confirm')).toEqual(['Mawlid al Nabi Tentatively 20 Nov in 8 days']);
   });

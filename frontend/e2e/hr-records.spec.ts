@@ -92,7 +92,7 @@ test('a sick note goes up with the request, and only HR can open it', async ({ p
   await page.getByTestId('leave-certificate').setInputFiles({ name: 'note.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 sick note') });
   await page.getByTestId('leave-submit').click();
   await page.getByRole('button', { name: 'Done', exact: true }).click();
-  const request = page.getByTestId('leave-request').filter({ hasText: '14 Feb to 16 February 2027' });
+  const request = page.getByTestId('leave-request').filter({ hasText: '14 to 16 February 2027' });
   await expect(request.getByTestId('certificate')).toContainText('Medical certificate attached');
 
   await page.getByTestId('sidebar-sign-out').click();
@@ -105,7 +105,7 @@ test('a sick note goes up with the request, and only HR can open it', async ({ p
   await page.getByTestId('sidebar-sign-out').click();
   await signInAs(page, 'OPR-0002');
   await page.goto('/hr/people/OPR-0023');
-  const asHr = page.getByTestId('leave-request').filter({ hasText: '14 Feb to 16 February 2027' });
+  const asHr = page.getByTestId('leave-request').filter({ hasText: '14 to 16 February 2027' });
   const href = await asHr.getByTestId('view-certificate').getAttribute('href');
   const file = await page.request.get(href ?? '');
   expect(file.headers()['content-type']).toBe('application/pdf');

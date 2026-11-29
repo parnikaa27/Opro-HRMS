@@ -8,7 +8,7 @@ import { Icon } from '../../shared/ui/icon';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { StatusPill } from '../../shared/ui/status-pill';
 import { isWaitingForHr } from '../../shared/utils/approval-step';
-import { formatDayShort } from '../../shared/utils/date-time';
+import { formatDayShort, formatTimeOfDay } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { fixCategoryLabel } from '../attendance/fix-categories';
 import { LeaveApi, needsCertificate } from '../leave/leave-api';
@@ -113,10 +113,10 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
               <app-avatar [name]="fix.employeeName ?? ''" />
               <div>
                 <strong>{{ fix.employeeName }}</strong>
-                <span>{{ fixCategoryLabel(fix.category) }} · punch {{ fix.kind === 'missed-in' ? 'in' : 'out' }} · {{ submittedAgo(fix.raisedOn) }}</span>
+                <span>{{ fixCategoryLabel(fix.category) }} · {{ submittedAgo(fix.raisedOn) }}</span>
               </div>
               <div><small>DATE</small><strong>{{ formatDayShort(fix.date) }}</strong></div>
-              <div><small>TIME</small><strong>{{ fix.requestedTime }}</strong></div>
+              <div><small>{{ fix.kind === 'missed-in' ? 'PUNCH IN' : 'PUNCH OUT' }}</small><strong>{{ formatTimeOfDay(fix.requestedTime) }}</strong></div>
               <div><small>REASON</small><strong>{{ fix.reason ?? 'None given' }}</strong></div>
               <div class="request-actions labeled">
                 <button type="button" class="decline" [disabled]="decisions.isBusy(fix.id)" (click)="declining.set({ id: fix.id, name: fix.employeeName ?? '', kind: 'fix' })" data-testid="reject"><app-icon name="x" [size]="16" /> Decline</button>
@@ -268,6 +268,7 @@ export class ApprovalsPage {
   protected readonly describeLength = describeLength;
   protected readonly describeExtras = describeExtras;
   protected readonly formatDayShort = formatDayShort;
+  protected readonly formatTimeOfDay = formatTimeOfDay;
   protected readonly fixCategoryLabel = fixCategoryLabel;
   protected readonly submittedAgo = submittedAgo;
 

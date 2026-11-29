@@ -72,7 +72,7 @@ describe('ApprovalsPage', () => {
 
     expect([...root.querySelectorAll('[role=tab]')].map((tab) => text(tab))).toEqual(['Pending 2', 'Approved', 'Declined', 'Punch fixes 1', 'Home working 1', 'Comp off 1', 'Overtime 2', 'Resignations 1']);
     expect(texts(root, 'leave-row').map((item) => item.split(' Decline')[0])).toEqual([
-      'PN Priya Nair Annual leave · Submitted yesterday Also off then: Sneha Kulkarni (pending), Karan Mehta DATES 20 Dec to 24 December 2026 DURATION 3 days REASON Trip',
+      'PN Priya Nair Annual leave · Submitted yesterday Also off then: Sneha Kulkarni (pending), Karan Mehta DATES 20 to 24 December 2026 DURATION 3 days REASON Trip',
       'SK Sneha Kulkarni Annual leave · Submitted today Also off then: Priya Nair (pending) DATES 22 December 2026 DURATION 1 day REASON Trip',
     ]);
   });
@@ -101,7 +101,7 @@ describe('ApprovalsPage', () => {
   it('asks for a reason before declining a punch fix', async () => {
     const root = await render();
     click(root, 'tab-fixes');
-    expect(texts(root, 'pending-fix')[0]).toContain('Rohit Verma Forgot to punch · punch out · Submitted yesterday DATE Tue 10 Nov TIME 17:20 REASON Device offline');
+    expect(texts(root, 'pending-fix')[0]).toContain('Rohit Verma Forgot to punch · Submitted yesterday DATE Tue 10 Nov PUNCH OUT 05:20 PM REASON Device offline');
 
     click(root, 'reject');
     expect(text(root.querySelector('dialog') as HTMLElement)).toContain('Decline Rohit’s request?');

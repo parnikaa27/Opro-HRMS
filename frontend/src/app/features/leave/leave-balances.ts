@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { COMP_OFF, LeaveBalance, LeaveType } from '../../models/leave';
 import { CircleProgress } from '../../shared/ui/circle-progress';
-import { formatCompactDate, formatShortDate, maldivesToday } from '../../shared/utils/date-time';
+import { formatMediumDate, formatShortDate, maldivesToday } from '../../shared/utils/date-time';
 import { plural } from '../../shared/utils/text';
 import { leaveYearOf } from './leave-days';
 
@@ -82,7 +82,7 @@ export class LeaveBalances {
       return 'This leave year';
     }
     const { start, end } = leaveYearOf(joinedOn, maldivesToday());
-    return `${formatCompactDate(start)} to ${formatCompactDate(end)}`;
+    return `${formatMediumDate(start)} to ${formatMediumDate(end)}`;
   });
   protected readonly nameOf = (code: string) => this.types().find((type) => type.code === code)?.name ?? code;
   protected readonly left = (balance: LeaveBalance) => balance.entitled - balance.taken - balance.pending;

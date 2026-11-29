@@ -109,13 +109,13 @@ describe('TeamOverviewPage', () => {
   it('lists the oldest waiting leave, the team today, and visas that need action', async () => {
     const root = await render();
 
-    expect(texts(root, 'pending-leave').map((item) => item.split(' 1 December')[0].split(' 20 Dec')[0])).toEqual(['KM Karan Mehta Annual leave · Wedding', 'PN Priya Nair Annual leave · Home']);
+    expect(texts(root, 'pending-leave').map((item) => item.split(' 1 December')[0].split(' 20 to')[0])).toEqual(['KM Karan Mehta Annual leave · Wedding', 'PN Priya Nair Annual leave · Home']);
     expect(texts(root, 'team-member')).toEqual([
       'KM Karan Mehta Site Engineer Present 08:50 AM',
       'PN Priya Nair Site Engineer Late 09:30 AM',
       'RV Rohit Verma Site Engineer On leave All day',
     ]);
-    expect(texts(root, 'visa-alert')).toEqual(['RV Rohit Verma Visa expired 02 Nov 2026 Expired', 'RV Rohit Verma Passport expires 01 Dec 2026 19 days']);
+    expect(texts(root, 'visa-alert')).toEqual(['RV Rohit Verma Visa expired 2 Nov 2026 Expired', 'RV Rohit Verma Passport expires 1 Dec 2026 19 days']);
   });
 
   it('charts every working day of the month, with future days faint', async () => {

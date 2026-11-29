@@ -1,11 +1,19 @@
 import { LeaveRequest } from '../../models/leave';
-import { formatFullDate, formatShortDate } from '../../shared/utils/date-time';
+import { dayOfMonth, formatDayMonth, formatFullDate, monthOf, yearOf } from '../../shared/utils/date-time';
 import { plural } from '../../shared/utils/text';
 
-const HALF: Record<'first' | 'second', string> = { first: 'morning', second: 'afternoon' };
+const HALF: Record<'first' | 'second', string> = { first: 'Morning', second: 'Afternoon' };
 
-export const describeDates = ({ from, to }: Pick<LeaveRequest, 'from' | 'to'>) =>
-  from === to ? formatFullDate(from) : `${formatShortDate(from)} to ${formatFullDate(to)}`;
+// "4 November 2026", "22 to 24 November 2026", "28 November to 2 December 2026", or two full dates across a year end.
+export const describeDates = ({ from, to }: Pick<LeaveRequest, 'from' | 'to'>) => {
+  if (from === to) {
+    return formatFullDate(from);
+  }
+  if (monthOf(from) === monthOf(to)) {
+    return `${dayOfMonth(from)} to ${formatFullDate(to)}`;
+  }
+  return yearOf(from) === yearOf(to) ? `${formatDayMonth(from)} to ${formatFullDate(to)}` : `${formatFullDate(from)} to ${formatFullDate(to)}`;
+};
 
 export const describeLength = ({ days, halfDay }: Pick<LeaveRequest, 'days' | 'halfDay'>) =>
   halfDay ? `${HALF[halfDay]} only` : plural(days, 'day');

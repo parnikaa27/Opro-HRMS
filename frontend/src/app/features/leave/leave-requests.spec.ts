@@ -56,7 +56,7 @@ describe('LeaveRequests', () => {
 
     expect(texts(root, 'leave-request').map((row) => row.replace(' Cancel request', ''))).toEqual([
       'Annual leave 20 December 2026 1 day Waiting for HR',
-      'Annual leave 3 December 2026 afternoon only Cancelled',
+      'Annual leave 3 December 2026 Afternoon only Cancelled',
       'unknown 12 October 2026 · “Audit week” 1 day Declined',
     ]);
   });

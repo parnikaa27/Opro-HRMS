@@ -58,7 +58,7 @@ test('the leave form marks each day, says when they are back, and the HOD sees t
   await expect(page.getByTestId('return-date')).toContainText('Back at work on 6 March 2027');
   await page.getByTestId('leave-submit').click();
   await page.getByTestId('success-state').getByRole('button', { name: 'Done', exact: true }).click();
-  await expect(page.getByTestId('leave-request').filter({ hasText: '1 Mar to 4 March 2027' }).getByTestId('leave-extras')).toHaveText('Uses flight entitlement');
+  await expect(page.getByTestId('leave-request').filter({ hasText: '1 to 4 March 2027' }).getByTestId('leave-extras')).toHaveText('Uses flight entitlement');
 
   await page.getByTestId('sidebar-sign-out').click();
   await signInAs(page, 'OPR-0004');

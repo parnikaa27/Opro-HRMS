@@ -465,8 +465,9 @@ a.visa-alert:hover,
     12px 0 0 var(--color-canvas);
 }
 
-/* Tabs sit a line below the card's title, not against it. */
-.card-heading + .request-tabs {
+/* Tabs and request rows sit a line below the card's title, not on it. */
+.card-heading + .request-tabs,
+.card-heading + .large-request {
   margin-top: 12px;
 }
 

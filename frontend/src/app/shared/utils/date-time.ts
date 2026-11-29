@@ -20,8 +20,11 @@ const shortDateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day:
 const fullDateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
 const weekdayDateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
 const monthFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+const dayMonthYearFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
 
 const dateOnly = (date: string) => new Date(`${date}T00:00:00Z`);
+// en-GB shortens September to "Sept", the one four letter month among three letter ones.
+const threeLetterMonths = (text: string) => text.replace('Sept', 'Sep');
 const minutesBetween = (from: string, to: Date) => Math.max(0, Math.floor((to.getTime() - new Date(from).getTime()) / MS_PER_MINUTE));
 
 export const maldivesToday = (now = new Date()) => dayFormat.format(now);
@@ -39,10 +42,14 @@ export const formatWeekday = (date: string) => weekdayFormat.format(dateOnly(dat
 // "Wednesday, 24 September"
 export const formatBannerDate = (date: string) => `${formatWeekday(date)}, ${dayMonthFormat.format(dateOnly(date))}`;
 // "31 Mar 2026"
-export const formatCompactDate = (date: string) => dayMonthYearShortFormat.format(dateOnly(date));
-export const formatShortDate = (date: string) => shortDateFormat.format(dateOnly(date));
+export const formatCompactDate = (date: string) => threeLetterMonths(dayMonthYearShortFormat.format(dateOnly(date)));
+// "2 Nov 2026", for a date inside a sentence, where a padded day reads oddly.
+export const formatMediumDate = (date: string) => threeLetterMonths(dayMonthYearFormat.format(dateOnly(date)));
+export const formatShortDate = (date: string) => threeLetterMonths(shortDateFormat.format(dateOnly(date)));
+// "28 November"
+export const formatDayMonth = (date: string) => dayMonthFormat.format(dateOnly(date));
 export const formatFullDate = (date: string) => fullDateFormat.format(dateOnly(date));
-export const formatDayShort = (date: string) => weekdayDateFormat.format(dateOnly(date));
+export const formatDayShort = (date: string) => threeLetterMonths(weekdayDateFormat.format(dateOnly(date)));
 export const formatMonth = (month: string) => monthFormat.format(dateOnly(`${month}-01`));
 
 export const daysUntil = (date: string, today: string) =>

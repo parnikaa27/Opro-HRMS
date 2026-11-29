@@ -6,9 +6,9 @@ import { Avatar } from '../../shared/ui/avatar';
 import { Dialog } from '../../shared/ui/dialog';
 import { Icon } from '../../shared/ui/icon';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
-import { formatDayShort, formatDuration } from '../../shared/utils/date-time';
+import { formatDayShort, formatDuration, formatTimeOfDay } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
-import { plural } from '../../shared/utils/text';
+import { inSentence, plural } from '../../shared/utils/text';
 import { needsCertificate } from '../leave/leave-api';
 import { describeDates, describeExtras, describeLength } from '../leave/leave-format';
 import { DecisionState } from '../team/decision-state';
@@ -112,9 +112,9 @@ const toRows = (waiting: ApprovalsWaiting, typeOf: (code: string) => LeaveType |
     ...waiting.leave.map((request) => {
       const type = typeOf(request.type);
       const missing = !request.hasCertificate && needsCertificate(type, request.days) ? 'Medical certificate missing' : '';
-      return row('leave', request, type?.name ?? request.type, [`${describeDates(request)}, ${describeLength(request)}`, describeExtras(request), missing].filter(Boolean).join(' · '), request.from);
+      return row('leave', request, type?.name ?? request.type, [`${describeDates(request)}, ${inSentence(describeLength(request))}`, describeExtras(request), missing].filter(Boolean).join(' · '), request.from);
     }),
-    ...waiting.corrections.map((fix) => row('corrections', fix, 'Punch fix', `${formatDayShort(fix.date)}, punch ${fix.kind === 'missed-in' ? 'in' : 'out'} at ${fix.requestedTime}`, fix.date)),
+    ...waiting.corrections.map((fix) => row('corrections', fix, 'Punch fix', `${formatDayShort(fix.date)}, punch ${fix.kind === 'missed-in' ? 'in' : 'out'} at ${formatTimeOfDay(fix.requestedTime)}`, fix.date)),
     ...waiting.homeDays.map((day) => row('home-days', day, 'Worked from home', formatDayShort(day.date), day.date)),
     ...waiting.compOffs.map((claim) => row('comp-offs', claim, 'Comp off', `${formatDayShort(claim.date)}, earns ${claim.days === HALF_DAY ? 'half a day' : plural(claim.days, 'day')}`, claim.date)),
     ...waiting.overtime.map((claim) => row('overtime', claim, 'Overtime', `${formatDayShort(claim.date)}, ${formatDuration(claim.minutes)}`, claim.date)),

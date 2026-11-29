@@ -3,7 +3,7 @@ import { CorrectionRequest } from '../../models/attendance';
 import { Icon } from '../../shared/ui/icon';
 import { StatusPill, Tone } from '../../shared/ui/status-pill';
 import { isWaitingForHr } from '../../shared/utils/approval-step';
-import { formatShortDate } from '../../shared/utils/date-time';
+import { formatShortDate, formatTimeOfDay } from '../../shared/utils/date-time';
 
 const STATUS: Record<CorrectionRequest['status'], { label: string; tone: Tone }> = {
   pending: { label: 'Pending', tone: 'late' },
@@ -28,7 +28,7 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
         <div class="history-row" data-testid="correction">
           <div class="leave-type-icon"><app-icon name="fingerprint" [size]="18" /></div>
           <div>
-            <strong>Punch {{ item.kind === 'missed-in' ? 'in' : 'out' }} at {{ item.requestedTime }}</strong>
+            <strong>Punch {{ item.kind === 'missed-in' ? 'in' : 'out' }} at {{ formatTimeOfDay(item.requestedTime) }}</strong>
             <span>{{ formatShortDate(item.date) }} · {{ categoryLabel(item.category) }}@if (item.reason) { · {{ item.reason }}}@if (item.decisionNote) { · “{{ item.decisionNote }}”}</span>
           </div>
           <span></span>
@@ -54,5 +54,6 @@ export class CorrectionList {
   protected readonly status = STATUS;
   protected readonly isWaitingForHr = isWaitingForHr;
   protected readonly formatShortDate = formatShortDate;
+  protected readonly formatTimeOfDay = formatTimeOfDay;
   protected readonly categoryLabel = fixCategoryLabel;
 }

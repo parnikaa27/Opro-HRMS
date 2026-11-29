@@ -13,6 +13,7 @@ import {
   formatMonth,
   formatDuration,
   formatFullDate,
+  formatMediumDate,
   formatShortDate,
   maldivesHour,
   maldivesToday,
@@ -37,6 +38,13 @@ describe('date and time helpers', () => {
     expect(formatCompactDate('2026-03-31')).toBe('31 Mar 2026');
     expect(formatHours(65)).toBe('01h 05m');
     expect(formatFullDate('2027-01-10')).toBe('10 January 2027');
+  });
+
+  it('writes September with three letters like every other month, and prose dates without a padded day', () => {
+    expect(formatShortDate('2026-09-12')).toBe('12 Sep');
+    expect(formatCompactDate('2029-09-04')).toBe('04 Sep 2029');
+    expect(formatDayShort('2026-09-12')).toBe('Sat 12 Sep');
+    expect(formatMediumDate('2026-11-02')).toBe('2 Nov 2026');
   });
 
   it('counts whole days between dates, negative when in the past', () => {

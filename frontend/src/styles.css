@@ -1272,15 +1272,18 @@ td.row-actions {
   }
 }
 
-/* Up to six request tabs don't fit a phone. They stay on one line and the strip scrolls sideways. */
-@media (max-width: 620px) {
-  .request-tabs {
-    overflow-x: auto;
-    scrollbar-width: none;
+/* Eight request tabs don't fit a tablet, let alone a phone. They stay on one line and the strip scrolls sideways. The
+   strip clips anything outside it, so a tab's focus ring is drawn inside the tab. */
+.request-tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
 
-    button {
-      flex: none;
-      white-space: nowrap;
+  button {
+    flex: none;
+    white-space: nowrap;
+
+    &:focus-visible {
+      outline-offset: -2px;
     }
   }
 }
