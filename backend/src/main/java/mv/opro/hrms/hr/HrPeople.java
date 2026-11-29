@@ -121,7 +121,9 @@ class HrPeople {
 
     @Transactional
     Visa saveVisa(String id, Visa.Papers papers) {
-        find(id);
+        if (!find(id).isExpatriate()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Maldivians don't need a visa or work permit.");
+        }
         if (!papers.visaExpiry().isAfter(papers.visaIssuedOn())) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Expiry must come after the issue date.");
         }

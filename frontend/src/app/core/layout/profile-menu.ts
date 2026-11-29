@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Avatar } from '../../shared/ui/avatar';
 import { Dismiss } from '../../shared/ui/dismiss';
 import { Icon } from '../../shared/ui/icon';
-import { PortalView, Session } from '../session';
+import { Session } from '../session';
 import { Theme, ThemeChoice } from '../theme';
 
 @Component({
@@ -15,7 +15,7 @@ import { Theme, ThemeChoice } from '../theme';
         <app-avatar [name]="user.fullName" [photoUrl]="user.photoUrl" />
         <span>
           <strong>{{ user.fullName }}</strong>
-          <small>{{ subtitle() }}</small>
+          <small>{{ user.designation }}</small>
         </span>
         <app-icon name="chevronDown" [size]="15" />
       </button>
@@ -23,7 +23,7 @@ import { Theme, ThemeChoice } from '../theme';
         <div class="notification-popover profile-popover">
           <section class="menu-identity">
             <strong>{{ user.fullName }}</strong>
-            <small>{{ subtitle() }}</small>
+            <small>{{ user.designation }} · {{ user.id }}</small>
           </section>
           <a routerLink="/profile" (click)="isOpen.set(false)">Your profile and ID card</a>
           <section class="theme-choice">
@@ -53,14 +53,8 @@ export class ProfileMenu {
     { value: 'dark', label: 'Dark' },
     { value: 'system', label: 'Auto' },
   ];
-  readonly view = input.required<PortalView>();
   protected readonly isOpen = signal(false);
   private readonly closeOnDismiss = inject(Dismiss).dismissed.subscribe(() => this.isOpen.set(false));
-
-  protected readonly subtitle = computed(() => {
-    const user = this.session.user();
-    return this.view() === 'mine' ? `Employee · ${user?.id ?? ''}` : (user?.designation ?? '');
-  });
 
   protected async signOut() {
     this.isOpen.set(false);

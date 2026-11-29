@@ -9,6 +9,7 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { SuccessState } from '../../shared/ui/success-state';
 import { addDays, formatFullDate, formatShortDate, maldivesToday, monthOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
+import { tabTitleFrom } from '../../shared/utils/tab-title';
 import { inSentence, plural } from '../../shared/utils/text';
 import { toAttendanceRow } from '../attendance/attendance-rows';
 import { AttendanceTable } from '../attendance/attendance-table';
@@ -186,6 +187,7 @@ export class HrPersonPage {
   protected readonly success = SUCCESS;
 
   protected readonly employee = computed(() => valueOr(this.person, undefined));
+  private readonly tabTitle = tabTitleFrom(() => this.employee()?.fullName);
   // Their accepted resignation, with the checklist. Nothing when they haven't resigned.
   protected readonly exit = inject(ExitApi).exitOf(this.employeeId);
   protected readonly resignation = computed(() => valueOr(this.exit, undefined) ?? undefined);

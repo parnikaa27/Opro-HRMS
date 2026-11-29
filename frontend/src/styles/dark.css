@@ -1056,12 +1056,6 @@
   --color-soft: #a1a3a7;
 }
 :root[data-theme='dark'] {
-  --color-sea-dark: #95aef7;
-}
-:root[data-theme='dark'] {
-  --color-sea-soft: #272b37;
-}
-:root[data-theme='dark'] {
   --color-coral: #fe8c76;
 }
 :root[data-theme='dark'] {
@@ -1115,6 +1109,9 @@
 :root[data-theme='dark'] .search-results a:hover,
 :root[data-theme='dark'] .search-results a:focus-visible {
   background: var(--aqua-light);
+}
+:root[data-theme='dark'] .search-results li[aria-selected='true'] > a {
+  background: var(--hover-fill);
 }
 :root[data-theme='dark'] .search-results small {
   color: var(--muted);
@@ -1366,6 +1363,12 @@
 :root[data-theme='dark'] .visa-alert > b.expiring {
   color: #dda55e;
 }
+:root[data-theme='dark'] .visa-alert .overdue {
+  color: var(--coral-text);
+}
+:root[data-theme='dark'] .card > .visa-alert:last-child {
+  border-bottom: 0;
+}
 :root[data-theme='dark'] .request-actions .neutral {
   background: var(--color-card);
 }
@@ -1607,8 +1610,14 @@
 :root[data-theme='dark'] .breakdown small {
   color: var(--muted);
 }
-:root[data-theme='dark'] .insight-figures div {
+:root[data-theme='dark'] .insight-figures {
   border: 1px solid var(--line);
+}
+:root[data-theme='dark'] .insight-figures {
+  background: var(--line);
+}
+:root[data-theme='dark'] .insight-figures div {
+  background: #1f222e;
 }
 :root[data-theme='dark'] .insight-figures dt {
   color: var(--muted);
@@ -2818,12 +2827,6 @@
   --color-soft: #a1a3a7;
 }
 :root:not([data-theme='light']) {
-  --color-sea-dark: #95aef7;
-}
-:root:not([data-theme='light']) {
-  --color-sea-soft: #272b37;
-}
-:root:not([data-theme='light']) {
   --color-coral: #fe8c76;
 }
 :root:not([data-theme='light']) {
@@ -2877,6 +2880,9 @@
 :root:not([data-theme='light']) .search-results a:hover,
 :root:not([data-theme='light']) .search-results a:focus-visible {
   background: var(--aqua-light);
+}
+:root:not([data-theme='light']) .search-results li[aria-selected='true'] > a {
+  background: var(--hover-fill);
 }
 :root:not([data-theme='light']) .search-results small {
   color: var(--muted);
@@ -3128,6 +3134,12 @@
 :root:not([data-theme='light']) .visa-alert > b.expiring {
   color: #dda55e;
 }
+:root:not([data-theme='light']) .visa-alert .overdue {
+  color: var(--coral-text);
+}
+:root:not([data-theme='light']) .card > .visa-alert:last-child {
+  border-bottom: 0;
+}
 :root:not([data-theme='light']) .request-actions .neutral {
   background: var(--color-card);
 }
@@ -3369,8 +3381,14 @@
 :root:not([data-theme='light']) .breakdown small {
   color: var(--muted);
 }
-:root:not([data-theme='light']) .insight-figures div {
+:root:not([data-theme='light']) .insight-figures {
   border: 1px solid var(--line);
+}
+:root:not([data-theme='light']) .insight-figures {
+  background: var(--line);
+}
+:root:not([data-theme='light']) .insight-figures div {
+  background: #1f222e;
 }
 :root:not([data-theme='light']) .insight-figures dt {
   color: var(--muted);

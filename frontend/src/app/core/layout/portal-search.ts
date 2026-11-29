@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, DOCUMENT, ElementRef, inj
 import { Router, RouterLink } from '@angular/router';
 import { Avatar } from '../../shared/ui/avatar';
 import { Dismiss } from '../../shared/ui/dismiss';
-import { Icon } from '../../shared/ui/icon';
+import { Icon, IconName } from '../../shared/ui/icon';
 import { valueOr } from '../../shared/utils/resource';
 import { TeamApi } from '../../features/team/team-api';
 import { HrApi } from '../../features/hr/hr-api';
@@ -14,6 +14,9 @@ interface SearchResult {
   label: string;
   path: string;
   kind: 'Page' | 'Person';
+  // A page shows its rail icon, a person their photo or initials.
+  icon?: IconName;
+  photoUrl?: string;
 }
 
 const MAX_RESULTS = 6;
@@ -31,6 +34,7 @@ const MAX_RESULTS = 6;
       [attr.aria-controls]="resultsId()"
       aria-autocomplete="list"
       [attr.aria-expanded]="showsResults()"
+      [attr.aria-activedescendant]="showsResults() && results().length ? resultsId() + '-0' : undefined"
       [value]="query()"
       (input)="query.set(box.value); isOpen.set(true)"
       (focus)="isOpen.set(true)"
@@ -42,9 +46,15 @@ const MAX_RESULTS = 6;
     }
     @if (showsResults()) {
       <ul [id]="resultsId()" class="search-results" role="listbox" data-testid="search-results">
-        @for (result of results(); track result.path) {
-          <li role="option" aria-selected="false">
+        <!-- The first result is the one Enter opens, so it's marked. -->
+        @for (result of results(); track result.path; let index = $index) {
+          <li role="option" [id]="resultsId() + '-' + index" [attr.aria-selected]="index === 0">
             <a [routerLink]="result.path" (click)="close()">
+              @if (result.icon; as icon) {
+                <span class="leave-type-icon"><app-icon [name]="icon" [size]="17" /></span>
+              } @else {
+                <app-avatar [name]="result.label" [photoUrl]="result.photoUrl" />
+              }
               <span>{{ result.label }}</span>
               <small>{{ result.kind }}</small>
             </a>
@@ -100,14 +110,14 @@ export class PortalSearch {
     const needle = this.needle();
     const pages = this.items()
       .filter(({ label }) => label.toLowerCase().includes(needle))
-      .map(({ label, path }) => ({ label, path, kind: 'Page' as const }));
+      .map(({ label, path, icon }) => ({ label, path, icon, kind: 'Page' as const }));
     const people = [
-      ...valueOr(this.teamPeople, []).map(({ fullName, id }) => ({ fullName, path: `/team/${id}` })),
-      ...valueOr(this.everyone, []).map(({ fullName, id }) => ({ fullName, path: `/hr/people/${id}` })),
-      ...valueOr(this.company, []).map(({ fullName, id }) => ({ fullName, path: `/company/${id}` })),
+      ...valueOr(this.teamPeople, []).map(({ fullName, id, photoUrl }) => ({ fullName, photoUrl, path: `/team/${id}` })),
+      ...valueOr(this.everyone, []).map(({ fullName, id, photoUrl }) => ({ fullName, photoUrl, path: `/hr/people/${id}` })),
+      ...valueOr(this.company, []).map(({ fullName, id, photoUrl }) => ({ fullName, photoUrl, path: `/company/${id}` })),
     ]
       .filter(({ fullName }) => fullName.toLowerCase().includes(needle))
-      .map(({ fullName, path }) => ({ label: fullName, path, kind: 'Person' as const }));
+      .map(({ fullName, path, photoUrl }) => ({ label: fullName, path, photoUrl, kind: 'Person' as const }));
     return [...pages, ...people].slice(0, MAX_RESULTS);
   });
   protected readonly colleagues = computed(() =>

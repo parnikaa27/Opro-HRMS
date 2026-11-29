@@ -154,7 +154,7 @@ const overlaps = (first: LeaveRequest, second: LeaveRequest) => first.from <= se
               </div>
               <div><small>Dates</small><strong>{{ describeDates(request) }}</strong></div>
               <div><small>Duration</small><strong>{{ describeLength(request) }}</strong></div>
-              <div><small>{{ request.decisionNote ? 'Your note' : 'Reason' }}</small><strong>{{ request.decisionNote ?? request.reason }}</strong></div>
+              <div><small>{{ request.decisionNote ? 'Reason given' : 'Reason' }}</small><strong>{{ request.decisionNote ?? request.reason }}</strong></div>
               @if (isWaitingForHr(request)) {
                 <app-status-pill tone="late">Waiting for HR</app-status-pill>
               } @else if (request.status === 'pending') {

@@ -6,6 +6,7 @@ import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { MonthPicker } from '../../shared/ui/month-picker';
 import { maldivesToday, monthOf } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
+import { tabTitleFrom } from '../../shared/utils/tab-title';
 import { toAttendanceRow } from '../attendance/attendance-rows';
 import { AttendanceTable } from '../attendance/attendance-table';
 import { VisaCard } from '../dashboard/visa-card';
@@ -88,6 +89,7 @@ export class TeamMemberPage {
   private readonly types = inject(LeaveApi).types();
 
   protected readonly person = computed(() => valueOr(this.member, undefined));
+  private readonly tabTitle = tabTitleFrom(() => this.person()?.fullName);
   protected readonly isNotFound = computed(() => {
     const error = this.member.error()?.cause ?? this.member.error();
     return error instanceof HttpErrorResponse && error.status === HttpStatusCode.NotFound;

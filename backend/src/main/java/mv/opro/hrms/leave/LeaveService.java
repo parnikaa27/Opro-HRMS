@@ -177,7 +177,7 @@ public class LeaveService {
                 default -> " asked for ";
             };
             notifications.tell(employee.getManagerId(), Notification.Kind.APPROVAL, employee.getFullName() + asked + Wording.days(checked.days())
-                    + " of " + checked.type().getName().toLowerCase() + " " + Wording.when(application.from(), application.to()));
+                    + " of " + checked.type().getName().toLowerCase() + " " + Wording.when(application.from(), application.to()) + ".");
         }
         return request;
     }

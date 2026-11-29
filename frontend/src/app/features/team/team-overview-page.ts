@@ -60,7 +60,7 @@ const ATTENTION: Record<AttendanceStatus, number> = { absent: 0, incomplete: 1, 
           <div>
             <span>Pending requests</span>
             <strong data-testid="stat-pending">{{ pendingCount() }}</strong>
-            <small>{{ pendingCount() ? 'Needs your review' : 'All caught up' }}</small>
+            <small data-testid="pending-kinds">{{ pendingCount() ? pendingKinds() : 'All caught up' }}</small>
           </div>
         </div>
         <div class="stat-card">
@@ -267,6 +267,7 @@ export class TeamOverviewPage {
   private readonly leaveWaiting = computed(() => [...this.waiting.openLeave()].sort((first, second) => first.appliedOn.localeCompare(second.appliedOn)));
   protected readonly preview = computed(() => this.leaveWaiting().slice(0, PREVIEW_COUNT));
   protected readonly pendingCount = this.waiting.count;
+  protected readonly pendingKinds = this.waiting.summary;
   // Who needs a look comes first: not in, missing a punch, late. Then everyone else by name.
   protected readonly teamPreview = computed(() =>
     [...this.members()].sort((first, second) => ATTENTION[statusOf(first)] - ATTENTION[statusOf(second)] || first.fullName.localeCompare(second.fullName)).slice(0, TEAM_PREVIEW),

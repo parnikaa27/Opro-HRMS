@@ -16,10 +16,6 @@
   --color-soft: #626467;
   --color-navy: #1f2433;
 
-  --color-sea: #4057a8;
-  --color-sea-dark: #364889;
-  --color-sea-soft: #f0f2f6;
-  --color-on-sea: #ffffff;
   --color-coral: #b8442f;
   --color-coral-soft: #fff0ed;
   --color-ok: #2c7421;
@@ -139,12 +135,12 @@ body {
   border-radius: 8px;
   box-shadow: 0 15px 40px rgba(31, 37, 52, 0.18);
 
+  /* Pages and people share one row: their icon or face, the name, and what it is at the end. */
   a {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
-    padding: 9px 10px;
+    padding: 7px 10px;
     border-radius: 5px;
     color: var(--ink);
     font-weight: 600;
@@ -153,6 +149,15 @@ body {
     &:focus-visible {
       background: var(--aqua-light);
     }
+
+    > small {
+      margin-left: auto;
+    }
+  }
+
+  /* The result Enter opens. */
+  li[aria-selected='true'] > a {
+    background: var(--hover-fill);
   }
 
   small {
@@ -861,6 +866,18 @@ td span.confirm-ask {
   color: #95610e;
 }
 
+/* An overdue onboarding task count reads coral, like anything else past its date. */
+.visa-alert .overdue {
+  color: var(--coral-text);
+  font-weight: 600;
+}
+
+/* The last row of a list card ends on the card's padding, not on a rule. Visa alerts keep theirs: the All visas link
+   follows it. */
+.card > .visa-alert:last-child {
+  border-bottom: 0;
+}
+
 /* A people card opens the person from anywhere on it, since the whole card lifts under the pointer. Its contact lines
    sit above the link, so they can still be selected and copied. */
 .person-card .secondary-button::after {
@@ -1254,6 +1271,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
 /* The overview chart shows every working day of the month, so bars stretch to fill it and future days stay faint.
    Past days are a tint of today's green rather than a fixed pastel, so dark mode dims them under today's bar. */
 .chart-area i {
+  min-width: 0;
   max-width: none;
   background: color-mix(in oklab, var(--aqua-mark) 35%, var(--color-card));
 
@@ -1268,11 +1286,13 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   display: flex;
   flex-direction: column;
 
+  /* The gap between bars narrows on a small phone, so a month of bars still fits the card. Dates use the same gap. */
   .chart-area {
     flex: 1 0 105px;
     height: auto;
     margin-top: 20px;
     padding-top: 0;
+    gap: clamp(3px, 1.2%, 7px);
     background: linear-gradient(#f2f3f6 1px, transparent 1px) 0 0 / 100% 25%;
   }
 }
@@ -1280,7 +1300,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
 .chart-labels {
   display: grid;
   grid-template-columns: repeat(var(--bars), minmax(0, 1fr));
-  column-gap: 7px;
+  column-gap: clamp(3px, 1.2%, 7px);
   padding-inline: 4px;
 
   span {
@@ -2126,6 +2146,11 @@ app-quota-card > .card {
   margin-bottom: 16px;
 }
 
+/* The dashboard's cards while it loads, about as tall as the first ones it shows. */
+.insight-skeleton {
+  min-height: 240px;
+}
+
 .insight-label {
   margin: 16px 0 8px;
   color: var(--color-ink);
@@ -2149,6 +2174,11 @@ app-quota-card > .card {
     grid-template-columns: subgrid;
     align-items: center;
     font-size: 12px;
+  }
+
+  /* Without shares (sick leave by month) there's no fourth column to leave a gap for, so counts reach the edge. */
+  &:not(:has(small)) {
+    grid-template-columns: minmax(84px, 1fr) minmax(60px, 2fr) auto;
   }
 
   i {
@@ -2177,11 +2207,17 @@ app-quota-card > .card {
   }
 }
 
+/* A card's figures read as one strip with hairlines between them, like the figures at the top of the page. Each group
+   fills its rows, so no empty cell shows the line colour. */
 .insight-figures {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 1px;
   margin: 0 0 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--line);
 
   div {
     display: flex;
@@ -2189,8 +2225,7 @@ app-quota-card > .card {
     justify-content: space-between;
     gap: 2px;
     padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
+    background: white;
   }
 
   dt {
@@ -2249,6 +2284,12 @@ a.insight-row:hover span {
   gap: 10px;
   align-items: center;
   margin: 12px 0 16px;
+}
+
+/* What the report holds shares a line with its filter and exports, and takes the whole line on a phone. */
+.report-tools > .card-text {
+  flex: 1 1 320px;
+  margin: 0;
 }
 
 .report-exports {

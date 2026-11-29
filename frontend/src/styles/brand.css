@@ -322,12 +322,14 @@ main > :not(div) > * + .contents > .card:first-child,
     opacity: 0.22;
   }
 
+  /* The coordinates sit as far in and as low as the company line in the form's footer, on the same baseline. */
   span {
     position: absolute;
-    left: 28px;
-    bottom: 24px;
+    left: clamp(24px, 4vw, 44px);
+    bottom: clamp(24px, 4vw, 44px);
     color: rgba(255, 255, 255, 0.75);
     font-size: 13px;
+    line-height: 1.5;
     letter-spacing: 0.3px;
   }
 }
@@ -335,6 +337,13 @@ main > :not(div) > * + .contents > .card:first-child,
 @media (max-width: 860px) {
   .login {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a tablet the form keeps its desktop width in the middle, rather than stretching its rows across the screen. */
+  .login-pick {
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
   }
 
   .login-art {

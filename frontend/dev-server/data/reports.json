@@ -78,15 +78,15 @@
     "fileName": "attendance-2026-11",
     "columns": ["Name", "Days present", "Working days", "Late", "Missed", "Hours", "On time"],
     "rows": [
-      ["Ananya Iyer", 16, 16, 3, 2, "103h 09m", "81%"],
-      ["Arjun Reddy", 15, 15, 5, 1, "93h 36m", "67%"],
-      ["Karan Mehta", 16, 16, 1, 1, "109h 07m", "94%"],
-      ["Kavya Menon", 16, 16, 2, 2, "102h 00m", "88%"],
-      ["Priya Nair", 16, 16, 3, 1, "113h 37m", "81%"],
-      ["Rajesh Sharma", 16, 16, 2, 4, "86h 59m", "88%"],
-      ["Rohit Verma", 13, 16, 3, 4, "79h 18m", "77%"],
-      ["Sneha Kulkarni", 16, 16, 2, 1, "108h 52m", "88%"],
-      ["Vikram Singh", 16, 16, 3, 2, "105h 23m", "81%"]
+      ["Ananya Iyer", 9, 9, 1, 1, "55h 16m", "89%"],
+      ["Arjun Reddy", 8, 8, 3, 0, "55h 56m", "63%"],
+      ["Karan Mehta", 9, 9, 1, 0, "65h 25m", "89%"],
+      ["Kavya Menon", 9, 9, 1, 1, "53h 37m", "89%"],
+      ["Priya Nair", 9, 9, 1, 0, "65h 41m", "89%"],
+      ["Rajesh Sharma", 9, 9, 2, 1, "54h 54m", "78%"],
+      ["Rohit Verma", 7, 9, 2, 2, "48h 12m", "71%"],
+      ["Sneha Kulkarni", 9, 9, 1, 0, "64h 36m", "89%"],
+      ["Vikram Singh", 9, 9, 0, 1, "57h 27m", "100%"]
     ]
   },
   "papers": {

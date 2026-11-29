@@ -83,7 +83,7 @@ describe('ApprovalsPage', () => {
     click(root, 'tab-approved');
     expect(texts(root, 'leave-row')).toEqual(['KM Karan Mehta Annual leave · Submitted 11 days ago Decided by Rajesh Sharma on 5 Nov Dates 23 December 2026 Duration 1 day Reason Trip Approved']);
     click(root, 'tab-rejected');
-    expect(texts(root, 'leave-row')[0]).toContain('Your note Audit week Declined');
+    expect(texts(root, 'leave-row')[0]).toContain('Reason given Audit week Declined');
   });
 
   it('approves in one click and reloads', async () => {

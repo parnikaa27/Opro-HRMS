@@ -9,7 +9,10 @@ import { RouteProgress } from './shared/ui/route-progress';
   selector: 'app-root',
   imports: [NgOptimizedImage, RouteProgress, RouterOutlet],
   template: `
-    <app-route-progress />
+    <!-- The splash covers the first page, so the top line only starts with the next one. -->
+    @if (!isStarting()) {
+      <app-route-progress />
+    }
     <!-- The same splash index.html opens with, kept up until the first page is ready. Working out who is signed in can
          take a moment on a slow connection, and a blank screen reads as broken. -->
     @if (isStarting()) {

@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import mv.opro.hrms.attendance.AttendanceDay;
 import mv.opro.hrms.attendance.AttendanceService;
+import mv.opro.hrms.common.ApiException;
 import mv.opro.hrms.employee.EmergencyContact;
 import mv.opro.hrms.employee.Employee;
 import mv.opro.hrms.employee.EmployeeResponse;
@@ -25,6 +26,7 @@ import mv.opro.hrms.employee.VisaRepository;
 import mv.opro.hrms.leave.BalanceAdjustment;
 import mv.opro.hrms.leave.LeaveService;
 import mv.opro.hrms.session.CurrentUser;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -165,7 +167,10 @@ class HrPeopleController {
 
     @PutMapping("/api/hr/employees/{id}/visa")
     EmployeeResponse.VisaResponse visa(@PathVariable String id, @Valid @RequestBody VisaBody body) {
-        hr.require(currentUser.get());
+        Employee me = hr.require(currentUser.get());
+        if (id.equals(me.getId())) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Another HR person updates your own papers.");
+        }
         return EmployeeResponse.VisaResponse.of(hrPeople.saveVisa(id, body.papers()));
     }
 

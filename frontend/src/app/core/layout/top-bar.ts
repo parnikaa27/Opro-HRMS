@@ -39,7 +39,7 @@ const VIEW_OPTIONS: readonly { value: PortalView; label: string }[] = [
           </div>
         }
         <app-notifications-menu />
-        <app-profile-menu [view]="view()" />
+        <app-profile-menu />
       </div>
     </header>
   `,

@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../../shared/ui/icon';
-import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { StatusPill } from '../../shared/ui/status-pill';
 import { formatCompactDate, formatMonth, formatShortDate } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
@@ -11,12 +10,13 @@ import { InsightsApi } from './insights-api';
 
 const SHORT_MONTH = 3;
 const PERCENT = 100;
+const LOADING_LABELS = ['Employees', 'New joiners', 'Left', 'In today'];
 
 // The executive dashboard: workforce, today's attendance, leave, compliance and people events, as the server
 // counted them. Shared by HR and super admins; only the links to a person's page differ.
 @Component({
   selector: 'app-dashboard-page',
-  imports: [Breakdown, Icon, ListSkeleton, RouterLink, StatusPill],
+  imports: [Breakdown, Icon, RouterLink, StatusPill],
   template: `
     <div class="page-view">
       <div class="page-title">
@@ -24,13 +24,24 @@ const PERCENT = 100;
           <h1>Opro at a glance</h1>
           <p>Headcount, attendance, leave, papers and upcoming dates.</p>
         </div>
-        <a class="secondary-button" [routerLink]="reportsLink()" data-testid="open-reports"><app-icon name="download" [size]="17" /> Reports</a>
+        <a class="text-link" [routerLink]="reportsLink()" data-testid="open-reports">All reports <app-icon name="arrow" [size]="15" /></a>
       </div>
 
       @if (figures.error()) {
         <p class="attendance-off">The dashboard didn't load. Refresh the page to try again.</p>
       } @else if (figures.isLoading() && !data()) {
-        <app-list-skeleton [count]="4" />
+        <!-- The page's own shape while it loads, so nothing jumps when the figures land. -->
+        <div aria-busy="true" aria-label="Loading" data-testid="list-loading">
+          <div class="manager-stats is-loading">
+            @for (label of loadingLabels; track label) {
+              <div class="stat-card"><div><span>{{ label }}</span><strong></strong><small></small></div></div>
+            }
+          </div>
+          <div class="insight-grid">
+            <section class="card card-pad insight-skeleton"><span class="skeleton-line block h-4 w-1/3"></span></section>
+            <section class="card card-pad insight-skeleton"><span class="skeleton-line block h-4 w-1/3"></span></section>
+          </div>
+        </div>
       } @else if (data(); as data) {
         <div class="manager-stats">
           <div class="stat-card">
@@ -177,6 +188,7 @@ export class DashboardPage {
 
   protected readonly figures = this.api.dashboard();
   protected readonly data = computed(() => valueOr(this.figures, undefined));
+  protected readonly loadingLabels = LOADING_LABELS;
   protected readonly inPercent = computed(() => {
     const data = this.data();
     return data?.workforce.total ? Math.round((data.presence.present / data.workforce.total) * PERCENT) : 0;

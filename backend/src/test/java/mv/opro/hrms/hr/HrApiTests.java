@@ -193,6 +193,17 @@ class HrApiTests {
         assertThat(notificationsOf("OPR-0028")).containsExactly("HR updated your visa and work permit details. Expiry reminders follow the new dates.");
     }
 
+    @Test
+    void refusesPapersOnTheirOwnRecordAndForAMaldivian() throws Exception {
+        String visa = """
+                {"workPermitNumber":"WP-2026-1","visaNumber":"MV-EV-1","passportLast4":"AB12","passportExpiry":"2031-01-01",
+                 "visaIssuedOn":"2026-11-15","visaExpiry":"2027-11-14"}""";
+
+        assertThat(ananya.put("/api/hr/employees/OPR-0002/visa", visa).body()).isEqualTo("{\"message\":\"Another HR person updates your own papers.\"}");
+        assertThat(ananya.put("/api/hr/employees/OPR-0011/visa", visa).body()).isEqualTo("{\"message\":\"Maldivians don't need a visa or work permit.\"}");
+        assertThat(jdbc.queryForObject("select count(*) from visa where employee_id = 'OPR-0011'", Integer.class)).isZero();
+    }
+
     // Leave
 
     @Test

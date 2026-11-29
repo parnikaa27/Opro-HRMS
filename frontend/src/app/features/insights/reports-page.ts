@@ -37,11 +37,11 @@ const FIGURE = /^-?[\d.]+%?$|^\d+h \d{2}m$/;
             <button type="button" role="tab" [class.active]="kind() === report.kind" [attr.aria-selected]="kind() === report.kind" (click)="kind.set(report.kind)" [attr.data-testid]="'report-' + report.kind">{{ report.label }}</button>
           }
         </div>
-        <p class="card-text">{{ about() }}</p>
-
         <div class="report-tools">
+          <p class="card-text">{{ about() }}</p>
           @if (kind() === 'movement' || kind() === 'leave') {
             <label class="filter-chip">
+              <app-icon name="calendar" [size]="16" />
               <select #picked aria-label="Year" (change)="year.set(+picked.value)" data-testid="report-year">
                 @for (option of years; track option) {
                   <option [value]="option" [selected]="option === year()">{{ option }}</option>

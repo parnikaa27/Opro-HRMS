@@ -1,5 +1,5 @@
 {
-  "today": "2026-11-21",
+  "today": "2026-11-12",
   "workforce": {
     "total": 9,
     "joiners": 0,
@@ -10,17 +10,17 @@
   },
   "presence": {
     "present": 9,
-    "late": 1,
+    "late": 2,
     "absent": 0,
     "onLeave": 0,
-    "fromHome": 1,
+    "fromHome": 0,
     "atResort": 0
   },
   "month": {
     "month": "2026-11",
     "attendancePercent": 98,
-    "lateCount": 24,
-    "onTimePercent": 83
+    "lateCount": 12,
+    "onTimePercent": 85
   },
   "mix": {
     "origin": [
@@ -102,7 +102,7 @@
     ]
   },
   "leave": {
-    "pending": 5,
+    "pending": 4,
     "annualUsedPercent": 45,
     "sickByMonth": [
       {

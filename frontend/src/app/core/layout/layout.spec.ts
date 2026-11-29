@@ -36,7 +36,13 @@ describe('app shell', () => {
     return document.body;
   };
 
-  const navLabels = (page: HTMLElement) => [...page.querySelectorAll('.sidebar nav a')].map((link) => text(link));
+  // What the rail shows. The words only a screen reader hears are checked on their own.
+  const navLabels = (page: HTMLElement) =>
+    [...page.querySelectorAll('.sidebar nav a')].map((link) => {
+      const shown = link.cloneNode(true) as HTMLElement;
+      shown.querySelectorAll('.sr-only').forEach((hidden) => hidden.remove());
+      return text(shown);
+    });
 
   it('gives employees the personal nav, no view switch, and the footer', async () => {
     session.user.set(employee());
@@ -46,7 +52,7 @@ describe('app shell', () => {
     expect(page.querySelector('.role-switch')).toBeNull();
     expect(text(page.querySelector('footer') as HTMLElement)).toContain('Opro Pvt Ltd · Malé, Republic of Maldives');
     expect(text(page.querySelector('.location-card') as HTMLElement)).toBe('Current office Hulhumalé, Maldives');
-    expect(text(page.querySelector('.profile-button') as HTMLElement)).toBe('AR Arjun Reddy Employee · OPR-0018');
+    expect(text(page.querySelector('.profile-button') as HTMLElement)).toBe('AR Arjun Reddy Site Engineer');
   });
 
   it('gives managers the team nav with a count of what is waiting', async () => {
@@ -59,6 +65,7 @@ describe('app shell', () => {
     });
 
     expect(navLabels(page)).toEqual(['Overview', 'People', 'Attendance', 'Leave 5', 'Calendar', 'Performance']);
+    expect(page.querySelector('[data-testid=nav-leave] .sr-only')?.textContent).toBe(', 5 waiting');
     expect(page.querySelector('[data-testid=view-team]')?.getAttribute('aria-pressed')).toBe('true');
     expect(text(page.querySelector('.profile-button small') as HTMLElement)).toBe('Operations Manager');
   });
@@ -216,7 +223,10 @@ describe('app shell', () => {
     input.dispatchEvent(new Event('input'));
     TestBed.tick();
     await respond(http, { '/api/team': [{ ...employee({ id: 'OPR-0021', fullName: 'Rohit Verma' }) }] });
-    expect(texts(page, 'search-results')).toEqual(['Rohit Verma Person']);
+    expect(texts(page, 'search-results')).toEqual(['RV Rohit Verma Person']);
+    // Enter opens the first result, so that's the one marked.
+    expect(page.querySelector('#search-results-0')?.getAttribute('aria-selected')).toBe('true');
+    expect(input.getAttribute('aria-activedescendant')).toBe('search-results-0');
 
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     await settle();

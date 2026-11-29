@@ -1,11 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-export type Tone = 'ok' | 'late' | 'danger' | 'leave' | 'sea' | 'neutral';
+export type Tone = 'ok' | 'late' | 'danger' | 'leave' | 'neutral';
 
 // Maps our meaning onto the pill colours the design defines.
 const VARIANT: Record<Tone, string> = {
   ok: '',
-  sea: '',
   late: 'late',
   danger: 'declined',
   leave: 'on-leave',

@@ -20,7 +20,7 @@ import { HrApi } from './hr-api';
           <h1>Announcements</h1>
           <p>Short notes everyone sees on their overview. A new one also lands in their notifications.</p>
         </div>
-        <button type="button" class="primary-button" (click)="editing.set({})" data-testid="new-announcement"><app-icon name="plus" [size]="17" /> New announcement</button>
+        <button type="button" class="primary-button compact" (click)="editing.set({})" data-testid="new-announcement"><app-icon name="plus" [size]="17" /> New announcement</button>
       </div>
 
       <section class="card request-history">

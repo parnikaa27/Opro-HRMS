@@ -138,6 +138,11 @@ public class Employee {
         return nationality;
     }
 
+    // Anyone who isn't Maldivian works on a visa and work permit.
+    public boolean isExpatriate() {
+        return !"Maldivian".equalsIgnoreCase(nationality);
+    }
+
     public String getWorkLocation() {
         return workLocation;
     }

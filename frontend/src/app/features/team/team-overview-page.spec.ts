@@ -103,6 +103,7 @@ describe('TeamOverviewPage', () => {
     const root = fixture.nativeElement as HTMLElement;
 
     expect(stat(root, 'pending')).toBe('6');
+    expect(text(root.querySelector('[data-testid=pending-kinds]') as HTMLElement)).toBe('2 leave, 1 punch fix, 1 home day, 2 overtime');
     expect(texts(root, 'pending-leave').some((row) => row.includes('Sana Ali'))).toBe(false);
   });
 

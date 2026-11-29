@@ -151,7 +151,7 @@ class TeamApiTests {
 
         assertThat(notificationsOf("OPR-0004")).startsWith(
                 "Arjun Reddy asked for a punch fix (forgot to punch) on 10 November",
-                "Arjun Reddy asked for 5 days of annual leave from 6 December");
+                "Arjun Reddy asked for 5 days of annual leave from 6 December.");
     }
 
     @Test

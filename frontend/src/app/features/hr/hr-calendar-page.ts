@@ -34,7 +34,7 @@ const byDate = <T extends { date: string }>(items: readonly T[]) => [...items].s
         </div>
       </div>
 
-      <div class="employee-grid">
+      <div class="employee-grid items-start">
         <section class="card request-history">
           <div class="card-heading">
             <div><h2>Public holidays in {{ year() }}</h2></div>

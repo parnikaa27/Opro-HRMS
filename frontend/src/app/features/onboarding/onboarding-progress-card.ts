@@ -19,7 +19,7 @@ import { OnboardingApi, progress } from './onboarding-api';
             <app-avatar [name]="joiner.employeeName" />
             <div>
               <strong>{{ joiner.employeeName }}</strong>
-              <span>Joined {{ formatShortDate(joiner.startsOn) }} · {{ progress(joiner) }}{{ overdue(joiner) ? ' · ' + overdue(joiner) + ' overdue' : '' }}</span>
+              <span>Joined {{ formatShortDate(joiner.startsOn) }} · {{ progress(joiner) }}@if (overdue(joiner); as late) { · <b class="overdue">{{ late }} overdue</b>}</span>
             </div>
           </a>
         }

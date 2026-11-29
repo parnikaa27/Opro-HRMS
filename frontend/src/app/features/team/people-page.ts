@@ -88,8 +88,8 @@ export class PeoplePage {
     const isIn = (day: TeamMember['today']) => day !== undefined && day.punches.length > 0 && day.status !== 'absent';
     return [
       { label: 'at the office', tone: 'ok' as const, count: count((day) => isIn(day) && (day?.workMode ?? 'office') === 'office') },
-      { label: 'from home', tone: 'sea' as const, count: count((day) => isIn(day) && day?.workMode === 'home') },
-      { label: 'at a resort', tone: 'sea' as const, count: count((day) => isIn(day) && day?.workMode === 'resort') },
+      { label: 'from home', tone: 'ok' as const, count: count((day) => isIn(day) && day?.workMode === 'home') },
+      { label: 'at a resort', tone: 'ok' as const, count: count((day) => isIn(day) && day?.workMode === 'resort') },
       { label: 'on leave', tone: 'leave' as const, count: count((day) => day?.status === 'on-leave') },
       { label: 'not in', tone: 'neutral' as const, count: count((day) => !isIn(day) && day?.status !== 'on-leave') },
     ];

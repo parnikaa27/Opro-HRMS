@@ -99,6 +99,18 @@ describe('insights pages', () => {
       expect(root.querySelector('[data-testid=open-reports]')?.getAttribute('href')).toBe('/company/reports');
     });
 
+    it('keeps the page’s shape while it loads, with the figures’ names but no figures', async () => {
+      const fixture = TestBed.createComponent(DashboardPage);
+      await settle();
+      const root = fixture.nativeElement as HTMLElement;
+
+      const strip = root.querySelector('[data-testid=list-loading] .manager-stats') as HTMLElement;
+      expect(strip.classList).toContain('is-loading');
+      expect(text(strip)).toBe('Employees New joiners Left In today');
+      expect(root.querySelectorAll('.insight-skeleton')).toHaveLength(2);
+      http.expectOne('/api/insights/dashboard');
+    });
+
     it('says so when it fails to load', async () => {
       const fixture = TestBed.createComponent(DashboardPage);
       await fail(http, '/api/insights/dashboard');

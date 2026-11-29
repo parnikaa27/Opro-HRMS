@@ -36,7 +36,7 @@ import { PortalSearch } from './portal-search';
             <app-icon [name]="item.icon" [size]="19" [strokeWidth]="1.8" />
             <span>{{ item.label }}</span>
             @if (item.badge && badges()[item.badge]; as count) {
-              <b [attr.aria-label]="count + ' waiting'">{{ count }}</b>
+              <b aria-hidden="true">{{ count }}</b><span class="sr-only">, {{ count }} waiting</span>
             }
           </a>
         }
@@ -47,7 +47,7 @@ import { PortalSearch } from './portal-search';
           <span>Help &amp; support</span>
         </a>
         <div class="location-card">
-          <div class="location-icon"><app-icon name="mapPin" [size]="18" /></div>
+          <div class="location-icon"><app-icon name="mapPin" [size]="19" /></div>
           <div>
             <span>Current office</span>
             <strong>{{ office() }}</strong>
