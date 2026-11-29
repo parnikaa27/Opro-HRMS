@@ -61,16 +61,16 @@
     "fileName": "leave-2026",
     "columns": ["Name", "Leave type", "From", "To", "Days", "Status"],
     "rows": [
-      ["Karan Mehta", "Annual leave", "2026-10-12", "2026-10-15", 4.0, "approved"],
-      ["Sneha Kulkarni", "Sick leave", "2026-10-21", "2026-10-21", 1.0, "approved"],
-      ["Vikram Singh", "Sick leave", "2026-11-02", "2026-11-02", 1.0, "cancelled"],
-      ["Arjun Reddy", "Sick leave", "2026-11-04", "2026-11-04", 1.0, "approved"],
-      ["Karan Mehta", "Annual leave", "2026-11-18", "2026-11-24", 6.0, "pending"],
-      ["Rohit Verma", "Family responsibility leave", "2026-11-18", "2026-11-18", 0.5, "pending"],
-      ["Sneha Kulkarni", "Annual leave", "2026-11-22", "2026-11-24", 3.0, "pending"],
-      ["Kavya Menon", "Annual leave", "2026-11-26", "2026-11-26", 1.0, "rejected"],
-      ["Vikram Singh", "Annual leave", "2026-12-06", "2026-12-10", 5.0, "pending"],
-      ["Priya Nair", "Annual leave", "2026-12-20", "2026-12-31", 8.0, "pending"]
+      ["Karan Mehta", "Annual leave", "2026-10-12", "2026-10-15", 4.0, "Approved"],
+      ["Sneha Kulkarni", "Sick leave", "2026-10-21", "2026-10-21", 1.0, "Approved"],
+      ["Vikram Singh", "Sick leave", "2026-11-02", "2026-11-02", 1.0, "Cancelled"],
+      ["Arjun Reddy", "Sick leave", "2026-11-04", "2026-11-04", 1.0, "Approved"],
+      ["Karan Mehta", "Annual leave", "2026-11-18", "2026-11-24", 6.0, "Pending"],
+      ["Rohit Verma", "Family responsibility leave", "2026-11-18", "2026-11-18", 0.5, "Pending"],
+      ["Sneha Kulkarni", "Annual leave", "2026-11-22", "2026-11-24", 3.0, "Pending"],
+      ["Kavya Menon", "Annual leave", "2026-11-26", "2026-11-26", 1.0, "Declined"],
+      ["Vikram Singh", "Annual leave", "2026-12-06", "2026-12-10", 5.0, "Pending"],
+      ["Priya Nair", "Annual leave", "2026-12-20", "2026-12-31", 8.0, "Pending"]
     ]
   },
   "attendance": {

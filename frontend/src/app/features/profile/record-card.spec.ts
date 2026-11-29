@@ -35,7 +35,7 @@ describe('RecordCard', () => {
     expect(texts(root, 'my-bank')[0]).toBe('Bank details Bank of Maldives · Arjun Reddy · •••• 3456 · MVR Sent back: Name is cut off Sent back');
     expect(texts(root, 'my-insurance')[0]).toContain('None through Opro');
     expect(texts(root, 'my-education')).toEqual(['BTech Osmania University, 2016']);
-    expect(texts(root, 'my-experience')).toEqual(['Site Engineer, L&T Construction 01 Jul 2016 to 30 Nov 2023']);
+    expect(texts(root, 'my-experience')).toEqual(['Site Engineer, L&T Construction 1 Jul 2016 to 30 Nov 2023']);
   });
 
   it('sends new bank details to HR, checking the number first', async () => {

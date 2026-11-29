@@ -42,6 +42,8 @@
 body {
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+  /* No word left alone on the last line of a paragraph. */
+  text-wrap: pretty;
 }
 
 :focus-visible {
@@ -87,11 +89,34 @@ body {
 
 @layer components {
   .id-side {
-    @apply @container flex aspect-[85.6/54] w-full max-w-[26rem] break-inside-avoid flex-col overflow-hidden rounded-2xl border border-line bg-card text-ink shadow-lift [print-color-adjust:exact] print:w-[85.6mm] print:rounded-[3mm] print:shadow-none;
+    @apply @container flex aspect-[85.6/54] w-full max-w-[26rem] min-w-0 break-inside-avoid flex-col overflow-clip rounded-2xl border border-line bg-card text-ink shadow-lift [--id-floor:11px] [print-color-adjust:exact] print:w-[85.6mm] print:rounded-[3mm] print:shadow-none print:[--id-floor:0px];
   }
 
   .field-error {
     @apply mt-1.5 text-sm text-danger;
+  }
+}
+
+/* The footer's logo keeps its shape and its links stay whole. Between 621 and 1100px its four parts don't fit on one
+   line, so the company line takes a row of its own under the others instead of every part breaking mid-phrase. */
+.site-footer app-logo {
+  flex: none;
+}
+
+.site-footer a {
+  white-space: nowrap;
+}
+
+@media (min-width: 621px) and (max-width: 1100px) {
+  .site-footer {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding-block: 18px;
+
+    > p {
+      order: 3;
+      flex-basis: 100%;
+    }
   }
 }
 
@@ -148,6 +173,53 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+}
+
+/* The phone menu opens over the page. While it's open the page under it stays still, while it's closed its links are
+   out of the keyboard's reach as well as off the screen, and its close button is the size of the one that opened it. */
+@media (max-width: 860px) {
+  :root:has(.sidebar.open) {
+    overflow: hidden;
+  }
+
+  .sidebar-backdrop {
+    touch-action: none;
+  }
+
+  .sidebar:not(.open) {
+    visibility: hidden;
+    transition:
+      transform 0.3s var(--ease-out),
+      visibility 0s 0.3s;
+  }
+
+  .mobile-close {
+    width: 36px;
+    height: 36px;
+    margin-right: -8px;
+    border-radius: 5px;
+  }
+}
+
+/* Phones have no room for search in the header, so it sits at the top of the menu. Wider screens use the header's. */
+.sidebar > .header-search {
+  width: auto;
+  margin: -14px 0 22px;
+}
+
+@media (min-width: 861px) {
+  .sidebar > .header-search {
+    display: none;
+  }
+}
+
+/* The menu is narrow, so a colleague's email takes the avatar's room rather than breaking mid-address. */
+.sidebar .search-results .search-colleague {
+  grid-template-columns: minmax(0, 1fr);
+
+  > app-avatar {
+    display: none;
+  }
 }
 
 /* The design has no colleague lookup. A colleague isn't a page to open: their name and role, and their email to write to. */
@@ -377,8 +449,17 @@ body {
 @media (max-width: 860px) {
   .employee-grid,
   .manager-grid,
+  .manager-grid.bottom,
   .calendar-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On phones the design tightens the overview's two columns to 15px, so its side cards sat closer to the main ones than
+   cards do to each other. */
+@media (max-width: 620px) {
+  .employee-grid {
+    gap: 19px;
   }
 }
 
@@ -404,6 +485,21 @@ dialog.modal {
   [role='alert'] {
     color: var(--coral-text);
     font-size: 12px;
+  }
+}
+
+/* On phones a long dialog keeps its close button in reach while it scrolls, and gives its fields more of the width. */
+@media (max-width: 620px) {
+  dialog.modal {
+    padding: 22px 18px;
+  }
+
+  dialog.modal > .modal-close {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    float: right;
+    margin: -6px -6px 0 12px;
   }
 }
 
@@ -498,6 +594,22 @@ dialog.modal {
   align-items: center;
 }
 
+/* On phones whatever sits beside a page's title takes the full width under it, as the design's single title button
+   does: two buttons share the row, and a search gets one of its own. */
+@media (max-width: 620px) {
+  .page-title > :not(:first-child) {
+    align-self: stretch;
+  }
+
+  .title-actions > * {
+    flex: 1 1 auto;
+  }
+
+  .title-actions > .header-search {
+    flex-basis: 100%;
+  }
+}
+
 .filter-chip select {
   appearance: none;
   border: 0;
@@ -506,6 +618,21 @@ dialog.modal {
   font: inherit;
   padding: 0 2px;
   cursor: pointer;
+}
+
+/* A chip that holds a select (the month, a report's year) is all select from top to bottom, so a tap anywhere on its
+   height opens it, at the chip's usual 34px. */
+.filter-chip:has(select) {
+  padding-block: 0;
+
+  select {
+    padding-block: 7px;
+  }
+}
+
+/* A list card without a heading (HR's announcements) opens on its first row, not on a rule 20px down. */
+.request-history > .history-row:first-child {
+  border-top: 0;
 }
 
 /* Cancelling a request from the history row, which the design doesn't show. */
@@ -850,12 +977,49 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   margin-top: 19px;
 }
 
-/* The overview chart shows every working day of the month, so bars stretch to fill it and future days stay faint. */
+/* The overview chart shows every working day of the month, so bars stretch to fill it and future days stay faint.
+   Past days are a tint of today's green rather than a fixed pastel, so dark mode dims them under today's bar. */
 .chart-area i {
   max-width: none;
+  background: color-mix(in oklab, var(--aqua-mark) 35%, var(--color-card));
 
   &.future {
     background: #f1f2f5;
+  }
+}
+
+/* The chart fills its card beside the visa alerts. Its guides mark 100, 75, 50 and 25%, and each date sits under the
+   bar it names, on a grid of one column per bar (--bars). */
+.team-attendance {
+  display: flex;
+  flex-direction: column;
+
+  .chart-area {
+    flex: 1 0 105px;
+    height: auto;
+    margin-top: 20px;
+    padding-top: 0;
+    background: linear-gradient(#f2f3f6 1px, transparent 1px) 0 0 / 100% 25%;
+  }
+}
+
+.chart-labels {
+  display: grid;
+  grid-template-columns: repeat(var(--bars), minmax(0, 1fr));
+  column-gap: 7px;
+  padding-inline: 4px;
+
+  span {
+    justify-self: center;
+    white-space: nowrap;
+  }
+
+  span:first-child {
+    justify-self: start;
+  }
+
+  span:last-child {
+    justify-self: end;
   }
 }
 
@@ -990,6 +1154,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
     color: var(--ink);
     background: white;
     font-size: 14px;
+    font-weight: 400;
 
     &:focus {
       border-color: var(--aqua);
@@ -1378,6 +1543,27 @@ app-punch-button {
   }
 }
 
+/* Between 621 and 1100px the design's 600px minimum is wider than the card, so a table's last column (Left, Status,
+   HR's Edit and Remove) hid past the card's edge. Tables that stack on phones fit the card here instead, with tighter
+   cells. The first cell keeps the card's 20px edge. A report is a spreadsheet's worth of columns, so it still scrolls. */
+@media (min-width: 621px) and (max-width: 1100px) {
+  .table-wrap table.stacks:not(.report-table) {
+    min-width: 0;
+
+    :is(th, td) {
+      padding-inline: 12px;
+    }
+
+    :is(th, td):first-child {
+      padding-left: 20px;
+    }
+
+    .status-pill {
+      white-space: normal;
+    }
+  }
+}
+
 /* Edit and Remove side by side in a table's last cell. It stays a table cell, so its divider lines up with the row's. */
 td.row-actions {
   white-space: nowrap;
@@ -1455,20 +1641,27 @@ td.row-actions {
       display: none;
     }
 
+    /* In sentence case, like every other label on a phone. Capitals repeated under every value would shout. */
     td[data-label]::before {
       content: attr(data-label);
       display: block;
       margin-bottom: 2px;
       color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-size: 12px;
+      font-weight: 500;
     }
   }
 }
 
-/* Eight request tabs don't fit a tablet, let alone a phone. They stay on one line and the strip scrolls sideways. The
-   strip clips anything outside it, so a tab's focus ring is drawn inside the tab. */
+/* Eight request tabs don't fit a tablet, let alone a phone. They stay on one line and the strip scrolls sideways, out
+   to the card's edges so no tab is cut off inside it. The strip clips anything outside it, so a tab's focus ring is
+   drawn inside the tab. */
+.all-requests > .request-tabs {
+  margin-inline: -20px;
+  padding-inline: 20px;
+  scroll-padding-inline: 20px;
+}
+
 .request-tabs {
   overflow-x: auto;
   scrollbar-width: none;
@@ -1483,6 +1676,28 @@ td.row-actions {
   }
 }
 
+/* "Your time off" on the overview: below 1100px the card no longer has to match the visa card beside it, and the
+   other balances stay near their numbers instead of 500px away. On phones they go under the big number, so "Family
+   responsibility leave" keeps one line. */
+@media (max-width: 1100px) {
+  .balance-card,
+  .visa-card {
+    min-height: 0;
+  }
+
+  .mini-stats {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 620px) {
+  .leave-stats {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+}
+
 /* Two balance rings, then every type in the balance table below, so the design's third card has nothing left to show. Phones already stack them. */
 @media (min-width: 621px) {
   .leave-balance-row {
@@ -1491,9 +1706,12 @@ td.row-actions {
 }
 
 /* With the sidebar still showing, the design's side column (staff card, visa, flights) needs 290px it doesn't get below
-   about 1100px. It moves under the main column, two cards across, the way the design lays it out below 860px. */
+   about 1100px. It moves under the main column, two cards across, the way the design lays it out below 860px.
+   The HOD's overview stacks the same way, so a leave request keeps its row instead of wrapping over three lines. */
 @media (min-width: 861px) and (max-width: 1100px) {
-  .employee-grid {
+  .employee-grid,
+  .manager-grid,
+  .manager-grid.bottom {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1571,7 +1789,8 @@ app-quota-card > .card {
   margin-top: 19px;
 }
 
-/* The executive dashboard and reports, which the design doesn't have. Cards in two even columns, one on narrow screens. */
+/* The executive dashboard and reports, which the design doesn't have. Cards in two even columns, one below 1100px,
+   where two columns beside the side rail leave each figure box too narrow for its label. */
 .insight-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1579,7 +1798,7 @@ app-quota-card > .card {
   gap: 19px;
   margin-top: 19px;
 
-  @media (max-width: 860px) {
+  @media (max-width: 1100px) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1668,6 +1887,19 @@ app-quota-card > .card {
     font: 650 19px 'Hanken Grotesk Variable';
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* A report's columns of figures line up on the right. On phones each value sits under its label instead. */
+@media (min-width: 621px) {
+  .report-table :is(th, td).num {
+    text-align: right;
+  }
+}
+
+/* A row of two figures (rated 4 or 5, up for promotion) shares the width, rather than leaving a hole where a third
+   would be. */
+.insight-figures:has(> :nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .insight-row {
@@ -2283,7 +2515,13 @@ label.check-label {
   }
 }
 
-/* One joiner on the HOD's onboarding card, separated from the next. */
+/* One joiner on the HOD's onboarding card, separated from the next. Their line takes the width it needs and the buddy
+   picker goes under it, rather than squeezing it into three lines. */
+.onboarding-joiner > .card-heading {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
 .onboarding-joiner + .onboarding-joiner {
   margin-top: 16px;
   padding-top: 16px;

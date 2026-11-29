@@ -24,7 +24,7 @@ describe('AttendanceTable', () => {
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
 
-    expect([...root.querySelectorAll('td[data-empty]')].map((cell) => cell.getAttribute('data-label'))).toEqual(['PUNCH IN', 'PUNCH OUT', 'WORK HOURS']);
+    expect([...root.querySelectorAll('td[data-empty]')].map((cell) => cell.getAttribute('data-label'))).toEqual(['Punch in', 'Punch out', 'Work hours']);
   });
 
   it('shows every day without a page size', async () => {

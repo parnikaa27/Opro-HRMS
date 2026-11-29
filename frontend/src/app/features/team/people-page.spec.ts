@@ -87,7 +87,7 @@ describe('PeoplePage', () => {
     click(root, 'show-former');
     await respond(http, { '/api/hr/employees?include=former': [...MEMBERS, employee({ id: 'G', fullName: 'Kavya Menon', lastDay: '2026-11-01' })] });
 
-    expect(texts(root, 'person-card').find((card) => card.includes('Kavya'))).toContain('Left 01 Nov 2026');
+    expect(texts(root, 'person-card').find((card) => card.includes('Kavya'))).toContain('Left 1 Nov 2026');
   });
 
   it('has an empty state and an error state', async () => {

@@ -36,6 +36,7 @@ const NO_RECORD = Number.MIN_SAFE_INTEGER;
         <app-list-skeleton [count]="4" />
       } @else {
         <section class="card full-table">
+          <div class="card-heading"><div><h2>Expatriate staff</h2></div></div>
           <div class="table-wrap">
             <table class="stacks">
               <thead>
@@ -46,11 +47,11 @@ const NO_RECORD = Number.MIN_SAFE_INTEGER;
                   <tr data-testid="visa-row">
                     <td><a class="person-cell" [routerLink]="['/hr/people', person.id]"><app-avatar [name]="person.fullName" /><span><strong>{{ person.fullName }}</strong></span></a></td>
                     @if (person.visa; as visa) {
-                      <td data-label="VISA">{{ visa.visaNumber }}</td>
-                      <td data-label="VISA EXPIRES">{{ formatCompactDate(visa.visaExpiry) }} <app-status-pill [tone]="pill(visa.visaExpiry).tone">{{ pill(visa.visaExpiry).label }}</app-status-pill></td>
-                      <td data-label="PASSPORT EXPIRES">{{ formatCompactDate(visa.passportExpiry) }} <app-status-pill [tone]="pill(visa.passportExpiry).tone">{{ pill(visa.passportExpiry).label }}</app-status-pill></td>
+                      <td data-label="Visa">{{ visa.visaNumber }}</td>
+                      <td data-label="Visa expires">{{ formatCompactDate(visa.visaExpiry) }} <app-status-pill [tone]="pill(visa.visaExpiry).tone">{{ pill(visa.visaExpiry).label }}</app-status-pill></td>
+                      <td data-label="Passport expires">{{ formatCompactDate(visa.passportExpiry) }} <app-status-pill [tone]="pill(visa.passportExpiry).tone">{{ pill(visa.passportExpiry).label }}</app-status-pill></td>
                     } @else {
-                      <td colspan="3" data-label="VISA"><app-status-pill tone="danger">No record</app-status-pill></td>
+                      <td colspan="3" data-label="Visa"><app-status-pill tone="danger">No record</app-status-pill></td>
                     }
                     <td><button type="button" class="text-link" (click)="editing.set(person)" data-testid="edit-visa">{{ person.visa ? 'Update' : 'Add' }}</button></td>
                   </tr>

@@ -61,11 +61,11 @@ import { TeamApi, ViewScope } from './team-api';
                           <span><strong>{{ row.name }}</strong></span>
                         </a>
                       </td>
-                      <td data-label="DAYS PRESENT">{{ row.present }} / {{ row.workingDays }}</td>
-                      <td data-label="LATE">{{ row.late }}</td>
-                      <td data-label="MISSED">{{ row.missed }}</td>
-                      <td data-label="WORK HOURS"><b>{{ row.hours }}</b></td>
-                      <td [attr.data-label]="isCurrentMonth() ? 'TODAY' : 'ON TIME'">
+                      <td data-label="Days present">{{ row.present }} / {{ row.workingDays }}</td>
+                      <td data-label="Late">{{ row.late }}</td>
+                      <td data-label="Missed">{{ row.missed }}</td>
+                      <td data-label="Work hours"><b>{{ row.hours }}</b></td>
+                      <td [attr.data-label]="isCurrentMonth() ? 'Today' : 'On time'">
                         @if (isCurrentMonth() && row.today; as today) {
                           <app-status-pill [tone]="status(today).tone">{{ status(today).label }}</app-status-pill>
                         } @else {

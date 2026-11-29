@@ -46,7 +46,7 @@ describe('DocumentsPage', () => {
       'Employment contract Updated 12 Jan 2025 Download Verified',
       'Visa copy Expired 31 Oct 2026 Download Expired',
       'Passport copy Sent back: Photo page is cut off Download Add a page or a new copy Sent back',
-      'Educational certificates From 01 May 2020 Page 1 Page 2 Add a page or a new copy Waiting for HR',
+      'Educational certificates From 1 May 2020 Page 1 Page 2 Add a page or a new copy Waiting for HR',
       'Police clearance HR adds this one Missing',
     ]);
     expect(root.querySelector('[data-testid=document] a')?.getAttribute('href')).toBe('/api/documents/contract/files/DF-1');

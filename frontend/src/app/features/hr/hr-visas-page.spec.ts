@@ -22,8 +22,8 @@ describe('HrVisasPage', () => {
 
     expect(texts(root, 'visa-row')).toEqual([
       'PN Priya Nair No record Add',
-      'RV Rohit Verma MV-EV-1 02 Nov 2026 Expired 01 Jan 2030 Valid Update',
-      'AR Arjun Reddy MV-EV-1 20 Dec 2026 Expires soon 01 Jan 2030 Valid Update',
+      'RV Rohit Verma MV-EV-1 2 Nov 2026 Expired 1 Jan 2030 Valid Update',
+      'AR Arjun Reddy MV-EV-1 20 Dec 2026 Expires soon 1 Jan 2030 Valid Update',
     ]);
   });
 

@@ -74,12 +74,12 @@ const PLAN_TONE: Record<keyof typeof PLAN_STATUS, Tone> = { draft: 'neutral', su
                 <tbody>
                   @for (row of rows(); track row.employeeId) {
                     <tr data-testid="hr-appraisal-row">
-                      <td><a [routerLink]="['/hr/people', row.employeeId]" class="person-cell"><strong>{{ row.fullName }}</strong></a><small>{{ row.department }}</small></td>
+                      <td><a [routerLink]="['/hr/people', row.employeeId]" class="person-cell"><strong>{{ row.fullName }}</strong></a><span>{{ row.department }}</span></td>
                       <td data-label="HOD">{{ row.managerName }}</td>
-                      <td data-label="PLAN"><app-status-pill [tone]="planTone[row.form?.status ?? 'draft']">{{ planStatus[row.form?.status ?? 'draft'] }}</app-status-pill></td>
-                      <td data-label="RATING">{{ row.appraisal ? row.appraisal.rating + ', ' + ratings[row.appraisal.rating] : 'Not yet' }}</td>
-                      <td data-label="RECOMMENDS">{{ recommends(row.appraisal) }}</td>
-                      <td data-label="ACCEPTED">{{ acceptedOn(row.appraisal) }}</td>
+                      <td data-label="Plan"><app-status-pill [tone]="planTone[row.form?.status ?? 'draft']">{{ planStatus[row.form?.status ?? 'draft'] }}</app-status-pill></td>
+                      <td data-label="Rating">{{ row.appraisal ? row.appraisal.rating + ', ' + ratings[row.appraisal.rating] : 'Not yet' }}</td>
+                      <td data-label="Recommends">{{ recommends(row.appraisal) }}</td>
+                      <td data-label="Accepted">{{ acceptedOn(row.appraisal) }}</td>
                     </tr>
                   }
                 </tbody>

@@ -33,7 +33,7 @@ type Editing = 'insurance' | 'education' | 'experience' | undefined;
           <div class="leave-type-icon"><app-icon name="shieldCheck" [size]="18" /></div>
           <div>
             <strong>Medical insurance</strong>
-            <span>{{ details.insurance ? details.insurance.provider + ' · ' + details.insurance.policyNumber + ' · expires ' + formatCompactDate(details.insurance.expiresOn) : 'None on record' }}</span>
+            <span>{{ details.insurance ? details.insurance.provider + ' · ' + details.insurance.policyNumber + ' · Expires ' + formatCompactDate(details.insurance.expiresOn) : 'None on record' }}</span>
           </div>
           <span></span>
           <span class="row-actions">

@@ -162,9 +162,9 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
             <i [style.height.%]="bar.isFuture ? 4 : bar.percent" [class.today]="bar.date === today" [class.future]="bar.isFuture" [attr.data-tip]="formatShortDate(bar.date) + (bar.isFuture ? '' : ': ' + bar.percent + '%')"></i>
           }
         </div>
-        <div class="chart-labels" aria-hidden="true">
-          @for (label of chartLabels(); track $index) {
-            <span>{{ label }}</span>
+        <div class="chart-labels" aria-hidden="true" [style.--bars]="bars().length">
+          @for (label of chartLabels(); track label.index) {
+            <span [style.grid-column]="label.index + 1">{{ label.text }}</span>
           }
         </div>
       </section>
@@ -276,11 +276,12 @@ export class TeamOverviewPage {
       return { date, present, isFuture: date > this.today || isHoliday, percent: total > 0 && date <= this.today ? Math.round((present / total) * PERCENT) : 0 };
     });
   });
+  // Each label sits under its own bar: the first, every third of the month, and the last.
   protected readonly chartLabels = computed(() => {
     const bars = this.bars();
     const step = Math.floor(bars.length / CHART_SECTIONS);
-    const last = bars.at(-1);
-    return last ? [...Array.from({ length: CHART_SECTIONS }, (_, index) => bars[index * step]), last].map(({ date }) => formatShortDate(date)) : [];
+    const indexes = bars.length ? new Set([...Array.from({ length: CHART_SECTIONS }, (_, section) => section * step), bars.length - 1]) : [];
+    return [...indexes].map((index) => ({ index, text: formatShortDate(bars[index].date) }));
   });
 
   protected readonly visaAlerts = computed(() => visaAlertsFor(this.members(), this.today));

@@ -28,18 +28,20 @@ const MAX_RESULTS = 6;
       aria-label="Search"
       placeholder="Search anything..."
       role="combobox"
-      aria-controls="search-results"
+      [attr.aria-controls]="resultsId()"
       aria-autocomplete="list"
       [attr.aria-expanded]="showsResults()"
       [value]="query()"
       (input)="query.set(box.value); isOpen.set(true)"
       (focus)="isOpen.set(true)"
       (keydown.enter)="openFirst()"
-      data-testid="search-input"
+      [attr.data-testid]="isInMenu() ? 'menu-search-input' : 'search-input'"
     />
-    <kbd>⌘ K</kbd>
+    @if (!isInMenu()) {
+      <kbd>⌘ K</kbd>
+    }
     @if (showsResults()) {
-      <ul id="search-results" class="search-results" role="listbox" data-testid="search-results">
+      <ul [id]="resultsId()" class="search-results" role="listbox" data-testid="search-results">
         @for (result of results(); track result.path) {
           <li role="option" aria-selected="false">
             <a [routerLink]="result.path" (click)="close()">
@@ -76,6 +78,10 @@ export class PortalSearch {
 
   readonly items = input.required<readonly NavItem[]>();
   readonly view = input<PortalView>('mine');
+  // Phones have no room for search in the header, so a second copy sits at the top of the menu.
+  readonly isInMenu = input(false);
+
+  protected readonly resultsId = computed(() => (this.isInMenu() ? 'menu-search-results' : 'search-results'));
 
   protected readonly query = signal('');
   protected readonly isOpen = signal(false);
@@ -111,6 +117,9 @@ export class PortalSearch {
   protected readonly showsResults = computed(() => this.isOpen() && this.needle() !== '');
 
   protected focus(event: Event) {
+    if (this.isInMenu()) {
+      return;
+    }
     event.preventDefault();
     this.box().nativeElement.focus();
   }

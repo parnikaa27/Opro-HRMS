@@ -285,4 +285,52 @@ describe('app shell', () => {
     (page.querySelector('app-shell > button') as HTMLButtonElement).click();
     expect(document.activeElement?.id).toBe('main');
   });
+
+  it('moves focus into the phone menu, keeps the page behind it out of reach, and gives focus back on Escape', async () => {
+    session.user.set(employee());
+    const page = await render('/');
+    const content = page.querySelector('.app-content') as HTMLElement;
+
+    click(page, 'open-menu');
+    await settle();
+    expect(content.inert).toBe(true);
+    expect(document.activeElement?.getAttribute('data-testid')).toBe('close-menu');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await settle();
+    expect(page.querySelector('.sidebar')?.classList).not.toContain('open');
+    expect(content.inert).toBe(false);
+    expect(document.activeElement?.getAttribute('data-testid')).toBe('open-menu');
+  });
+
+  it('closes the phone menu on a new page, and when the screen grows past the phone layout', async () => {
+    session.user.set(employee());
+    const page = await render('/');
+    const isOpen = () => page.querySelector('.sidebar')?.classList.contains('open');
+
+    click(page, 'open-menu');
+    await TestBed.inject(Router).navigateByUrl('/leave');
+    await settle();
+    expect(isOpen()).toBe(false);
+
+    click(page, 'open-menu');
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(1024);
+    window.dispatchEvent(new Event('resize'));
+    TestBed.tick();
+    expect(isOpen()).toBe(false);
+  });
+
+  it('has its own search in the phone menu, which leaves ⌘K to the header', async () => {
+    session.user.set(employee());
+    const page = await render('/');
+    const header = page.querySelector('[data-testid=search-input]') as HTMLInputElement;
+    const menu = page.querySelector('[data-testid=menu-search-input]') as HTMLInputElement;
+
+    expect(menu.closest('.sidebar')).not.toBeNull();
+    expect(menu.getAttribute('aria-controls')).toBe('menu-search-results');
+    expect(header.getAttribute('aria-controls')).toBe('search-results');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
+    expect(document.activeElement).toBe(header);
+  });
 });

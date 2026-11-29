@@ -48,7 +48,7 @@ import { bankStatus, describeExperience } from './record-format';
           <div class="leave-type-icon"><app-icon name="shieldCheck" [size]="18" /></div>
           <div>
             <strong>Medical insurance</strong>
-            <span>{{ details.insurance ? details.insurance.provider + ' · ' + details.insurance.policyNumber + ' · expires ' + formatCompactDate(details.insurance.expiresOn) : 'None through Opro' }}</span>
+            <span>{{ details.insurance ? details.insurance.provider + ' · ' + details.insurance.policyNumber + ' · Expires ' + formatCompactDate(details.insurance.expiresOn) : 'None through Opro' }}</span>
           </div>
           <span></span><span></span>
         </div>

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, input, output, viewChild } from '@angular/core';
 import { Icon } from '../../shared/ui/icon';
 import { PortalView, Session } from '../session';
 import { NavItem } from './nav-items';
@@ -18,7 +18,7 @@ const VIEW_OPTIONS: readonly { value: PortalView; label: string }[] = [
   imports: [Icon, NotificationsMenu, PortalSearch, ProfileMenu],
   template: `
     <header class="topbar no-print">
-      <button type="button" class="mobile-menu" aria-label="Open navigation" (click)="menuOpened.emit()" data-testid="open-menu">
+      <button #menuButton type="button" class="mobile-menu" aria-label="Open navigation" (click)="menuOpened.emit()" data-testid="open-menu">
         <app-icon name="menu" [size]="22" />
       </button>
       <app-portal-search [items]="navItems()" [view]="view()" />
@@ -59,4 +59,11 @@ export class TopBar {
   readonly view = input.required<PortalView>();
   readonly navItems = input.required<readonly NavItem[]>();
   readonly menuOpened = output();
+  private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
+  private readonly injector = inject(Injector);
+
+  // Once the page behind the menu is no longer inert, which happens on the next render.
+  focusMenuButton() {
+    afterNextRender(() => this.menuButton().nativeElement.focus(), { injector: this.injector });
+  }
 }

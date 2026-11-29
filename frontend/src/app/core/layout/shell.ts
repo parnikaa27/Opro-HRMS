@@ -12,6 +12,9 @@ import { Sidebar } from './sidebar';
 import { SiteFooter } from './site-footer';
 import { TopBar } from './top-bar';
 
+// Up to this width the side rail is a menu that opens over the page (the 860px breakpoint in the styles).
+const PHONE_MENU_MAX_WIDTH = 860;
+
 @Component({
   selector: 'app-shell',
   imports: [RouterOutlet, Sidebar, SiteFooter, TopBar],
@@ -20,9 +23,9 @@ import { TopBar } from './top-bar';
       Skip to content
     </button>
     <div class="app-shell">
-      <app-sidebar [items]="navItems()" [badges]="badges()" [(isOpen)]="isNavOpen" />
-      <div class="app-content">
-        <app-top-bar [view]="view()" [navItems]="navItems()" (menuOpened)="isNavOpen.set(true)" />
+      <app-sidebar [items]="navItems()" [badges]="badges()" [view]="view()" [(isOpen)]="isNavOpen" (closed)="topBar.focusMenuButton()" />
+      <div class="app-content" [inert]="isNavOpen()">
+        <app-top-bar #topBar [view]="view()" [navItems]="navItems()" (menuOpened)="isNavOpen.set(true)" />
         <main #main id="main" tabindex="-1" class="outline-none">
           <router-outlet />
         </main>
@@ -30,6 +33,7 @@ import { TopBar } from './top-bar';
       </div>
     </div>
   `,
+  host: { '(window:resize)': 'closeNavOnWideScreen()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Shell {
@@ -59,6 +63,11 @@ export class Shell {
   }));
 
   constructor() {
+    effect(() => {
+      this.url();
+      untracked(() => this.isNavOpen.set(false));
+    });
+
     const saves = inject(SavedChanges).count;
     const seen = saves();
     effect(() => {
@@ -69,5 +78,11 @@ export class Shell {
         });
       }
     });
+  }
+
+  protected closeNavOnWideScreen() {
+    if (window.innerWidth > PHONE_MENU_MAX_WIDTH) {
+      this.isNavOpen.set(false);
+    }
   }
 }

@@ -15,6 +15,8 @@ const FORMATS: readonly { value: ExportFormat; label: string }[] = [
 ];
 const YEARS_BACK = 2;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+// A count, a share, a balance or hours ("08h 54m").
+const FIGURE = /^-?[\d.]+%?$|^\d+h \d{2}m$/;
 
 // Every report as a table to check on screen, then save as CSV, Excel or PDF. Shared by HR and super admins.
 @Component({
@@ -75,12 +77,12 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
           <app-list-skeleton [count]="4" />
         } @else if (table(); as report) {
           <div class="table-wrap">
-            <table class="stacks" data-testid="report-table">
+            <table class="stacks report-table" data-testid="report-table">
               <caption class="sr-only">{{ report.title }}</caption>
               <thead>
                 <tr>
                   @for (column of report.columns; track $index) {
-                    <th scope="col">{{ column }}</th>
+                    <th scope="col" [class.num]="numeric()[$index]">{{ column }}</th>
                   }
                 </tr>
               </thead>
@@ -88,7 +90,11 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
                 @for (row of report.rows; track $index) {
                   <tr data-testid="report-row">
                     @for (cell of row; track $index) {
-                      <td [attr.data-label]="report.columns[$index]">{{ shown(cell) }}</td>
+                      @if ($first) {
+                        <td><strong>{{ shown(cell) }}</strong></td>
+                      } @else {
+                        <td [attr.data-label]="report.columns[$index]" [class.num]="numeric()[$index]">{{ shown(cell) }}</td>
+                      }
                     }
                   </tr>
                 } @empty {
@@ -129,6 +135,11 @@ export class ReportsPage {
   // On screen a date reads like every other date in the portal. The saved file keeps the server's ISO dates, which sort
   // and filter properly in a spreadsheet.
   protected readonly shown = (cell: string | number) => (typeof cell === 'string' && ISO_DATE.test(cell) ? formatCompactDate(cell) : cell);
+  // A column of figures lines up on the right, as in a spreadsheet, so its digits sit under each other.
+  protected readonly numeric = computed(() => {
+    const table = this.table();
+    return (table?.columns ?? []).map((_, index) => !!table && table.rows.length > 0 && table.rows.every((row) => FIGURE.test(String(row[index]))));
+  });
   protected readonly asMixBy = (value: string) => MIX_BY.find((option) => option.value === value)?.value ?? 'department';
 
   protected async save(format: ExportFormat) {

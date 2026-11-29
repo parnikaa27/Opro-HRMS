@@ -1,5 +1,5 @@
 import { Employee } from '../../models/employee';
-import { daysUntil, formatMediumDate } from '../../shared/utils/date-time';
+import { daysUntil, formatCompactDate } from '../../shared/utils/date-time';
 import { expiryStatus } from '../../shared/utils/expiry';
 import { plural } from '../../shared/utils/text';
 
@@ -31,7 +31,7 @@ export const visaAlertsFor = (people: readonly Employee[], today: string): VisaA
             id: `${person.id}-${label}`,
             employeeId: person.id,
             name: person.fullName,
-            detail: `${label} ${daysLeft < 0 ? 'expired' : 'expires'} ${formatMediumDate(expiry)}`,
+            detail: `${label} ${daysLeft < 0 ? 'expired' : 'expires'} ${formatCompactDate(expiry)}`,
             days: daysLeft < 0 ? 'Expired' : plural(daysLeft, 'day'),
             daysLeft,
           };

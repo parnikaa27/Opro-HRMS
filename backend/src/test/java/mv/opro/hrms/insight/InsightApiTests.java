@@ -66,7 +66,9 @@ class InsightApiTests {
 
         assertThat(JsonPath.<String>read(hr.get("/api/insights/reports/mix?by=gender").body(), "$.title")).isEqualTo("Workforce by gender");
         assertThat(JsonPath.<List<Object>>read(hr.get("/api/insights/reports/attendance?month=2026-11").body(), "$.rows")).hasSize(9);
-        assertThat(JsonPath.<String>read(hr.get("/api/insights/reports/leave?year=2026").body(), "$.columns[1]")).isEqualTo("Leave type");
+        String leave = hr.get("/api/insights/reports/leave?year=2026").body();
+        assertThat(JsonPath.<String>read(leave, "$.columns[1]")).isEqualTo("Leave type");
+        assertThat(JsonPath.<List<String>>read(leave, "$.rows[*][5]")).isNotEmpty().allMatch(status -> List.of("Pending", "Approved", "Declined", "Cancelled").contains(status));
 
         assertThat(hr.get("/api/insights/reports/payroll").statusCode()).isEqualTo(404);
         assertThat(hr.get("/api/insights/reports/attendance?month=November").statusCode()).isEqualTo(400);

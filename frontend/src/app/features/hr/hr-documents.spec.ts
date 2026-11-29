@@ -50,7 +50,7 @@ describe('HR documents', () => {
       const root = await render();
 
       expect(texts(root, 'hr-document')).toEqual([
-        'Passport copy From 01 Jul 2021, expires 30 Jun 2031 Page 1 Page 2 Waiting for HR Send back Verify Upload',
+        'Passport copy From 1 Jul 2021, expires 30 Jun 2031 Page 1 Page 2 Waiting for HR Send back Verify Upload',
         'Employment contract HR adds this one Missing Upload',
         'Marriage certificate Upload a PDF, JPG or PNG Missing Upload Stop asking',
       ]);

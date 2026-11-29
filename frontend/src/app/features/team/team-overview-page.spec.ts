@@ -128,6 +128,14 @@ describe('TeamOverviewPage', () => {
     expect([...root.querySelectorAll('.chart-labels span')].map((label) => text(label))).toEqual(['1 Nov', '10 Nov', '19 Nov', '30 Nov']);
   });
 
+  it('puts each date under the bar it names', async () => {
+    const root = await render();
+    const labels = [...root.querySelectorAll<HTMLElement>('.chart-labels span')];
+
+    expect(root.querySelector<HTMLElement>('.chart-labels')?.style.getPropertyValue('--bars')).toBe('26');
+    expect(labels.map((label) => label.style.gridColumn)).toEqual(['1', '9', '17', '26']);
+  });
+
   it('approves in one click and declines with a reason', async () => {
     const root = await render();
 

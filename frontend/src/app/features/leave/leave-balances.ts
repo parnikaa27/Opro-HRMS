@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { COMP_OFF, LeaveBalance, LeaveType } from '../../models/leave';
 import { CircleProgress } from '../../shared/ui/circle-progress';
-import { formatMediumDate, formatShortDate, maldivesToday } from '../../shared/utils/date-time';
+import { formatCompactDate, formatShortDate, maldivesToday } from '../../shared/utils/date-time';
 import { plural } from '../../shared/utils/text';
 import { leaveYearOf } from './leave-days';
 
@@ -51,12 +51,12 @@ const RINGS = 2;
                     <small class="cell-note">Take by {{ formatShortDate(balance.expiresOn) }}</small>
                   }
                 </td>
-                <td data-label="THIS YEAR">{{ balance.entitled - (balance.carriedOver ?? 0) }}</td>
-                <td data-label="CARRIED FORWARD">{{ balance.carriedOver ?? 0 }}</td>
-                <td data-label="APPROVED">{{ balance.taken }}</td>
-                <td data-label="TAKEN SO FAR">{{ balance.takenToDate ?? balance.taken }}</td>
-                <td data-label="WAITING">{{ balance.pending }}</td>
-                <td data-label="LEFT"><strong>{{ left(balance) }}</strong></td>
+                <td data-label="This year">{{ balance.entitled - (balance.carriedOver ?? 0) }}</td>
+                <td data-label="Carried forward">{{ balance.carriedOver ?? 0 }}</td>
+                <td data-label="Approved">{{ balance.taken }}</td>
+                <td data-label="Taken so far">{{ balance.takenToDate ?? balance.taken }}</td>
+                <td data-label="Waiting">{{ balance.pending }}</td>
+                <td data-label="Left"><strong>{{ left(balance) }}</strong></td>
               </tr>
             } @empty {
               <tr><td colspan="7">No leave to show yet.</td></tr>
@@ -83,7 +83,7 @@ export class LeaveBalances {
       return 'This leave year';
     }
     const { start, end } = leaveYearOf(joinedOn, maldivesToday());
-    return `${formatMediumDate(start)} to ${formatMediumDate(end)}`;
+    return `${formatCompactDate(start)} to ${formatCompactDate(end)}`;
   });
   protected readonly nameOf = (code: string) => this.types().find((type) => type.code === code)?.name ?? code;
   protected readonly left = (balance: LeaveBalance) => balance.entitled - balance.taken - balance.pending;

@@ -41,7 +41,7 @@ describe('WorkScheduleCard', () => {
     expect(texts(root, 'schedule-row')).toEqual([
       '08:30 AM to 04:30 PM, late after 15 minutes Half day under 4 hours Earlier start · Ananya Iyer, 11 Nov 2026 Cancel this change Starts 1 Dec',
       '09:00 AM to 05:00 PM, late after 10 minutes Half day under 4 hours Company hours · OPR-0002, 10 Dec 2023 In force',
-      '09:00 AM to 05:00 PM, late after 15 minutes Half day under 4 hours Company hours · Ananya Iyer, 10 Dec 2023 From 01 Jan 2024',
+      '09:00 AM to 05:00 PM, late after 15 minutes Half day under 4 hours Company hours · Ananya Iyer, 10 Dec 2023 From 1 Jan 2024',
     ]);
   });
 

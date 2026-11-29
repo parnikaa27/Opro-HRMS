@@ -11,7 +11,8 @@ interface IdCardRow {
   detail?: string;
 }
 
-// Both sides are sized in cqw, so the same markup prints at real ID card size (85.6 × 54 mm).
+// Both sides are sized in cqw, so the same markup prints at real ID card size (85.6 × 54 mm). On screen no text
+// drops below --id-floor (11px), and a narrow card grows taller rather than cut anything off.
 @Component({
   selector: 'app-id-card',
   imports: [NgOptimizedImage],
@@ -20,7 +21,7 @@ interface IdCardRow {
       <article class="id-side" aria-label="ID card front" data-testid="id-card-front">
         <header class="flex items-center justify-between border-b border-line bg-white px-[5cqw] py-[2.6cqw] text-[#222837]">
           <img ngSrc="opro-logo.png" width="513" height="160" [alt]="company.name" class="h-[7cqw] w-auto" />
-          <span class="text-[2.6cqw] font-semibold tracking-[0.12em] uppercase">Staff ID</span>
+          <span class="text-[length:max(var(--id-floor),2.6cqw)] font-semibold tracking-[0.12em] uppercase">Staff ID</span>
         </header>
         <div class="flex flex-1 items-center gap-[4.5cqw] px-[5cqw]">
           @if (employee().photoUrl; as photo) {
@@ -32,21 +33,21 @@ interface IdCardRow {
           }
           <div class="min-w-0">
             <p class="font-display text-[6.2cqw] leading-tight font-bold">{{ employee().fullName }}</p>
-            <p class="mt-[0.8cqw] text-[3.4cqw]">{{ employee().designation }}</p>
-            <p class="text-[3.2cqw] text-soft">{{ employee().department }}</p>
+            <p class="mt-[0.8cqw] text-[length:max(var(--id-floor),3.4cqw)]">{{ employee().designation }}</p>
+            <p class="text-[length:max(var(--id-floor),3.2cqw)] text-soft">{{ employee().department }}</p>
           </div>
         </div>
-        <footer class="flex items-end justify-between border-t border-line px-[5cqw] py-[2.8cqw] text-[3cqw]">
+        <footer class="flex items-end justify-between border-t border-line px-[5cqw] py-[2.8cqw] text-[length:max(var(--id-floor),3cqw)]">
           <span>
-            <span class="block text-[2.4cqw] tracking-[0.1em] text-soft uppercase">Employee ID</span>
-            <span class="text-[4cqw] font-medium tracking-wide" data-testid="id-card-number">{{ employee().id }}</span>
+            <span class="block text-[length:max(var(--id-floor),2.4cqw)] tracking-[0.1em] text-soft uppercase">Employee ID</span>
+            <span class="text-[length:max(var(--id-floor),4cqw)] font-medium tracking-wide" data-testid="id-card-number">{{ employee().id }}</span>
           </span>
           <span class="rounded-full bg-coral-soft px-[2.4cqw] py-[0.6cqw] font-medium text-coral">Blood {{ employee().bloodGroup }}</span>
         </footer>
       </article>
 
       <article class="id-side" aria-label="ID card back" data-testid="id-card-back">
-        <dl class="grid flex-1 grid-cols-[auto_minmax(0,1fr)] content-center gap-x-[4cqw] gap-y-[1.6cqw] px-[5cqw] py-[4cqw] text-[3.1cqw]">
+        <dl class="grid flex-1 grid-cols-[auto_minmax(0,1fr)] content-center gap-x-[4cqw] gap-y-[1.6cqw] px-[5cqw] py-[4cqw] text-[length:max(var(--id-floor),3.1cqw)]">
           @for (row of backRows(); track row.label) {
             <dt class="text-soft">{{ row.label }}</dt>
             <dd class="min-w-0">
@@ -57,7 +58,7 @@ interface IdCardRow {
             </dd>
           }
         </dl>
-        <footer class="border-t border-line px-[5cqw] py-[2.4cqw] text-[2.6cqw] text-soft">
+        <footer class="border-t border-line px-[5cqw] py-[2.4cqw] text-[length:max(var(--id-floor),2.6cqw)] text-soft">
           If found, please return to {{ company.name }}, {{ company.address }}.
         </footer>
       </article>

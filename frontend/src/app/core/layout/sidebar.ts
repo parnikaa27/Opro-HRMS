@@ -1,25 +1,27 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, model } from '@angular/core';
+import { afterRenderEffect, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, model, output, viewChild } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { COMPANY } from '../config';
-import { Session } from '../session';
+import { PortalView, Session } from '../session';
 import { Icon } from '../../shared/ui/icon';
 import { Logo } from '../../shared/ui/logo';
 import { BadgeKey, NavItem } from './nav-items';
+import { PortalSearch } from './portal-search';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [Icon, Logo, RouterLink, RouterLinkActive],
+  imports: [Icon, Logo, PortalSearch, RouterLink, RouterLinkActive],
   template: `
     @if (isOpen()) {
-      <button type="button" class="sidebar-backdrop" aria-label="Close navigation" (click)="isOpen.set(false)"></button>
+      <button type="button" class="sidebar-backdrop" aria-label="Close navigation" (click)="close()"></button>
     }
     <aside class="sidebar no-print" [class.open]="isOpen()">
       <div class="sidebar-brand">
         <app-logo />
-        <button type="button" class="mobile-close" aria-label="Close navigation" (click)="isOpen.set(false)">
+        <button #closeButton type="button" class="mobile-close" aria-label="Close navigation" (click)="close()" data-testid="close-menu">
           <app-icon name="x" />
         </button>
       </div>
+      <app-portal-search [items]="items()" [view]="view()" [isInMenu]="true" />
       <div class="workspace-label">WORKSPACE</div>
       <nav aria-label="Main">
         @for (item of items(); track item.path) {
@@ -58,6 +60,7 @@ import { BadgeKey, NavItem } from './nav-items';
       </div>
     </aside>
   `,
+  host: { '(document:keydown.escape)': 'close()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Sidebar {
@@ -65,7 +68,11 @@ export class Sidebar {
 
   readonly items = input.required<readonly NavItem[]>();
   readonly badges = input<Partial<Record<BadgeKey, number>>>({});
+  readonly view = input<PortalView>('mine');
   readonly isOpen = model(false);
+  // The person closed the menu themselves, rather than by going to a page.
+  readonly closed = output();
+  private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
 
   protected readonly company = COMPANY;
   protected readonly testId = (label: string) => `nav-${label.toLowerCase().replaceAll(' ', '-')}`;
@@ -73,6 +80,21 @@ export class Sidebar {
     const location = this.session.user()?.workLocation ?? '';
     return location.startsWith('Hulhumalé') ? 'Hulhumalé, Maldives' : 'Malé, Maldives';
   });
+
+  constructor() {
+    afterRenderEffect(() => {
+      if (this.isOpen()) {
+        this.closeButton().nativeElement.focus();
+      }
+    });
+  }
+
+  protected close() {
+    if (this.isOpen()) {
+      this.isOpen.set(false);
+      this.closed.emit();
+    }
+  }
 
   protected async signOut() {
     try {

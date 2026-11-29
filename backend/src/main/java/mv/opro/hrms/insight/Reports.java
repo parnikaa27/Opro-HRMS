@@ -129,7 +129,7 @@ class Reports {
                 leave.allRequests(null).stream().filter(request -> request.getFromDate().getYear() == year)
                         .sorted(Comparator.comparing(request -> request.getFromDate()))
                         .map(request -> row(names.getOrDefault(request.getEmployeeId(), request.getEmployeeId()), typeName.apply(request.getType()),
-                                request.getFromDate().toString(), request.getToDate().toString(), request.getDays(), request.getStatus()))
+                                request.getFromDate().toString(), request.getToDate().toString(), request.getDays(), statusWord(request.getStatus())))
                         .toList());
     }
 
@@ -162,6 +162,17 @@ class Reports {
     private Function<String, String> typeNames() {
         Map<String, String> names = leave.types().stream().collect(Collectors.toMap(LeaveType::getCode, LeaveType::getName));
         return code -> names.getOrDefault(code, code);
+    }
+
+    // The words the leave pages use, so the saved file reads like the screen: a rejected request is "Declined".
+    private static String statusWord(String status) {
+        return switch (status) {
+            case "pending" -> "Pending";
+            case "approved" -> "Approved";
+            case "rejected" -> "Declined";
+            case "cancelled" -> "Cancelled";
+            default -> status;
+        };
     }
 
     // "08h 54m", as the attendance log shows hours.

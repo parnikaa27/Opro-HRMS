@@ -38,10 +38,10 @@ export interface AttendanceRow {
                 <strong>{{ row.day }}</strong>
                 <span>{{ row.dateLabel }}</span>
               </td>
-              <td data-label="PUNCH IN" [attr.data-empty]="row.punchIn === empty || null">{{ row.punchIn }}</td>
-              <td data-label="PUNCH OUT" [attr.data-empty]="row.punchOut === empty || null">{{ row.punchOut }}</td>
-              <td data-label="WORK HOURS" [attr.data-empty]="row.hours === empty || null"><b>{{ row.hours }}</b></td>
-              <td data-label="STATUS">
+              <td data-label="Punch in" [attr.data-empty]="row.punchIn === empty || null">{{ row.punchIn }}</td>
+              <td data-label="Punch out" [attr.data-empty]="row.punchOut === empty || null">{{ row.punchOut }}</td>
+              <td data-label="Work hours" [attr.data-empty]="row.hours === empty || null"><b>{{ row.hours }}</b></td>
+              <td data-label="Status">
                 <app-status-pill [tone]="row.status.tone">{{ row.status.label }}</app-status-pill>
                 @if (row.isEdited) {
                   <span class="edited-note" data-testid="corrected">Corrected</span>

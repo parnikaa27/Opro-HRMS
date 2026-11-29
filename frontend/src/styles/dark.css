@@ -609,6 +609,9 @@
 :root[data-theme='dark'] .chart-area i.future {
   background: #272b37;
 }
+:root[data-theme='dark'] .team-attendance .chart-area {
+  background: linear-gradient(#262a36 1px, transparent 1px) 0 0 / 100% 25%;
+}
 :root[data-theme='dark'] :is(.employee-form, .inline-form, .inline-add, .first-day-form) label {
   color: #c0c2c6;
 }
@@ -1300,6 +1303,9 @@
 }
 :root:not([data-theme='light']) .chart-area i.future {
   background: #272b37;
+}
+:root:not([data-theme='light']) .team-attendance .chart-area {
+  background: linear-gradient(#262a36 1px, transparent 1px) 0 0 / 100% 25%;
 }
 :root:not([data-theme='light']) :is(.employee-form, .inline-form, .inline-add, .first-day-form) label {
   color: #c0c2c6;

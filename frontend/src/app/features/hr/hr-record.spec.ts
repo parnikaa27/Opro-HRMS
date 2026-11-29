@@ -49,10 +49,10 @@ describe('HR record', () => {
     it('shows insurance, the full bank number to check, education and experience', async () => {
       const root = await render();
 
-      expect(texts(root, 'record-insurance')[0]).toContain('Allied Insurance · AIM-1 · expires 30 Jun 2027');
+      expect(texts(root, 'record-insurance')[0]).toContain('Allied Insurance · AIM-1 · Expires 30 Jun 2027');
       expect(texts(root, 'record-bank')[0]).toContain('Maldives Islamic Bank · Priya Nair · 9001234567 · USD Waiting for HR Send back Verify');
       expect(texts(root, 'record-education')).toEqual(['BCom University of Kerala, 2019 Remove']);
-      expect(texts(root, 'record-experience')).toEqual(['Analyst, Infosys From 01 Jul 2019 Remove']);
+      expect(texts(root, 'record-experience')).toEqual(['Analyst, Infosys From 1 Jul 2019 Remove']);
     });
 
     it('verifies bank details, and sends them back with a reason', async () => {

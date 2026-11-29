@@ -14,13 +14,12 @@ const dayFormat = new Intl.DateTimeFormat('en-CA', { timeZone: MALDIVES_TIME_ZON
 const clockFormat = new Intl.DateTimeFormat('en-US', { timeZone: MALDIVES_TIME_ZONE, hour: '2-digit', minute: '2-digit', hour12: true });
 const weekdayFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long' });
 const dayMonthFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long' });
-const dayMonthYearShortFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: '2-digit', month: 'short', year: 'numeric' });
+const dayMonthYearShortFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
 const hourFormat = new Intl.DateTimeFormat('en-GB', { timeZone: MALDIVES_TIME_ZONE, hour: 'numeric', hourCycle: 'h23' });
 const shortDateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' });
 const fullDateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
 const weekdayDateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
 const monthFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', month: 'long', year: 'numeric' });
-const dayMonthYearFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
 
 const dateOnly = (date: string) => new Date(`${date}T00:00:00Z`);
 // en-GB shortens September to "Sept", the one four letter month among three letter ones.
@@ -44,7 +43,6 @@ export const formatBannerDate = (date: string) => `${formatWeekday(date)}, ${day
 // "31 Mar 2026"
 export const formatCompactDate = (date: string) => threeLetterMonths(dayMonthYearShortFormat.format(dateOnly(date)));
 // "2 Nov 2026", for a date inside a sentence, where a padded day reads oddly.
-export const formatMediumDate = (date: string) => threeLetterMonths(dayMonthYearFormat.format(dateOnly(date)));
 export const formatShortDate = (date: string) => threeLetterMonths(shortDateFormat.format(dateOnly(date)));
 // "28 November"
 export const formatDayMonth = (date: string) => dayMonthFormat.format(dateOnly(date));

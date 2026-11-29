@@ -123,7 +123,7 @@ describe('insights pages', () => {
       URL.revokeObjectURL = vi.fn();
       const root = await render();
       // Dates read like the rest of the portal's tables on screen.
-      expect(texts(root, 'report-row')).toEqual(['Karan Mehta Service 05 May 2019', 'Priya Nair Operations 14 Aug 2022']);
+      expect(texts(root, 'report-row')).toEqual(['Karan Mehta Service 5 May 2019', 'Priya Nair Operations 14 Aug 2022']);
 
       click(root, 'report-balances');
       await respond(http, { [reportUrl('balances')]: BALANCES });
@@ -132,6 +132,18 @@ describe('insights pages', () => {
       await settle();
 
       expect(saved).toEqual(['leave-balances-2026.csv']);
+    });
+
+    it('titles each row with its first cell and lines up columns of figures on the right', async () => {
+      const root = await render();
+      click(root, 'report-balances');
+      await respond(http, { [reportUrl('balances')]: BALANCES });
+      const cells = [...root.querySelectorAll<HTMLElement>('[data-testid=report-row] td')];
+
+      expect(cells[0].querySelector('strong')?.textContent).toBe('Priya Nair');
+      expect(cells[0].hasAttribute('data-label')).toBe(false);
+      expect(cells.map((cell) => cell.classList.contains('num'))).toEqual([false, false, true, true, true, true]);
+      expect([...root.querySelectorAll('th')].map((heading) => heading.classList.contains('num'))).toEqual([false, false, true, true, true, true]);
     });
 
     it('asks for the workforce mix grouped the chosen way', async () => {
