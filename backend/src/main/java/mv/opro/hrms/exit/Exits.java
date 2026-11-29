@@ -215,7 +215,7 @@ public class Exits {
     private Resignation approve(Employee by, Resignation resignation, LocalDate exitOn) {
         resignation.approve(by.getId(), today(), exitOn);
         String date = Wording.date(exitOn, today());
-        String bring = items().stream().map(item -> item.getName().toLowerCase()).collect(Collectors.joining(", "));
+        String bring = items().stream().map(item -> Wording.inSentence(item.getName())).collect(Collectors.joining(", "));
         notifications.tell(resignation.getEmployeeId(), Notification.Kind.RECORD, "Your " + WHAT + " was accepted. Your exit date is " + date + "."
                 + (bring.isEmpty() ? "" : " Before you go, return your " + bring + " to HR."));
         Employee person = employees.findById(resignation.getEmployeeId()).orElseThrow();

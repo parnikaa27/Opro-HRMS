@@ -177,7 +177,7 @@ public class LeaveService {
                 default -> " asked for ";
             };
             notifications.tell(employee.getManagerId(), Notification.Kind.APPROVAL, employee.getFullName() + asked + Wording.days(checked.days())
-                    + " of " + checked.type().getName().toLowerCase() + " " + Wording.when(application.from(), application.to()) + ".");
+                    + " of " + Wording.inSentence(checked.type().getName()) + " " + Wording.when(application.from(), application.to()) + ".");
         }
         return request;
     }
@@ -202,7 +202,7 @@ public class LeaveService {
         BalanceAdjustment adjustment = adjustments.save(new BalanceAdjustment(Ids.next("BA"), employeeId, type.getCode(), year.number(), days, reason.strip(),
                 hr.getId(), today()));
         String change = days.signum() > 0 ? "added " + Wording.days(days) + " to" : "removed " + Wording.days(days.negate()) + " from";
-        notifications.tell(employeeId, Notification.Kind.LEAVE, "HR " + change + " your " + type.getName().toLowerCase() + ". " + Wording.sentence(reason));
+        notifications.tell(employeeId, Notification.Kind.LEAVE, "HR " + change + " your " + Wording.inSentence(type.getName()) + ". " + Wording.sentence(reason));
         return adjustment;
     }
 
@@ -259,7 +259,7 @@ public class LeaveService {
         boolean wasRemoved = entitlement.isRemoved();
         BigDecimal change = days.subtract(entitlement.getEntitled());
         if (change.signum() == 0 && !wasRemoved) {
-            throw refused(HttpStatus.BAD_REQUEST, "They already get " + plural(days) + " of " + type.getName().toLowerCase() + ".");
+            throw refused(HttpStatus.BAD_REQUEST, "They already get " + plural(days) + " of " + Wording.inSentence(type.getName()) + ".");
         }
         Balance balance = balance(employeeId, type, entitlement, year);
         BigDecimal used = balance.taken().add(balance.pending());
@@ -271,7 +271,7 @@ public class LeaveService {
         if (change.signum() != 0) {
             adjustments.save(new BalanceAdjustment(Ids.next("BA"), employeeId, type.getCode(), year.number(), change, reason.strip(), hr.getId(), today()));
         }
-        notifications.tell(employeeId, Notification.Kind.LEAVE, "HR set your " + type.getName().toLowerCase() + " to " + plural(days) + " this year. "
+        notifications.tell(employeeId, Notification.Kind.LEAVE, "HR set your " + Wording.inSentence(type.getName()) + " to " + plural(days) + " this year. "
                 + Wording.sentence(reason));
     }
 
@@ -283,12 +283,12 @@ public class LeaveService {
         LeaveType type = bookableType(typeCode);
         LeaveEntitlement entitlement = entitlements.findByEmployeeIdAndTypeAndLeaveYear(employeeId, typeCode, year.number())
                 .filter(found -> !found.isRemoved())
-                .orElseThrow(() -> refused(HttpStatus.NOT_FOUND, "They don't have " + type.getName().toLowerCase() + "."));
+                .orElseThrow(() -> refused(HttpStatus.NOT_FOUND, "They don't have " + Wording.inSentence(type.getName()) + "."));
         if (requests.daysIn(employeeId, typeCode, LeaveRequest.PENDING, year.start(), year.end()).signum() > 0) {
-            throw refused(HttpStatus.CONFLICT, "Decide their waiting " + type.getName().toLowerCase() + " request first.");
+            throw refused(HttpStatus.CONFLICT, "Decide their waiting " + Wording.inSentence(type.getName()) + " request first.");
         }
         entitlement.remove(today());
-        notifications.tell(employeeId, Notification.Kind.LEAVE, "HR removed " + type.getName().toLowerCase() + " from your leave. " + Wording.sentence(reason));
+        notifications.tell(employeeId, Notification.Kind.LEAVE, "HR removed " + Wording.inSentence(type.getName()) + " from your leave. " + Wording.sentence(reason));
     }
 
     // Approved compensatory off, logged with who approved it. The days come from the approved claim itself.
@@ -402,7 +402,7 @@ public class LeaveService {
             BigDecimal available = balance.entitled().subtract(balance.taken()).subtract(balance.pending())
                     .add(givesBack ? related.getDays() : BigDecimal.ZERO);
             if (days.compareTo(available) > 0) {
-                String left = plural(available) + " of " + type.getName().toLowerCase() + " left.";
+                String left = plural(available) + " of " + Wording.inSentence(type.getName()) + " left.";
                 throw refused(HttpStatus.CONFLICT, "You only have " + left);
             }
         }
@@ -495,7 +495,7 @@ public class LeaveService {
     // The year's entitlement. Next year's is opened from the policy the first time someone books into it,
     // as long as they hold that type this year.
     private LeaveEntitlement entitlementFor(String employeeId, LeaveType type, LeaveYear year) {
-        Supplier<ApiException> none = () -> refused(HttpStatus.BAD_REQUEST, "You don't have " + type.getName().toLowerCase() + " to take.");
+        Supplier<ApiException> none = () -> refused(HttpStatus.BAD_REQUEST, "You don't have " + Wording.inSentence(type.getName()) + " to take.");
         int current = yearOf(employeeId, today()).number();
         LeaveEntitlement held = entitlements.findByEmployeeIdAndTypeAndLeaveYear(employeeId, type.getCode(), year.number()).orElseGet(() -> {
             boolean holdsItNow = entitlements.findByEmployeeIdAndTypeAndLeaveYear(employeeId, type.getCode(), current)
@@ -614,7 +614,7 @@ public class LeaveService {
     }
 
     private String typeName(String code) {
-        return types.findById(code).map(type -> type.getName().toLowerCase()).orElse(code);
+        return types.findById(code).map(type -> Wording.inSentence(type.getName())).orElse(code);
     }
 
     private LocalDate today() {

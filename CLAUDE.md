@@ -333,7 +333,7 @@ This is a daily work tool. People open it to check a punch, apply for leave or a
 
 ### Copy
 - Banned words: "delve", "elevate", "leverage", "utilize", "streamline", "cutting edge", "seamless", "robust", "empower", "unlock", "reimagine", "holistic", "synergy", "game changer", "dive in", "let's explore", "in today's world", "it's worth noting", "at the end of the day".
-- A name HR typed (a document, leave type, allowance or exit item) goes into a sentence through `inSentence` (`shared/utils/text.ts`), never `toLowerCase()`: "Upload national ID", not "Upload national id".
+- A name HR typed (a document, leave type, allowance or exit item) goes into a sentence through `inSentence` (`shared/utils/text.ts`), never `toLowerCase()`: "Upload national ID", not "Upload national id". Spring does the same through `Wording.inSentence`, and the mock mirrors it.
 - Be specific. "You've got 12 days of annual leave left" beats "Leave balance information".
 - Say the fact and stop. "You punched in on time today." No cheerleading, no "here's everything you need", no sentence that would fit any product.
 - Microcopy has personality but stays respectful. Empty states, errors and confirmations are written, not defaulted.

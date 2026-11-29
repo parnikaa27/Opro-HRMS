@@ -124,7 +124,7 @@ class DocumentsApiTests {
         String added = ananya.put("/api/hr/employees/OPR-0018/documents/national-id/file?issuedOn=2024-01-10", PDF, PDF_TYPE).body();
 
         assertThat(JsonPath.<String>read(added, "$.status")).isEqualTo("verified");
-        assertThat(JsonPath.<List<String>>read(arjun.get("/api/notifications").body(), "$[*].text")).contains("HR added your national id.");
+        assertThat(JsonPath.<List<String>>read(arjun.get("/api/notifications").body(), "$[*].text")).contains("HR added your national ID.");
         String fileId = JsonPath.read(added, "$.files[0].id");
         assertThat(ananya.getBytes("/api/hr/employees/OPR-0018/documents/national-id/files/" + fileId).statusCode()).isEqualTo(200);
         assertThat(ananya.put("/api/hr/employees/OPR-0002/documents/national-id/file?issuedOn=2024-01-10", PDF, PDF_TYPE).statusCode()).isEqualTo(403);

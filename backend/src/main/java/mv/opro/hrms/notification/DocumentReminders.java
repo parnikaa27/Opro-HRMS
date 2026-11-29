@@ -53,7 +53,7 @@ class DocumentReminders {
                 .filter(days -> !sent.existsByEmployeeIdAndDocumentAndExpiresOnAndNoticeDays(holder.getId(), key, document.expiresOn(), days))
                 .forEach(days -> sent.save(new VisaReminder(holder.getId(), key, document.expiresOn(), days, today)));
 
-        String name = document.name().toLowerCase();
+        String name = Wording.inSentence(document.name());
         String date = Wording.date(document.expiresOn(), today);
         String when = daysLeft > 0 ? "expires on " + date + ", in " + daysLeft + (daysLeft == 1 ? " day" : " days")
                 : daysLeft == 0 ? "expires today" : "expired on " + date;

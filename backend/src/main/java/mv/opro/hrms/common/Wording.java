@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 // How notifications say dates, times and lengths, so they read like a person wrote them.
 public final class Wording {
@@ -14,8 +15,15 @@ public final class Wording {
     private static final DateTimeFormatter OTHER_YEAR = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.UK);
     private static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("h:mm a", Locale.US);
     private static final BigDecimal HALF = new BigDecimal("0.5");
+    private static final Pattern PLAIN_FIRST_WORD = Pattern.compile("^\\p{Lu}[^\\p{Lu}\\s]*(\\s|$)");
 
     private Wording() {}
+
+    // A name HR gave something, in the middle of a sentence: "Passport copy" reads "passport copy" and "National ID"
+    // "national ID", while "ID card" keeps its capitals. Only the first letter of a plain first word comes down.
+    public static String inSentence(String name) {
+        return PLAIN_FIRST_WORD.matcher(name).find() ? Character.toLowerCase(name.charAt(0)) + name.substring(1) : name;
+    }
 
     // "Tuesday 10 November"
     public static String date(LocalDate day) {

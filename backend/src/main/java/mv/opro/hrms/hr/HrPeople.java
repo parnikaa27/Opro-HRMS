@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import mv.opro.hrms.common.ApiException;
+import mv.opro.hrms.common.Wording;
 import mv.opro.hrms.employee.Employee;
 import mv.opro.hrms.employee.EmployeeRepository;
 import mv.opro.hrms.employee.People;
@@ -102,7 +103,7 @@ class HrPeople {
         }
         List<String> stillOut = exits.stillOut(id);
         if (!stillOut.isEmpty()) {
-            throw new ApiException(HttpStatus.CONFLICT, "Tick off what they still have first: " + String.join(", ", stillOut).toLowerCase() + ".");
+            throw new ApiException(HttpStatus.CONFLICT, "Tick off what they still have first: " + stillOut.stream().map(Wording::inSentence).collect(Collectors.joining(", ")) + ".");
         }
         leave.cancelAfter(id, lastDay);
         employee.leave(lastDay, reason.strip());

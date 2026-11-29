@@ -198,7 +198,10 @@ const sayDates = ({ from, to }) => (from === to ? sayDate(from) : `${sayDate(fro
 // "6 December", the way Spring says when leave starts.
 const sayShortDate = (date) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 const sayDays = (days) => `${Math.abs(days)} ${Math.abs(days) === 1 ? 'day' : 'days'}`;
-const typeName = (code) => db.leaveTypes.find((type) => type.code === code)?.name.toLowerCase() ?? code;
+// A name HR gave something, in the middle of a sentence, as Spring writes it: "Passport copy" reads "passport copy",
+// "National ID" reads "national ID" and "ID card" keeps its capitals.
+const inSentence = (name) => (/^\p{Lu}[^\p{Lu}\s]*(\s|$)/u.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name);
+const typeName = (code) => { const name = db.leaveTypes.find((type) => type.code === code)?.name; return name ? inSentence(name) : code; };
 const sentence = (text) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
 const findOr404 = (collection, id, what) => {
@@ -259,7 +262,7 @@ const uploadDocument = ({ by, owner, code, file, issuedOn, expiresOn }) => {
   const type = activeDocumentType(code);
   const isOwn = by.id === owner.id;
   if (isOwn && (type.uploadedBy !== 'employee' || !appliesTo(type, owner))) {
-    throw new HttpError(403, `HR adds your ${type.name.toLowerCase()}.`);
+    throw new HttpError(403, `HR adds your ${inSentence(type.name)}.`);
   }
   if (!DATE.test(String(issuedOn)) || issuedOn > today()) {
     throw new HttpError(400, "Enter the date it starts. It can't be after today.");
@@ -278,7 +281,7 @@ const uploadDocument = ({ by, owner, code, file, issuedOn, expiresOn }) => {
   db.documents = [...db.documents.filter((entry) => entry !== held), document];
   db.documentFiles.set(added.id, file);
   if (!isOwn) {
-    notify(owner.id, 'record', `HR added your ${type.name.toLowerCase()}.`);
+    notify(owner.id, 'record', `HR added your ${inSentence(type.name)}.`);
   }
   return documentView(type, document);
 };
@@ -355,7 +358,7 @@ const rejectResignation = (user, resignation, note) => {
 };
 // They hear the exit date and what to bring back; their HOD hears the date.
 const approveResignation = (user, resignation, exitOn) => {
-  const bring = db.exitItems.map(({ name }) => name.toLowerCase()).join(', ');
+  const bring = db.exitItems.map(({ name }) => inSentence(name)).join(', ');
   notify(resignation.employeeId, 'record', `Your resignation was accepted. Your exit date is ${sayDate(exitOn)}.${bring ? ` Before you go, return your ${bring} to HR.` : ''}`);
   const managerId = db.employees.find(({ id }) => id === resignation.employeeId)?.managerId;
   if (managerId && managerId !== user.id) {
@@ -391,7 +394,7 @@ const validMoney = ({ amount, currency }) => {
 const approveGrant = (user, grant) => {
   const decided = { ...grant, status: 'approved', decidedBy: user.id, decidedOn: today() };
   db.allowances.grants = db.allowances.grants.map((entry) => (entry.id === grant.id ? decided : entry));
-  notify(grant.employeeId, 'record', `You've been granted ${sayMoney(grant.amount, grant.currency)} of ${allowanceTypeName(grant.typeCode).toLowerCase()} allowance: ${sentence(grant.reason)}`);
+  notify(grant.employeeId, 'record', `You've been granted ${sayMoney(grant.amount, grant.currency)} of ${inSentence(allowanceTypeName(grant.typeCode))} allowance: ${sentence(grant.reason)}`);
   return grantView(decided);
 };
 
@@ -1196,7 +1199,7 @@ const routes = [
     if (user.roles.includes('HR')) {
       return approveGrant(user, grant);
     }
-    hrBut(body.employeeId).forEach((hr) => notify(hr.id, 'approval', `${user.fullName} granted ${nameOf(body.employeeId)} ${sayMoney(grant.amount, grant.currency)} of ${type.name.toLowerCase()} allowance. Decide it from Inbox.`));
+    hrBut(body.employeeId).forEach((hr) => notify(hr.id, 'approval', `${user.fullName} granted ${nameOf(body.employeeId)} ${sayMoney(grant.amount, grant.currency)} of ${inSentence(type.name)} allowance. Decide it from Inbox.`));
     return grantView(grant);
   }],
   ['GET', /^\/api\/documents$/, ({ user }) => documentEntries(user)],
@@ -1432,7 +1435,7 @@ const routes = [
     const note = String(body.note ?? '').trim();
     const saved = { id: `MA-${randomUUID().slice(0, 6)}`, employeeId: id, typeCode: code, amount: Number(body.amount), currency: body.currency, startsOn: body.startsOn, ...(note && { note }) };
     db.allowances.monthly = [saved, ...db.allowances.monthly];
-    notify(id, 'record', `HR set your ${type.name.toLowerCase()} allowance to ${sayMoney(saved.amount, saved.currency)} a month from ${sayMonth(saved.startsOn)}.`);
+    notify(id, 'record', `HR set your ${inSentence(type.name)} allowance to ${sayMoney(saved.amount, saved.currency)} a month from ${sayMonth(saved.startsOn)}.`);
     return monthlyView(saved);
   }],
   ['POST', /^\/api\/hr\/employees\/([\w-]+)\/allowances\/([\w-]+)\/stop$/, ({ user, params: [id, code], body }) => {
@@ -1442,7 +1445,7 @@ const routes = [
     }
     const current = db.allowances.monthly.find((entry) => entry.employeeId === id && entry.typeCode === code && !entry.endsOn);
     if (!current) {
-      throw new HttpError(404, `They don't get a ${allowanceTypeName(code).toLowerCase()} allowance.`);
+      throw new HttpError(404, `They don't get a ${inSentence(allowanceTypeName(code))} allowance.`);
     }
     const [year, month] = String(body.lastMonth ?? '').split('-').map(Number);
     const endsOn = new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10);
@@ -1451,7 +1454,7 @@ const routes = [
     }
     const stopped = { ...current, endsOn };
     db.allowances.monthly = db.allowances.monthly.map((entry) => (entry === current ? stopped : entry));
-    notify(id, 'record', `HR stopped your ${allowanceTypeName(code).toLowerCase()} allowance after ${sayMonth(endsOn)}.`);
+    notify(id, 'record', `HR stopped your ${inSentence(allowanceTypeName(code))} allowance after ${sayMonth(endsOn)}.`);
     return monthlyView(stopped);
   }],
   ['GET', /^\/api\/hr\/allowance-grants$/, ({ user }) => {
@@ -1476,7 +1479,7 @@ const routes = [
     }
     const decided = { ...grant, status: 'rejected', decidedBy: user.id, decidedOn: today(), decisionNote: note };
     db.allowances.grants = db.allowances.grants.map((entry) => (entry.id === id ? decided : entry));
-    notify(grant.grantedBy, 'record', `HR didn't approve the ${allowanceTypeName(grant.typeCode).toLowerCase()} allowance for ${nameOf(grant.employeeId)}: ${sentence(note)}`);
+    notify(grant.grantedBy, 'record', `HR didn't approve the ${inSentence(allowanceTypeName(grant.typeCode))} allowance for ${nameOf(grant.employeeId)}: ${sentence(note)}`);
     return grantView(decided);
   }],
   ['POST', /^\/api\/hr\/allowance-types$/, ({ user, body }) => {
@@ -1572,7 +1575,7 @@ const routes = [
     }
     const stillOut = stillOutFor(id);
     if (stillOut.length) {
-      throw new HttpError(409, `Tick off what they still have first: ${stillOut.join(', ').toLowerCase()}.`);
+      throw new HttpError(409, `Tick off what they still have first: ${stillOut.map(inSentence).join(', ')}.`);
     }
     // Leave after the last day can't be taken, so it's cancelled with them.
     db.leaveRequests = db.leaveRequests.map((leave) =>
@@ -1931,11 +1934,11 @@ const routes = [
     const owner = someoneElseForDocuments(user, id);
     const type = activeDocumentType(code);
     if (type.isForEveryone || db.askedFor.some((entry) => entry.type === code && entry.employeeId === id)) {
-      throw new HttpError(409, type.isForEveryone ? `Everyone is already asked for ${type.name.toLowerCase()}.` : `They're already asked for ${type.name.toLowerCase()}.`);
+      throw new HttpError(409, type.isForEveryone ? `Everyone is already asked for ${inSentence(type.name)}.` : `They're already asked for ${inSentence(type.name)}.`);
     }
     db.askedFor = [...db.askedFor, { type: code, employeeId: owner.id }];
     if (type.uploadedBy === 'employee') {
-      notify(owner.id, 'record', `HR asked for your ${type.name.toLowerCase()}. Upload it from Documents.`);
+      notify(owner.id, 'record', `HR asked for your ${inSentence(type.name)}. Upload it from Documents.`);
     }
     return undefined;
   }],
@@ -1981,7 +1984,7 @@ const routes = [
     const decided = { ...document, status: body.decision, ...(note && { decisionNote: note }) };
     db.documents = db.documents.map((entry) => (entry === document ? decided : entry));
     const type = db.documentTypes.find((entry) => entry.code === code);
-    const name = type.name.toLowerCase();
+    const name = inSentence(type.name);
     notify(id, 'record', body.decision === 'verified' ? `HR verified your ${name}.` : `HR sent back your ${name}: ${sentence(note)} Upload it again from Documents.`);
     return documentView(type, decided);
   }],

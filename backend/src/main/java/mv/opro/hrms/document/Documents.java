@@ -4,7 +4,6 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -306,7 +305,7 @@ public class Documents {
 
     // "Passport copy" reads as "passport copy" mid sentence.
     private static String lower(DocumentType type) {
-        return type.getName().toLowerCase(Locale.ROOT);
+        return Wording.inSentence(type.getName());
     }
 
     private LocalDate today() {

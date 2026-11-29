@@ -195,7 +195,7 @@ public class Allowances {
     }
 
     private static String lower(AllowanceType type) {
-        return type.getName().toLowerCase(Locale.ROOT);
+        return Wording.inSentence(type.getName());
     }
 
     private static String blankToNull(String text) {

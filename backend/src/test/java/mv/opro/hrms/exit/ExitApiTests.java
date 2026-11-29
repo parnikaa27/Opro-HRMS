@@ -102,7 +102,7 @@ class ExitApiTests {
         assertThat(JsonPath.<String>read(accepted, "$.status")).isEqualTo("approved");
         assertThat(JsonPath.<String>read(accepted, "$.exitOn")).isEqualTo("2027-01-07");
         assertThat(notificationsOf(arjun)).contains(
-                "Your resignation was accepted. Your exit date is 7 January 2027. Before you go, return your laptop, id card, bus travel card, accommodation keys to HR.");
+                "Your resignation was accepted. Your exit date is 7 January 2027. Before you go, return your laptop, ID card, bus travel card, accommodation keys to HR.");
         assertThat(notificationsOf(vikram)).contains("Arjun Reddy's exit date is 7 January 2027.");
         assertThat(JsonPath.<List<String>>read(arjun.get("/api/resignation").body(), "$[0].checklist[*].name"))
                 .containsExactly("Laptop", "ID card", "Bus travel card", "Accommodation keys");
@@ -118,7 +118,7 @@ class ExitApiTests {
 
         HttpResponse<String> locked = ananya.post("/api/hr/employees/OPR-0018/leaving", leaving);
         assertThat(locked.statusCode()).isEqualTo(409);
-        assertThat(locked.body()).isEqualTo("{\"message\":\"Tick off what they still have first: laptop, id card, bus travel card, accommodation keys.\"}");
+        assertThat(locked.body()).isEqualTo("{\"message\":\"Tick off what they still have first: laptop, ID card, bus travel card, accommodation keys.\"}");
 
         ananya.put("/api/hr/employees/OPR-0018/exit/items/EI-1", "{\"outcome\":\"returned\"}");
         ananya.put("/api/hr/employees/OPR-0018/exit/items/EI-2", "{\"outcome\":\"returned\"}");
