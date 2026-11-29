@@ -23,7 +23,6 @@ import { AllowancesCard } from '../allowance/allowances-card';
             <h1>Profile</h1>
             <p>Your staff ID and the papers that let you work here.</p>
           </div>
-          <button type="button" class="download-button" (click)="print()" data-testid="print-card"><app-icon name="printer" [size]="17" /> Print my ID card</button>
         </div>
 
         <div class="employee-grid">
@@ -33,9 +32,15 @@ import { AllowancesCard } from '../allowance/allowances-card';
                 <div>
                   <h2 id="card-heading">Printable ID card</h2>
                 </div>
+                <button type="button" class="download-button" (click)="print()" data-testid="print-card"><app-icon name="printer" [size]="17" /> Print my ID card</button>
               </div>
-              <div class="card-body">
+              <div class="card-body id-card-layout">
                 <app-id-card [employee]="user" />
+                <div class="id-card-aside no-print">
+                  <h3>Something out of date?</h3>
+                  <p class="card-text">HR keeps the details on your card. Ask them to change your phone number, emergency contact or anything else.</p>
+                  <button type="button" class="secondary-button" (click)="isRequesting.set(true)" data-testid="request-change">Ask HR to change it</button>
+                </div>
               </div>
             </section>
             <div class="no-print">
@@ -51,15 +56,6 @@ import { AllowancesCard } from '../allowance/allowances-card';
           </div>
           <div class="side-column no-print">
             <app-employee-card [employee]="user" />
-            <section class="card card-pad">
-              <div class="card-heading">
-                <div>
-                  <h2>Update your details</h2>
-                </div>
-              </div>
-              <p class="card-text">If your phone number, emergency contact or anything else on your card is out of date, HR can fix it.</p>
-              <button type="button" class="secondary-button" (click)="isRequesting.set(true)" data-testid="request-change">Ask HR to change it</button>
-            </section>
             <app-resignation-card />
           </div>
         </div>

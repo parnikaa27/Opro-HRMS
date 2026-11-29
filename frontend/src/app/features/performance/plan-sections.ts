@@ -9,6 +9,8 @@ interface SectionInfo {
   ask: string;
   // The labels and examples for one entry. Goals have their own form.
   entryLabel: string;
+  // Names one entry in its form: "Skill 2".
+  legend: string;
   titleLabel: string;
   titleExample: string;
   detailsLabel?: string;
@@ -23,6 +25,7 @@ export const SECTIONS: readonly SectionInfo[] = [
     title: 'Goals and KPIs',
     ask: 'What you’ll deliver this year, how it’s measured, and how much each counts.',
     entryLabel: 'goal',
+    legend: 'Goal',
     titleLabel: 'Goal',
     titleExample: '',
   },
@@ -31,10 +34,11 @@ export const SECTIONS: readonly SectionInfo[] = [
     title: 'Plan for certifications',
     ask: 'Certifications you aim to earn, and by when.',
     entryLabel: 'certification',
+    legend: 'Certification',
     titleLabel: 'Certification',
     titleExample: 'NEBOSH International General Certificate',
     detailsLabel: 'How you’ll get it',
-    detailsExample: 'Evening course in Malé, exam in May',
+    detailsExample: 'Evening course, exam in May',
     hasTarget: true,
   },
   {
@@ -42,6 +46,7 @@ export const SECTIONS: readonly SectionInfo[] = [
     title: 'Learning and development',
     ask: 'Skills you want to build and how you’ll build them.',
     entryLabel: 'skill',
+    legend: 'Skill',
     titleLabel: 'What you’ll learn',
     titleExample: 'Advanced Excel for cost reports',
     detailsLabel: 'How',
@@ -52,6 +57,7 @@ export const SECTIONS: readonly SectionInfo[] = [
     title: 'Accomplishments',
     ask: 'What you achieved, and what came of it.',
     entryLabel: 'accomplishment',
+    legend: 'Accomplishment',
     titleLabel: 'What you did',
     titleExample: 'Handed over phase 1 two weeks early',
     detailsLabel: 'The result',
@@ -62,6 +68,7 @@ export const SECTIONS: readonly SectionInfo[] = [
     title: 'Strengths',
     ask: 'What you’re good at, one line each.',
     entryLabel: 'strength',
+    legend: 'Strength',
     titleLabel: 'Strength',
     titleExample: 'Keeping subcontractors on schedule',
   },

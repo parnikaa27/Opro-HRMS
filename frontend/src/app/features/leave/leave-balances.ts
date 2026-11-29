@@ -15,13 +15,13 @@ const RINGS = 2;
   imports: [CircleProgress],
   template: `
     <div class="leave-balance-row">
-      @for (balance of ringed(); track balance.type; let index = $index) {
+      @for (balance of ringed(); track balance.type) {
         <div class="card leave-balance" data-testid="leave-balance">
-          <app-circle-progress [percent]="share(balance)" [label]="'' + left(balance)" [sub]="ringLabel(balance)" [colour]="index === 0 ? 'aqua' : 'amber'" />
+          <app-circle-progress [percent]="share(balance)" [label]="'' + left(balance)" [sub]="ringLabel(balance)" colour="aqua" />
           <div>
             <h3>{{ nameOf(balance.type) }}</h3>
             <span>{{ left(balance) }} of {{ plural(balance.entitled, 'day') }} available{{ balance.carriedOver ? ', ' + balance.carriedOver + ' carried over' : '' }}</span>
-            <div class="progress-track" [class.amber]="index === 1"><i [style.width.%]="share(balance)"></i></div>
+            <div class="progress-track"><i [style.width.%]="share(balance)"></i></div>
           </div>
         </div>
       }

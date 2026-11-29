@@ -12,7 +12,7 @@ const MAX_ALLOWANCE = 1_000_000;
   selector: 'app-hr-flight-card',
   imports: [FlightSummary, FormField],
   template: `
-    <section class="card card-pad" data-testid="hr-flight-card">
+    <section class="card card-pad side-wide" data-testid="hr-flight-card">
       <div class="card-heading">
         <div>
           <h2>Flights home</h2>

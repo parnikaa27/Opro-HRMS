@@ -33,14 +33,14 @@ const isBlank = ({ title, details, targetOn }: Row) => !title.trim() && !details
     <form novalidate (submit)="save($event)">
       @for (entry of entriesForm.rows; track $index; let index = $index) {
         <fieldset class="entry-fields" data-testid="entry-fields">
-          <legend>{{ info().titleLabel }} {{ index + 1 }}</legend>
+          <legend>{{ info().legend }} {{ index + 1 }}</legend>
           <button type="button" class="entry-remove" (click)="remove(index)" [attr.aria-label]="'Remove ' + info().entryLabel + ' ' + (index + 1)" data-testid="remove-entry">
             <app-icon name="x" [size]="16" />
           </button>
           <label>{{ info().titleLabel }} <input [formField]="entry.title" [placeholder]="info().titleExample" data-testid="entry-title" [attr.aria-describedby]="'entry-title-error-' + index" /></label>
           <app-field-error [id]="'entry-title-error-' + index" [errors]="entry.title().errors()" [isTouched]="entry.title().touched()" />
           @if (info().detailsLabel) {
-            <div class="form-row">
+            <div [class.form-row]="info().hasTarget">
               <label>{{ info().detailsLabel }} <input [formField]="entry.details" [placeholder]="info().detailsExample ?? ''" data-testid="entry-details" /></label>
               @if (info().hasTarget) {
                 <label>By when <input type="date" [formField]="entry.targetOn" data-testid="entry-target" /></label>

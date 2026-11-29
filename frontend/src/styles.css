@@ -1106,6 +1106,42 @@ a.stat-card:focus-visible {
   padding: 0;
 }
 
+/* The profile's ID card and, beside it where there's room, the way to ask HR to change what's on it. */
+.id-card-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px 28px;
+
+  > app-id-card {
+    flex: 0 1 26rem;
+    min-width: 0;
+  }
+}
+
+.id-card-aside {
+  flex: 1 1 220px;
+
+  h3 {
+    margin: 0 0 6px;
+    font: 650 15px 'Hanken Grotesk Variable';
+  }
+
+  .card-text {
+    margin: 0 0 14px;
+  }
+}
+
+/* Leave rings: the words and the bar beside each ring take the rest of the card. */
+.leave-balance > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.leave-balance .progress-track {
+  width: 100%;
+}
+
 /* Choosing an ID card photo: the current face or a live preview of the crop. */
 .photo-picker {
   display: flex;
@@ -1459,6 +1495,27 @@ td.row-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: start;
+  }
+
+  /* The staff card spans two rows beside the shorter cards, as the design does below 860px. */
+  .side-column .id-card {
+    grid-row: span 2;
+  }
+}
+
+/* HR's person page has one wide card in its side column, flights home, which takes the full width under the others
+   instead of leaving a hole beside the staff card. */
+@media (min-width: 621px) and (max-width: 1100px) {
+  .side-column:has(.side-wide) {
+    align-items: start;
+
+    .id-card {
+      grid-row: auto;
+    }
+  }
+
+  .side-column .side-wide {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1924,11 +1981,41 @@ label.check-label {
 
 .plan-sections {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 14px;
   margin: 16px 0;
   padding: 0;
   list-style: none;
+}
+
+/* Five tiles: the first two wide, the other three below them, so none is left alone on a row. */
+.plan-sections > li {
+  grid-column: span 2;
+
+  &:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 1280px) {
+  .plan-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > li,
+    > li:nth-child(-n + 2) {
+      grid-column: auto;
+    }
+
+    > li:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (max-width: 620px) {
+  .plan-sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .plan-tile {
@@ -2083,6 +2170,12 @@ label.check-label {
   legend {
     padding: 0 6px;
     font-weight: 700;
+  }
+}
+
+@media (min-width: 621px) {
+  .entry-fields .form-row {
+    grid-template-columns: minmax(0, 1fr) 140px;
   }
 }
 
