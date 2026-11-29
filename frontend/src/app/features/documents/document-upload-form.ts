@@ -25,9 +25,9 @@ const sizeOf = ({ size }: File) => (size < KILOBYTE * KILOBYTE ? `${Math.max(1, 
   template: `
     <app-modal-heading [heading]="'Upload ' + inSentence(document().name)" [intro]="intro()" />
     <form novalidate (submit)="save($event)">
-      <label>
-        {{ files().length ? 'Add more files' : 'Files' }}
-        <input type="file" multiple [accept]="accept" (change)="pick($event)" data-testid="document-file" aria-describedby="document-file-note" />
+      <label class="secondary-button file-pick">
+        <app-icon name="plus" [size]="16" /> {{ files().length ? 'Add more files' : 'Choose files' }}
+        <input type="file" class="sr-only" multiple [accept]="accept" (change)="pick($event)" data-testid="document-file" aria-describedby="document-file-note" />
       </label>
       <p class="modal-intro" id="document-file-note">{{ fileProblem() ?? 'PDF, JPG or PNG, each under 5 MB. Pick several at once for a document with more than one page.' }}</p>
       @if (files().length) {

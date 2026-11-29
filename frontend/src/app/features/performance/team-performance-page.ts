@@ -3,6 +3,7 @@ import { TeamMemberPerformance } from '../../models/performance';
 import { Avatar } from '../../shared/ui/avatar';
 import { Dialog } from '../../shared/ui/dialog';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
+import { ModalHeading } from '../../shared/ui/modal-heading';
 import { StatusPill, Tone } from '../../shared/ui/status-pill';
 import { formatFullDate, formatShortDate } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
@@ -48,7 +49,7 @@ const standing = ({ form, appraisal }: TeamMemberPerformance): { text: string; t
 // open cycle sorted by what's needed: plans to approve, people to appraise, those waiting on someone else, and done.
 @Component({
   selector: 'app-team-performance-page',
-  imports: [AppraisalForm, Avatar, Dialog, ListSkeleton, PlanDecisionForm, PlanView, ProbationReviewForm, StatusPill],
+  imports: [AppraisalForm, Avatar, Dialog, ListSkeleton, ModalHeading, PlanDecisionForm, PlanView, ProbationReviewForm, StatusPill],
   template: `
     <div class="page-view">
       <div class="page-title">
@@ -111,7 +112,9 @@ const standing = ({ form, appraisal }: TeamMemberPerformance): { text: string; t
                     <button type="button" class="approve" (click)="open.set({ kind: 'appraise', person })" data-testid="appraise">Appraise</button>
                   }
                   @default {
-                    <button type="button" class="secondary-button" (click)="open.set({ kind: 'view', person })" data-testid="view-plan">View plan</button>
+                    @if (person.form && person.form.status !== 'draft') {
+                      <button type="button" class="secondary-button" (click)="open.set({ kind: 'view', person })" data-testid="view-plan">View plan</button>
+                    }
                   }
                 }
               </div>
@@ -130,6 +133,7 @@ const standing = ({ form, appraisal }: TeamMemberPerformance): { text: string; t
             <app-plan-decision-form [employeeId]="opened.person.employeeId" [name]="opened.person.fullName" [goals]="opened.person.goals" [entries]="opened.person.entries" [step]="scope()" (decided)="saved()" />
           }
           @case ('view') {
+            <app-modal-heading [heading]="opened.person.fullName + '’s plan'" [intro]="standing(opened.person).text" />
             <app-plan-view [goals]="opened.person.goals" [entries]="opened.person.entries" />
             <div class="modal-actions"><button type="button" class="secondary-button" (click)="open.set(undefined)">Close</button></div>
           }

@@ -187,9 +187,21 @@ describe('Performance pages', () => {
       click(root, 'tab-appraise');
       expect(texts(root, 'team-appraisal-row')).toEqual(['AR Arjun Reddy Site Engineer Plan approved Appraise']);
       click(root, 'tab-waiting');
-      expect(texts(root, 'team-appraisal-row')).toEqual(['KM Kavya Menon Officer Not sent yet View plan']);
+      expect(texts(root, 'team-appraisal-row')).toEqual(['KM Kavya Menon Officer Not sent yet']);
       click(root, 'tab-done');
       expect(texts(root, 'team-appraisal-row')).toEqual(['KM Karan Mehta Lead Rated 4, not accepted yet View plan']);
+    });
+
+    it('shows a plan someone sent under their name, and offers no blank plan for someone who hasn’t sent one', async () => {
+      const root = await render();
+
+      click(root, 'tab-waiting');
+      expect(root.querySelector('[data-testid=view-plan]')).toBeNull();
+      click(root, 'tab-done');
+      click(root, 'view-plan');
+      await settle();
+
+      expect(text(root.querySelector('dialog h2') as HTMLElement)).toBe('Karan Mehta’s plan');
     });
 
     it('shows the whole plan, and sends it back with what to change', async () => {
@@ -221,7 +233,7 @@ describe('Performance pages', () => {
       const [rohit] = TEAM.people.filter(({ employeeId }) => employeeId === 'OPR-0021');
       const others = TEAM.people.filter(({ employeeId }) => employeeId !== 'OPR-0021');
       await respond(http, { '/api/team/performance': { ...TEAM, people: [...others, { ...rohit, form: { status: 'rejected', decidedOn: '2026-11-12', note: 'Add a customs goal' } }] } });
-      expect(texts(root, 'team-appraisal-row')).toEqual(['KM Kavya Menon Officer Not sent yet View plan', 'RV Rohit Verma Coordinator Sent back 12 Nov View plan']);
+      expect(texts(root, 'team-appraisal-row')).toEqual(['KM Kavya Menon Officer Not sent yet', 'RV Rohit Verma Coordinator Sent back 12 Nov View plan']);
     });
 
     it('shows the rest of their plan in the appraisal, with room to comment', async () => {

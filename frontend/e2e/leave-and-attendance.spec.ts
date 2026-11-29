@@ -63,7 +63,7 @@ test('the leave form marks each day, says when they are back, and the HOD sees t
   await page.getByTestId('sidebar-sign-out').click();
   await signInAs(page, 'OPR-0004');
   await page.goto('/team/approvals');
-  await expect(page.getByTestId('leave-row').filter({ hasText: 'Karan Mehta' }).filter({ hasText: '1 Mar' }).getByTestId('leave-extras')).toHaveText('Uses flight entitlement');
+  await expect(page.getByTestId('leave-row').filter({ hasText: 'Karan Mehta' }).filter({ hasText: '1 to 4 March' }).getByTestId('leave-extras')).toHaveText('Uses flight entitlement');
 });
 
 test('an employee asks for a punch fix and sees it pending', async ({ page }) => {

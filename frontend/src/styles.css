@@ -407,6 +407,55 @@ dialog.modal {
   }
 }
 
+/* Room between a person's avatar and their name in the overview's lists, as request rows have. */
+.team-list > div,
+.visa-alert {
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  column-gap: 10px;
+}
+
+/* A table card with no heading has nothing to leave room for above its header row. */
+.full-table:not(:has(> .card-heading)) {
+  padding-top: 0;
+}
+
+/* Picking files is a button, not the browser's "No file chosen", which read wrong above the files just picked. */
+.modal label.file-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--aqua-mark);
+    outline-offset: 2px;
+  }
+}
+
+/* On phones the attendance page's Punch out comes first, the full width, with its two other buttons sharing the row
+   under it, instead of ending up alone at the bottom. */
+@media (max-width: 620px) {
+  .page-title > .title-actions:has(> app-punch-button) {
+    align-self: stretch;
+
+    > * {
+      flex: 1 1 0;
+    }
+
+    > app-punch-button {
+      order: -1;
+      flex-basis: 100%;
+    }
+
+    > app-punch-button .primary-button {
+      width: 100%;
+    }
+  }
+}
+
 /* Two buttons where the design's title has one, and a real select inside the date chip. */
 .title-actions {
   display: flex;
@@ -857,11 +906,20 @@ app-work-schedule-card + app-exchange-rates-card > .card {
 }
 
 .inline-form {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: 12px;
   margin-bottom: 14px;
+
+  > label {
+    flex: 1 1 180px;
+  }
+
+  > button {
+    flex: none;
+    min-height: 41px;
+  }
 }
 
 :is(.employee-form, .inline-form, .inline-add, .first-day-form) {
@@ -1116,15 +1174,17 @@ app-punch-button {
 
 .work-mode-options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
+  grid-template-columns: 1fr;
+  gap: 8px;
   margin-block: 18px 8px;
 
   button {
     display: grid;
-    gap: 6px;
+    grid-template-columns: 22px 1fr;
+    gap: 3px 14px;
+    align-items: start;
     justify-items: start;
-    padding: 18px;
+    padding: 14px 16px;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: none;
@@ -1145,6 +1205,7 @@ app-punch-button {
     }
 
     app-icon {
+      grid-row: span 2;
       color: var(--aqua-dark);
     }
 
@@ -1204,10 +1265,14 @@ app-punch-button {
 }
 
 .flight-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin: 0 0 14px;
+
+  > div {
+    flex: 1 1 110px;
+  }
 
   div {
     padding: 10px 12px;
@@ -1403,12 +1468,18 @@ app-quota-card > .card {
 .insight-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 19px;
   margin-top: 19px;
 
   @media (max-width: 860px) {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Every dashboard card keeps a line between its heading and its first figure. */
+.insight-grid .card-heading {
+  margin-bottom: 16px;
 }
 
 .insight-label {
@@ -1426,12 +1497,14 @@ app-quota-card > .card {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 7px;
+  grid-template-columns: minmax(84px, 1fr) minmax(60px, 2fr) auto auto;
+  gap: 7px 10px;
 
+  /* Every row shares the list's columns, so the bars and counts line up from row to row. */
   li {
     display: grid;
-    grid-template-columns: minmax(84px, 1fr) minmax(60px, 2fr) auto 34px;
-    gap: 10px;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     align-items: center;
     font-size: 12px;
   }
@@ -1456,6 +1529,7 @@ app-quota-card > .card {
 
   small {
     color: var(--muted);
+    font-size: 12px;
     text-align: end;
     font-variant-numeric: tabular-nums;
   }
@@ -1468,6 +1542,10 @@ app-quota-card > .card {
   margin: 0 0 12px;
 
   div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2px;
     padding: 10px 12px;
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -1502,6 +1580,7 @@ app-quota-card > .card {
 
   small {
     color: var(--muted);
+    font-size: 12px;
   }
 }
 

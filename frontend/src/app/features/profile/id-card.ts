@@ -26,7 +26,7 @@ interface IdCardRow {
           @if (employee().photoUrl; as photo) {
             <img [ngSrc]="photo" width="192" height="240" alt="" class="h-[24cqw] w-[19cqw] shrink-0 rounded-[2cqw] object-cover" data-testid="id-card-photo" />
           } @else {
-            <span class="grid size-[19cqw] shrink-0 place-items-center rounded-full bg-coral-soft text-[6.5cqw] font-medium text-coral" aria-hidden="true">
+            <span class="grid h-[24cqw] w-[19cqw] shrink-0 place-items-center rounded-[2cqw] bg-[#ecedf0] text-[6.5cqw] font-semibold text-[#4a5162]" aria-hidden="true">
               {{ initials() }}
             </span>
           }
