@@ -5,6 +5,7 @@ import { Icon } from './icon';
 @Component({
   selector: 'app-dialog',
   imports: [Icon],
+  host: { class: 'contents' },
   template: `
     <dialog #dialog class="modal" [attr.aria-label]="heading()" (close)="isOpen.set(false)">
       <button type="button" class="modal-close" aria-label="Close" (click)="isOpen.set(false)"><app-icon name="x" /></button>

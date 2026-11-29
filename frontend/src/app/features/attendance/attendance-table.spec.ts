@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { click, settle, texts } from '../../../testing/fixtures';
-import { AttendanceRow, AttendanceTable } from './attendance-table';
+import { AttendanceRow, AttendanceTable, EMPTY_CELL } from './attendance-table';
 
 const day = (date: string): AttendanceRow => ({
   date, day: date, dateLabel: date, punchIn: '09:00 AM', punchOut: '05:00 PM', hours: '08h 00m', status: { label: 'On time', tone: 'ok' }, isEdited: false,
@@ -17,6 +17,15 @@ describe('AttendanceTable', () => {
     await fixture.whenStable();
     return { fixture, root: fixture.nativeElement as HTMLElement };
   };
+
+  it('marks cells that only hold a dash, so a phone leaves them out of the stacked row', async () => {
+    const fixture = TestBed.createComponent(AttendanceTable);
+    fixture.componentRef.setInput('rows', [{ ...day('2026-11-11'), punchIn: EMPTY_CELL, punchOut: EMPTY_CELL, hours: EMPTY_CELL, status: { label: 'Holiday', tone: 'neutral' } }]);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect([...root.querySelectorAll('td[data-empty]')].map((cell) => cell.getAttribute('data-label'))).toEqual(['PUNCH IN', 'PUNCH OUT', 'WORK HOURS']);
+  });
 
   it('shows every day without a page size', async () => {
     const { root } = await render();

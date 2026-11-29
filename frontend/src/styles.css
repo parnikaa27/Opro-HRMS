@@ -407,6 +407,34 @@ dialog.modal {
   }
 }
 
+/* The design's compact main button is 3px taller than the secondary buttons beside it. */
+.primary-button.compact {
+  min-height: 36px;
+}
+
+/* The leave balance's seven columns: tighter cells after the first, and headings on one line wherever the card has room.
+   Where it hasn't, they wrap between words rather than push the last column off the card. */
+@media (min-width: 621px) {
+  .balance-table :is(th, td) + :is(th, td) {
+    padding-inline: 12px;
+  }
+}
+
+.table-wrap:has(> .balance-table) {
+  container-type: inline-size;
+}
+
+@container (min-width: 660px) {
+  .balance-table th {
+    white-space: nowrap;
+  }
+}
+
+/* Document rows get the room above and below that other rows have. */
+.document-list > div {
+  padding-block: 12px;
+}
+
 /* Room between a person's avatar and their name in the overview's lists, as request rows have. */
 .team-list > div,
 .visa-alert {
@@ -840,6 +868,21 @@ app-work-schedule-card + app-exchange-rates-card > .card {
 @media (max-width: 620px) {
   .large-request > div:nth-of-type(2) {
     display: none;
+  }
+}
+
+/* That fourth cell is the leave reason, or what comp off earns. On tablets it drops under the row rather than going. */
+@media (min-width: 621px) and (max-width: 1100px) {
+  .all-requests .large-request {
+    padding-block: 14px;
+  }
+
+  .all-requests .large-request > div:nth-of-type(4):not(.request-actions) {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    grid-column: 2 / -2;
+    grid-row: 2;
   }
 }
 
@@ -1364,8 +1407,9 @@ td.row-actions {
       display: flex;
     }
 
-    /* A blank cell would leave its heading standing alone. */
-    td[data-label]:empty {
+    /* A blank cell, or one with only a dash, would leave its heading standing alone. */
+    td[data-label]:empty,
+    td[data-empty] {
       display: none;
     }
 
@@ -1796,6 +1840,18 @@ label.check-label {
       grid-column: 2;
       grid-row: 2;
     }
+  }
+}
+
+/* On phones a row's buttons that follow its status sit under its words, not under its icon at the card's edge. */
+@media (max-width: 620px) {
+  .history-row > app-status-pill + .row-actions {
+    grid-column: 2 / -1;
+    margin: 2px 0 12px;
+  }
+
+  .history-row > .row-actions:empty {
+    display: none;
   }
 }
 

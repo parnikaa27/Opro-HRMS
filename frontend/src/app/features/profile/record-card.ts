@@ -37,12 +37,12 @@ import { bankStatus, describeExperience } from './record-format';
               <span>Add the account your pay should go to</span>
             }
           </div>
+          <span></span>
           @if (details.bankAccount; as bank) {
             <app-status-pill [tone]="bankStatus(bank).tone">{{ bankStatus(bank).label }}</app-status-pill>
           } @else {
             <span></span>
           }
-          <span></span>
         </div>
         <div class="history-row" data-testid="my-insurance">
           <div class="leave-type-icon"><app-icon name="shieldCheck" [size]="18" /></div>

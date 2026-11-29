@@ -30,11 +30,12 @@ const RINGS = 2;
     <section class="card full-table" data-testid="balance-table">
       <div class="card-heading">
         <div>
-          <h2>Leave balance, {{ yearLabel() }}</h2>
+          <h2>Leave balance</h2>
         </div>
+        <span class="card-note" data-testid="leave-year">{{ yearLabel() }}</span>
       </div>
       <div class="table-wrap">
-        <table class="stacks">
+        <table class="stacks balance-table">
           <thead>
             <tr>
               <th scope="col">TYPE</th><th scope="col">THIS YEAR</th><th scope="col">CARRIED FORWARD</th><th scope="col">APPROVED</th>

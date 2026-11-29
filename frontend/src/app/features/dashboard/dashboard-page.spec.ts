@@ -49,7 +49,7 @@ describe('DashboardPage', () => {
     );
 
     expect(texts(root, 'attendance-row')).toEqual([
-      'Today 12 Nov, Thu 08:56 AM — 01h 34m In office',
+      'Today 12 Nov, Thu 08:56 AM Not yet 01h 34m In office',
       'Yesterday 11 Nov, Wed — — — Holiday',
       'Sunday 1 Nov, Sun 08:50 AM 05:10 PM 08h 00m Present',
       'Thursday 29 Oct, Thu — — — Absent',

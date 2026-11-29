@@ -179,14 +179,14 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
           }
         </div>
         @for (alert of visaAlerts(); track alert.id) {
-          <div class="visa-alert" data-testid="visa-alert">
+          <a class="visa-alert" [routerLink]="['/team', alert.employeeId]" data-testid="visa-alert">
             <app-avatar [name]="alert.name" />
             <div>
               <strong>{{ alert.name }}</strong>
               <span>{{ alert.detail }}</span>
             </div>
             <b>{{ alert.days }}</b>
-          </div>
+          </a>
         } @empty {
           @if (isTeamLoading()) {
             <app-list-skeleton />
@@ -196,7 +196,6 @@ const statusOf = (member: TeamMember): AttendanceStatus => member.today?.status 
             <p class="attendance-off">No visas or passports need attention.</p>
           }
         }
-        <a routerLink="/team/people" class="text-link">View visa records <app-icon name="arrow" [size]="15" /></a>
       </section>
     </div>
 

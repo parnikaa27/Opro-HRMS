@@ -1,9 +1,9 @@
 import { AttendanceDay, WorkMode } from '../../models/attendance';
 import { ATTENDANCE_STATUS } from '../../shared/utils/attendance-status';
 import { addDays, formatClock, formatHours, formatShortDate, formatWeekday, minutesWorkedSoFar } from '../../shared/utils/date-time';
-import { AttendanceRow } from './attendance-table';
+import { AttendanceRow, EMPTY_CELL } from './attendance-table';
 
-const EMPTY = '—';
+const EMPTY = EMPTY_CELL;
 const WEEKDAY_LETTERS = 3;
 
 const dayName = (date: string, today: string) =>
@@ -37,7 +37,7 @@ export const toAttendanceRow = (day: AttendanceDay, today: string, now = new Dat
     day: dayName(day.date, today),
     dateLabel: `${formatShortDate(day.date)}, ${formatWeekday(day.date).slice(0, WEEKDAY_LETTERS)}`,
     punchIn: first ? formatClock(first.at) : EMPTY,
-    punchOut: last?.direction === 'out' ? formatClock(last.at) : EMPTY,
+    punchOut: last?.direction === 'out' ? formatClock(last.at) : isWorkingNow ? 'Not yet' : EMPTY,
     hours: day.punches.length === 0 ? EMPTY : formatHours(day.date === today && !isDeclined ? minutesWorkedSoFar(day.punches, now) : day.workedMinutes),
     status: isWorkingNow ? workingNow(day) : ATTENDANCE_STATUS[day.status],
     isEdited: day.isCorrected ?? false,

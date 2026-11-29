@@ -42,7 +42,6 @@ import { DocumentUploadForm } from './document-upload-form';
                 }
               </div>
               <app-status-pill [tone]="status(document).tone">{{ status(document).label }}</app-status-pill>
-              <span></span>
             </div>
           } @empty {
             <p class="attendance-off">HR hasn't listed any documents yet.</p>

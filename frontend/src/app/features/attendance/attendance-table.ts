@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal } from '@angular/core';
 import { StatusPill, Tone } from '../../shared/ui/status-pill';
 
+// What a cell shows when there's nothing to show. Phones leave such cells out of their stacked rows.
+export const EMPTY_CELL = '—';
+
 export interface AttendanceRow {
   date: string;
   day: string;
@@ -35,9 +38,9 @@ export interface AttendanceRow {
                 <strong>{{ row.day }}</strong>
                 <span>{{ row.dateLabel }}</span>
               </td>
-              <td data-label="PUNCH IN">{{ row.punchIn }}</td>
-              <td data-label="PUNCH OUT">{{ row.punchOut }}</td>
-              <td data-label="WORK HOURS"><b>{{ row.hours }}</b></td>
+              <td data-label="PUNCH IN" [attr.data-empty]="row.punchIn === empty || null">{{ row.punchIn }}</td>
+              <td data-label="PUNCH OUT" [attr.data-empty]="row.punchOut === empty || null">{{ row.punchOut }}</td>
+              <td data-label="WORK HOURS" [attr.data-empty]="row.hours === empty || null"><b>{{ row.hours }}</b></td>
               <td data-label="STATUS">
                 <app-status-pill [tone]="row.status.tone">{{ row.status.label }}</app-status-pill>
                 @if (row.isEdited) {
@@ -66,6 +69,7 @@ export interface AttendanceRow {
 })
 export class AttendanceTable {
   readonly rows = input.required<readonly AttendanceRow[]>();
+  protected readonly empty = EMPTY_CELL;
   // When set, the log opens on this many days and grows by as many each time, so the sections below stay in reach.
   readonly pageSize = input<number>();
 
