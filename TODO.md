@@ -58,6 +58,11 @@ Being built in batches, one PR each. Leave, documents, exit, the performance cha
 - [ ] **Onboarding:** the real task list, and whether tasks for IT (email, system access) should wait for Microsoft sign in. Today there's no IT role, so the HOD owns the laptop and desk.
 - [ ] **Minimum age:** 18 by the joining date is a placeholder. Confirm against the Employment Act.
 - [ ] **Comp off for super admins:** today they earn none for working a Friday or a holiday, because nobody is above them to approve it.
+- [ ] **"Absent" for "Missed"** on team and company attendance (29 November review): the column counts days with no punch, and missing punches are noted under the count. CLAUDE.md's Team view still says "missed"; confirm and it gets updated.
+- [ ] **The calendar's holiday policy line** still reads "If a public holiday falls on your rest day, a replacement day will be scheduled." Is that the rule? If HR gives another day off in its place, the line can say so plainly.
+- [ ] **Leave icons by type:** sick leave shows a thermometer, maternity and paternity a baby, family leave a group of people, comp off a timer, annual leave a palm, anything else a calendar. Keep these, or one icon for every type?
+- [ ] **Amount fields start empty** (a one-off grant, an increment, a flight claim), while day counts start at 0 where 0 means something. Confirm.
+- [ ] **People cards on phones:** compact rows (name, role and today's status, about three people a screen) instead of the full card with email and office. Not done; say if you want it.
 
 ## Later, if needed
 
