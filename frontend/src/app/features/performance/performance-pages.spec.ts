@@ -294,7 +294,7 @@ describe('Performance pages', () => {
         'Arjun Reddy Operations Vikram Singh Waiting for HR Not yet Not yet Not yet',
         'Karan Mehta Operations Vikram Singh Approved 4, Exceeds expectations Promotion, 8% increment 12 Nov',
       ]);
-      expect(texts(root, 'probation-review')).toEqual(['Kavya Menon by Vikram Singh, 12 Nov OUTCOME Confirmed COMMENTS Settled in well']);
+      expect(texts(root, 'probation-review')).toEqual(['KM Kavya Menon by Vikram Singh, 12 Nov OUTCOME Confirmed COMMENTS Settled in well']);
       expect(root.querySelector('app-cycle-form')).toBeNull();
     });
 
@@ -307,7 +307,7 @@ describe('Performance pages', () => {
 
     it('approves plans the HOD approved', async () => {
       const root = await render();
-      expect(texts(root, 'plan-for-hr-row')).toEqual(['Arjun Reddy Operations HOD APPROVED Vikram Singh, 11 Nov Review plan']);
+      expect(texts(root, 'plan-for-hr-row')).toEqual(['AR Arjun Reddy Operations HOD APPROVED Vikram Singh, 11 Nov Review plan']);
 
       click(root, 'review-plan');
       click(root, 'approve-plan');

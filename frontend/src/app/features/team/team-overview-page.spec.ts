@@ -91,6 +91,21 @@ describe('TeamOverviewPage', () => {
     expect(text(root)).toContain('+50 pts on last month');
   });
 
+  it('counts every kind of request waiting, the same as the sidebar, but not what has gone on to HR', async () => {
+    const fixture = TestBed.createComponent(TeamOverviewPage);
+    await respond(http, {
+      '/api/team': MEMBERS,
+      '/api/team/leave-requests?status=pending': [...PENDING, { ...PENDING[0], id: 'LR-3', employeeName: 'Sana Ali', hodApprovedOn: '2026-11-10' }],
+      '/api/team/corrections?status=pending': [{ id: 'AC-1', status: 'pending' }],
+      '/api/team/home-days?status=pending': [{ id: 'HD-1', status: 'pending' }],
+      '/api/team/overtime?status=pending': [{ id: 'OT-1', status: 'pending' }, { id: 'OT-2', status: 'pending' }],
+    });
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(stat(root, 'pending')).toBe('6');
+    expect(texts(root, 'pending-leave').some((row) => row.includes('Sana Ali'))).toBe(false);
+  });
+
   it('lists the oldest waiting leave, the team today, and visas that need action', async () => {
     const root = await render();
 

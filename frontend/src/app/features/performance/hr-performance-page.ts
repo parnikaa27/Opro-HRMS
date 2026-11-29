@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Session } from '../../core/session';
+import { Avatar } from '../../shared/ui/avatar';
 import { ConfirmButton } from '../../shared/ui/confirm-button';
 import { ListSkeleton } from '../../shared/ui/list-skeleton';
 import { formatFullDate, formatShortDate } from '../../shared/utils/date-time';
@@ -14,7 +15,7 @@ import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-ap
 // HR opens and closes appraisal cycles, follows how far the latest one has got, and sees every probation review.
 @Component({
   selector: 'app-hr-performance-page',
-  imports: [ConfirmButton, CycleForm, Dialog, ListSkeleton, PlanDecisionForm, RouterLink],
+  imports: [Avatar, ConfirmButton, CycleForm, Dialog, ListSkeleton, PlanDecisionForm, RouterLink],
   template: `
     <div class="page-view">
       <div class="page-title">
@@ -49,6 +50,7 @@ import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-ap
           <div class="card-heading"><div><h2>Plans waiting for you</h2></div></div>
           @for (row of plansForHr(); track row.employeeId) {
             <div class="large-request plan-row" data-testid="plan-for-hr-row">
+              <app-avatar [name]="row.fullName" />
               <div><strong>{{ row.fullName }}</strong><span>{{ row.department }}</span></div>
               <div><small>HOD APPROVED</small><strong>{{ row.form?.hodApprovedByName }}, {{ formatShortDate(row.form?.hodApprovedOn ?? '') }}</strong></div>
               <div class="request-actions labeled">
@@ -84,6 +86,7 @@ import { OUTCOMES, PerformanceApi, PLAN_STATUS, RATINGS } from './performance-ap
           <div class="card-heading"><div><h2>Probation reviews</h2></div></div>
           @for (review of data()?.probationReviews; track review.id) {
             <div class="large-request" data-testid="probation-review">
+              <app-avatar [name]="review.employeeName ?? ''" />
               <div><strong>{{ review.employeeName }}</strong><span>by {{ review.reviewedByName }}, {{ formatShortDate(review.reviewedOn) }}</span></div>
               <div><small>OUTCOME</small><strong>{{ outcomes[review.outcome] }}{{ review.extendedTo ? ' to ' + formatShortDate(review.extendedTo) : '' }}</strong></div>
               <div><small>COMMENTS</small><strong>{{ review.comments }}</strong></div>

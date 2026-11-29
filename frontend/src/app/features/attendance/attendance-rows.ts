@@ -17,6 +17,13 @@ const HOME_NOTE: Record<NonNullable<AttendanceDay['homeStatus']>, string> = {
   rejected: 'From home, not approved',
 };
 
+// Someone still punched in reads where they are, and keeps what the server says about the day: "Late, in office".
+const workingNow = (day: AttendanceDay) => {
+  const where = WORKING_NOW[day.workMode ?? 'office'];
+  const status = ATTENDANCE_STATUS[day.status];
+  return day.status === 'present' ? { label: where, tone: status.tone } : { ...status, label: `${status.label}, ${where.toLowerCase()}` };
+};
+
 // One table row per day, the way the design words it: "Today", "08:56 AM", "06h 14m", "In office".
 export const toAttendanceRow = (day: AttendanceDay, today: string, now = new Date()): AttendanceRow => {
   const first = day.punches[0];
@@ -32,7 +39,7 @@ export const toAttendanceRow = (day: AttendanceDay, today: string, now = new Dat
     punchIn: first ? formatClock(first.at) : EMPTY,
     punchOut: last?.direction === 'out' ? formatClock(last.at) : EMPTY,
     hours: day.punches.length === 0 ? EMPTY : formatHours(day.date === today && !isDeclined ? minutesWorkedSoFar(day.punches, now) : day.workedMinutes),
-    status: isWorkingNow ? { label: WORKING_NOW[day.workMode ?? 'office'], tone: 'ok' } : ATTENDANCE_STATUS[day.status],
+    status: isWorkingNow ? workingNow(day) : ATTENDANCE_STATUS[day.status],
     isEdited: day.isCorrected ?? false,
     homeNote: isHome && day.homeStatus ? HOME_NOTE[day.homeStatus] : undefined,
   };

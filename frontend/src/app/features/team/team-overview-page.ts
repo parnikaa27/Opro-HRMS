@@ -23,6 +23,7 @@ import { DecisionState } from './decision-state';
 import { DeclineForm } from './decline-form';
 import { TeamApi, TeamMember } from './team-api';
 import { visaAlertsFor } from './visa-alerts';
+import { waitingForYou } from './waiting-for-you';
 import { TeamOnboardingCard } from '../onboarding/team-onboarding-card';
 
 const PREVIEW_COUNT = 3;
@@ -215,8 +216,8 @@ export class TeamOverviewPage {
   protected readonly today = maldivesToday();
 
   private readonly team = this.api.members();
-  private readonly pendingLeave = this.api.leaveRequests({ status: 'pending' });
-  private readonly pendingFixes = this.api.corrections({ status: 'pending' });
+  private readonly waiting = waitingForYou();
+  private readonly pendingLeave = this.waiting.leave;
   private readonly thisMonth = this.api.attendance(() => monthOf(this.today));
   private readonly lastMonth = this.api.attendance(() => addMonths(monthOf(this.today), -1));
   private readonly types = inject(LeaveApi).types();
@@ -250,11 +251,10 @@ export class TeamOverviewPage {
     return `${this.checkedIn()} of ${plural(total, 'person', 'people')} on your team ${this.checkedIn() === 1 ? 'is' : 'are'} checked in.`;
   });
 
-  private readonly leaveWaiting = computed(() =>
-    [...valueOr(this.pendingLeave, [])].sort((first, second) => first.appliedOn.localeCompare(second.appliedOn)),
-  );
+  // Leave the HOD has already passed on to HR isn't theirs to approve again.
+  private readonly leaveWaiting = computed(() => [...this.waiting.openLeave()].sort((first, second) => first.appliedOn.localeCompare(second.appliedOn)));
   protected readonly preview = computed(() => this.leaveWaiting().slice(0, PREVIEW_COUNT));
-  protected readonly pendingCount = computed(() => this.leaveWaiting().length + valueOr(this.pendingFixes, []).length);
+  protected readonly pendingCount = this.waiting.count;
   protected readonly teamPreview = computed(() => this.members().slice(0, TEAM_PREVIEW));
 
   protected readonly thisMonthPercent = computed(

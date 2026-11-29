@@ -34,23 +34,21 @@ const MAX_DAYS = 90;
         } @empty {
           <p class="attendance-off">No onboarding tasks. Add what HR, the HOD and the joiner each do in the first weeks.</p>
         }
-        <form novalidate (submit)="add($event)">
-          <div class="form-row">
-            <label>Task <input [formField]="taskForm.name" placeholder="Meet the director" data-testid="onboarding-task-name" aria-describedby="onboarding-task-name-error" /></label>
-            <label>
-              Who does it
-              <select [formField]="taskForm.owner" data-testid="onboarding-task-owner">
-                <option value="hr">HR</option>
-                <option value="hod">The HOD</option>
-                <option value="joiner">The joiner</option>
-              </select>
-            </label>
-            <label>Due (days from joining) <input type="number" step="1" [formField]="taskForm.days" data-testid="onboarding-task-days" aria-describedby="onboarding-task-days-error" /></label>
-          </div>
-          <app-field-error id="onboarding-task-name-error" [errors]="taskForm.name().errors()" [isTouched]="taskForm.name().touched()" />
-          <app-field-error id="onboarding-task-days-error" [errors]="taskForm.days().errors()" [isTouched]="taskForm.days().touched()" />
+        <form class="inline-add" novalidate (submit)="add($event)">
+          <label>Task <input [formField]="taskForm.name" placeholder="Meet the director" data-testid="onboarding-task-name" aria-describedby="onboarding-task-name-error" /></label>
+          <label>
+            Who does it
+            <select [formField]="taskForm.owner" data-testid="onboarding-task-owner">
+              <option value="hr">HR</option>
+              <option value="hod">The HOD</option>
+              <option value="joiner">The joiner</option>
+            </select>
+          </label>
+          <label>Due (days from joining) <input type="number" step="1" [formField]="taskForm.days" data-testid="onboarding-task-days" aria-describedby="onboarding-task-days-error" /></label>
           <button type="submit" class="secondary-button" [disabled]="taskForm().submitting()" [attr.aria-busy]="taskForm().submitting()" data-testid="add-onboarding-task">Add task</button>
         </form>
+        <app-field-error id="onboarding-task-name-error" [errors]="taskForm.name().errors()" [isTouched]="taskForm.name().touched()" />
+        <app-field-error id="onboarding-task-days-error" [errors]="taskForm.days().errors()" [isTouched]="taskForm.days().touched()" />
         @if (failure()) {
           <p class="row-error" role="alert">{{ failure() }}</p>
         }

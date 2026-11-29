@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, input, output, signal } from '@angu
   selector: 'app-confirm-button',
   template: `
     @if (isAsking()) {
-      <span class="row-actions" role="group" [attr.aria-label]="question()">
+      <span class="confirm-ask" role="group" [attr.aria-label]="question()">
         {{ question() }}
         <button type="button" class="text-link danger" (click)="isAsking.set(false); confirmed.emit()" data-testid="confirm-yes">{{ yes() }}</button>
         <button type="button" class="text-link" (click)="isAsking.set(false)">Keep it</button>

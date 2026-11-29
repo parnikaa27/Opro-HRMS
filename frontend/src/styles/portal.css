@@ -1494,7 +1494,7 @@ td b {
   border-radius: 4px;
   background: #eff1f5;
   color: var(--aqua-dark);
-  font-size: 10px;
+  font-size: 11px;
 }
 .calendar-side {
   display: flex;

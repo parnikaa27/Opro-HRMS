@@ -18,6 +18,12 @@ describe('toAttendanceRow', () => {
     expect(home.homeNote).toBe('From home, waiting for approval');
   });
 
+  it('keeps a late start while someone is still punched in, as the server says it', () => {
+    const late = toAttendanceRow(day({ status: 'late', workMode: 'office', punches: [{ at: at('09:48'), direction: 'in' }] }), TODAY, NOW);
+
+    expect(late.status).toEqual({ label: 'Late, in office', tone: 'late' });
+  });
+
   it('marks an approved home day in the log', () => {
     const row = toAttendanceRow(day({ date: '2026-11-10', workMode: 'home', homeStatus: 'approved', workedMinutes: 480, punches: [{ at: at('09:00', '2026-11-10'), direction: 'in' }, { at: at('17:00', '2026-11-10'), direction: 'out' }] }), TODAY, NOW);
 

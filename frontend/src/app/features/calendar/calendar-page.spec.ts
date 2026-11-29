@@ -1,7 +1,7 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Session } from '../../core/session';
-import { click, manager, NOW, respond, setupHttp, text, texts } from '../../../testing/fixtures';
+import { click, fail, manager, NOW, respond, setupHttp, text, texts } from '../../../testing/fixtures';
 import { CalendarPage } from './calendar-page';
 
 const HOLIDAYS = [
@@ -90,5 +90,70 @@ describe('CalendarPage', () => {
     click(root, 'previous-month');
     click(root, 'previous-month');
     expect(text(root.querySelector('[data-testid=month-label]') as HTMLElement)).toBe('October 2026');
+  });
+
+  it('marks a tentative holiday apart from a confirmed one', async () => {
+    const root = await render();
+
+    click(root, 'next-month');
+
+    expect(root.querySelector('.calendar-days small.tentative')?.getAttribute('title')).toBe('Made up day, tentative date');
+    expect(root.querySelector('.calendar-days small.holiday')).toBeNull();
+  });
+
+  it('lists the month in words, in date order, for phones where the grid only has room for dots', async () => {
+    const root = await render();
+
+    expect(texts(root, 'agenda-item')).toEqual(['11 NOV Republic Day Wednesday · Public holiday', '19 NOV Team review Thursday · Company event']);
+  });
+
+  it('lists who is away on a manager calendar, a request once across its days', async () => {
+    TestBed.inject(Session).user.set(manager());
+    const root = await render(true);
+
+    expect(texts(root, 'agenda-item')).toEqual([
+      '04 NOV Arjun Reddy Wednesday · On leave',
+      '11 NOV Republic Day Wednesday · Public holiday',
+      '19 NOV Team review Thursday · Company event',
+      '19 NOV Sneha Kulkarni 19 Nov to 21 Nov · Waiting for approval',
+    ]);
+  });
+
+  it('says so when nothing is on in a month', async () => {
+    const root = await render();
+
+    click(root, 'previous-month');
+
+    expect(texts(root, 'agenda-item')).toEqual([]);
+    expect(texts(root, 'agenda-empty')).toEqual(['Nothing on the calendar in October 2026.']);
+  });
+
+  it('shows the month as loading, not empty, until it arrives', () => {
+    const root = TestBed.createComponent(CalendarPage).nativeElement as HTMLElement;
+    TestBed.tick();
+
+    expect(root.querySelector('.month-agenda [data-testid=list-loading]')).not.toBeNull();
+    expect(texts(root, 'agenda-empty')).toEqual([]);
+  });
+
+  it('says the month did not load instead of calling it empty', async () => {
+    const fixture = TestBed.createComponent(CalendarPage);
+    await fail(http, '/api/holidays?year=2026');
+    await respond(http, { '/api/events?year=2026': [], '/api/holidays?year=2027': [] });
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(text(root.querySelector('.month-agenda [role=alert]') as HTMLElement)).toBe("This month's holidays and events didn't load. Refresh the page to try again.");
+    expect(texts(root, 'agenda-empty')).toEqual([]);
+  });
+
+  it('explains every kind of chip, with leave only on a manager calendar', async () => {
+    const root = await render();
+    expect(texts(root, 'calendar-key')).toEqual(['Public holiday Tentative date Company event']);
+
+    TestBed.inject(Session).user.set(manager());
+    const fixture = TestBed.createComponent(CalendarPage);
+    fixture.componentRef.setInput('showsTeamLeave', true);
+    TestBed.tick();
+    expect(texts(fixture.nativeElement as HTMLElement, 'calendar-key')).toEqual(['Public holiday Tentative date Company event On leave Waiting for approval']);
   });
 });

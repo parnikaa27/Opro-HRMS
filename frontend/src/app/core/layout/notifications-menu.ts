@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { AppNotification } from '../../models/company';
 import { Dismiss } from '../../shared/ui/dismiss';
 import { Icon } from '../../shared/ui/icon';
+import { addDays, formatShortDate, maldivesToday } from '../../shared/utils/date-time';
 import { valueOr } from '../../shared/utils/resource';
 import { CompanyApi } from '../company-api';
 
@@ -45,7 +46,7 @@ const TITLES: Record<AppNotification['kind'], string> = {
           }
         </div>
         @for (item of items(); track item.id) {
-          <p [class.is-new]="!item.isRead"><b>{{ titles[item.kind] }}</b>{{ item.text }}</p>
+          <p [class.is-new]="!item.isRead"><b>{{ titles[item.kind] }}</b>{{ item.text }}<time [attr.datetime]="item.createdOn">{{ item.when }}</time></p>
         } @empty {
           <p><b>All caught up</b>We'll tell you when something needs you.</p>
         }
@@ -66,12 +67,20 @@ export class NotificationsMenu {
   private readonly api = inject(CompanyApi);
 
   protected readonly notifications = this.api.notifications();
-  protected readonly items = computed(() => valueOr(this.notifications, []));
+  private readonly today = maldivesToday();
+  protected readonly items = computed(() => valueOr(this.notifications, []).map((item) => ({ ...item, when: this.describeDay(item.createdOn) })));
   protected readonly unread = computed(() => this.items().filter((item) => !item.isRead).length);
   protected readonly isOpen = signal(false);
   private readonly closeOnDismiss = inject(Dismiss).dismissed.subscribe(() => this.isOpen.set(false));
   protected readonly markFailed = signal(false);
   protected readonly titles = TITLES;
+
+  private describeDay(date: string) {
+    if (date === this.today) {
+      return 'Today';
+    }
+    return date === addDays(this.today, -1) ? 'Yesterday' : formatShortDate(date);
+  }
 
   protected async markAllRead() {
     this.markFailed.set(false);

@@ -64,7 +64,7 @@ const LOG_DAYS = 7;
             <h1>{{ employee.fullName }}</h1>
             <p>{{ employee.designation }}, {{ employee.workLocation }}</p>
           </div>
-          <div class="title-actions">
+          <div class="title-actions person-actions">
             <!-- Both forms start from the leave types, so they wait for them rather than resetting under someone's typing.
                  Leave and punch fixes are their HOD's to decide, so HR has no buttons for them. -->
             <button type="button" class="secondary-button" [disabled]="isTypesLoading()" (click)="action.set('days')" data-testid="open-days">Leave days</button>

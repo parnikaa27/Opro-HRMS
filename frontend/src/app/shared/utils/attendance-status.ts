@@ -9,7 +9,7 @@ export const ATTENDANCE_STATUS: Record<AttendanceStatus, { label: string; tone: 
   incomplete: { label: 'Missing punch', tone: 'danger' },
   'not-in-yet': { label: 'Not in yet', tone: 'neutral' },
   'on-leave': { label: 'On leave', tone: 'leave' },
-  holiday: { label: 'Holiday', tone: 'sea' },
+  holiday: { label: 'Holiday', tone: 'neutral' },
   weekend: { label: 'Day off', tone: 'neutral' },
 };
 

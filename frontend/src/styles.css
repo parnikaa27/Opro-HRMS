@@ -54,6 +54,12 @@ body {
   color: #626467;
 }
 
+/* Leave is purple across the portal, as on the calendar. The design's coral means something to act on (absent, a
+   missing punch, declined), and approved leave isn't that. */
+.status-pill.on-leave {
+  color: #6543a5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -197,16 +203,29 @@ body {
     color: var(--coral-text);
   }
 
-  /* A new note has a dot by its title. Read ones stay at full strength: fading them made them hard to read again. */
+  /* A new note has a dot in the margin by its title, so every title starts on the same line. Read ones stay at full
+     strength: fading them made them hard to read again. */
+  p.is-new {
+    position: relative;
+  }
+
   p.is-new b::before {
     content: '';
-    display: inline-block;
+    position: absolute;
+    top: 16px;
+    left: 2px;
     width: 7px;
     height: 7px;
-    margin-right: 7px;
     border-radius: 50%;
     background: var(--coral);
-    vertical-align: 1px;
+  }
+
+  /* When it happened, under the note. */
+  time {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
   }
 }
 
@@ -228,6 +247,94 @@ body {
     &:hover {
       background: var(--aqua-light);
     }
+  }
+}
+
+/* Who is signed in, at the top of the name menu, wherever the header has no room for the name itself. */
+.menu-identity {
+  display: none;
+  gap: 2px;
+  margin-bottom: 4px;
+  padding: 8px 6px 10px;
+  border-bottom: 1px solid var(--line);
+
+  strong {
+    color: var(--ink);
+    font-size: 13px;
+  }
+
+  small {
+    color: var(--muted);
+    font-size: 12px;
+  }
+}
+
+/* The header's controls keep their words on one line, with room between them. */
+.role-switch button,
+.profile-button span {
+  white-space: nowrap;
+}
+
+.topbar {
+  gap: 12px;
+}
+
+.mobile-menu {
+  flex: none;
+}
+
+/* Between 861 and 1100px the design's 280px search and the name beside the photo leave no room for the view switch.
+   The search gives way, and someone with more than one view sees just their photo, with their name in the menu. */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .topbar > .header-search {
+    flex: 0 1 280px;
+    width: auto;
+    min-width: 0;
+  }
+
+  .top-actions:has(> .role-switch) {
+    .profile-button > span,
+    .profile-button > app-icon {
+      display: none;
+    }
+
+    .menu-identity {
+      display: grid;
+    }
+  }
+}
+
+/* On phones both header panels open under the bar, inside the screen's 14px gutter. The design placed them for the bell
+   alone, so the name menu, the rightmost, ran off the screen. */
+@media (max-width: 620px) {
+  .top-actions .notification-wrap {
+    position: static;
+  }
+
+  .top-actions .notification-popover {
+    top: calc(100% + 6px);
+    right: 14px;
+    left: auto;
+    width: min(310px, calc(100vw - 28px));
+  }
+
+  .top-actions .profile-popover {
+    width: 220px;
+  }
+
+  .profile-button > app-icon {
+    display: none;
+  }
+
+  .menu-identity {
+    display: grid;
+  }
+}
+
+/* Three views don't fit on one line below 360px. Wrapping beats a sideways scroll. */
+@media (max-width: 360px) {
+  .top-actions > .role-switch button {
+    white-space: normal;
   }
 }
 
@@ -341,19 +448,90 @@ dialog.modal {
   }
 }
 
+/* A final action asks once, inline: the question in muted 12px, the answer that acts in coral, the way out in blue. It
+   sits in history rows, table cells, card headings and dialogs, so it brings its own spacing instead of borrowing a
+   row's. Naming the span outranks the history row's own span rule. */
+span.confirm-ask {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+
+  .text-link {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .danger {
+    color: var(--coral-text);
+  }
+}
+
+/* In a table cell the question stacks over its answers, so the column doesn't widen while it asks. */
+td span.confirm-ask {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
 .history-row .row-error {
   color: var(--coral-text);
   font-size: 12px;
 }
 
-/* Calendar chips for things the design's mock calendar doesn't have: holidays and team leave. */
+/* A plain 1fr column grows to fit a long chip, which slid the days out from under their weekday and cut off the end of
+   the week. minmax(0, 1fr) keeps seven equal columns, and a long name ends in an ellipsis instead. */
+.weekdays,
+.calendar-days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+/* The design draws today's number in a 24px circle and the others as plain text, which lifts today above its row.
+   Every number gets the same circle, and only today's is filled. */
+.calendar-days > div > span,
+.calendar-days > .today > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+}
+
+/* Calendar chips for things the design's mock calendar doesn't have: holidays, tentative ones and team leave. The key
+   under the month and the list on phones wear the same colours. Every chip has an edge, clear unless it's dashed, so a
+   dashed one is no taller than the rest. */
 .calendar-days small {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  border: 1px solid transparent;
+}
+
+.calendar-days small,
+.calendar-key small,
+.month-agenda .date-box {
+  &.event {
+    background: #eff1f5;
+    color: var(--aqua-dark);
+  }
 
   &.holiday {
     background: #fff4dd;
+    color: #98640f;
+  }
+
+  &.tentative {
+    background: transparent;
+    border: 1px dashed #d9a441;
     color: #98640f;
   }
 
@@ -366,6 +544,70 @@ dialog.modal {
     background: transparent;
     border: 1px dashed #b7a6e0;
     color: #6543a5;
+  }
+}
+
+/* What each chip means, under the month, in words, so colour is never the only signal. */
+.calendar-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 16px 16px;
+
+  small {
+    padding: 3px 7px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+
+/* Month names differ in length. A fixed width keeps the arrows still while clicking through the months. */
+.calendar-nav .month-label {
+  min-width: 104px;
+  text-align: center;
+}
+
+/* The month's holidays, events and leave as a list under the grid, in the side card's rows. Only phones need it. */
+.month-agenda {
+  display: none;
+  margin: 0;
+  padding: 4px 16px;
+  list-style: none;
+}
+
+/* Phones have no room for a chip's name, so each one turns into a dot in its colour under the day's number, and the list
+   under the month names them. The dot is an inset shadow because the chips' own backgrounds, dark ones included,
+   outrank a plain background here. */
+@media (max-width: 620px) {
+  .calendar-days small {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 6px 3px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    font-size: 0;
+    vertical-align: top;
+    box-shadow: inset 0 0 0 4px currentColor;
+  }
+
+  /* A ring for what isn't settled yet. The parent class outranks the chips' dashed edge, which is written for three
+     kinds of element at once and so counts as two classes. */
+  .month-calendar .calendar-days small:is(.pending, .tentative) {
+    border: 0;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+
+  .calendar-key {
+    display: none;
+  }
+
+  .month-agenda {
+    display: block;
   }
 }
 
@@ -399,6 +641,31 @@ dialog.modal {
   margin: -4px 0 6px;
   color: var(--coral-text);
   font-size: 12px;
+}
+
+/* The design drops a waiting request's dates on phones but keeps its one tap Approve. Nobody should approve leave
+   without seeing when it is, so the dates and length move under the name, with the buttons beside them. */
+@media (max-width: 620px) {
+  .request-item {
+    grid-template-columns: 35px minmax(0, 1fr) auto;
+    row-gap: 3px;
+  }
+
+  .request-item > app-avatar {
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .request-item > .request-dates {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .request-item > .request-actions {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
 }
 
 /* A person cell in the team attendance table, which the design shows as a single person's log. */
@@ -553,7 +820,7 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   margin-bottom: 14px;
 }
 
-:is(.employee-form, .inline-form) {
+:is(.employee-form, .inline-form, .inline-add, .first-day-form) {
   label {
     display: grid;
     gap: 6px;
@@ -619,10 +886,13 @@ app-work-schedule-card + app-exchange-rates-card > .card {
     font-size: 13px;
   }
 
-  .row-actions {
-    display: inline-flex;
-    gap: 8px;
-    align-items: center;
+  .confirm-ask {
+    color: inherit;
+    font-size: 13px;
+
+    .text-link {
+      font-size: 13px;
+    }
   }
 
   [role='alert'] {
@@ -637,6 +907,40 @@ app-work-schedule-card + app-exchange-rates-card > .card {
   .danger {
     color: var(--coral-text);
   }
+}
+
+/* On phones HR's buttons on a person's page sit two to a row across the full width, with More always in the right
+   column, so its menu opens on the screen rather than off its left edge. */
+@media (max-width: 620px) {
+  .page-title > .person-actions {
+    align-self: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .person-actions > .secondary-button,
+  .person-actions > app-person-menu > .secondary-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .person-actions > app-person-menu {
+    grid-column: 2;
+  }
+}
+
+/* HR's figure tiles are links. They answer the pointer, and their focus ring sits inside the tile, where the strip's
+   clipped edge can't hide it. */
+a.stat-card {
+  transition: background-color 0.12s;
+}
+
+.manager-stats > a.stat-card:hover {
+  background: var(--color-canvas);
+}
+
+a.stat-card:focus-visible {
+  outline-offset: -4px;
 }
 
 /* A photo fills the avatar circle the initials normally sit in. Photos are 4:5, like the ID card, so the picture keeps
@@ -880,11 +1184,17 @@ app-punch-button {
   }
 }
 
-/* Edit and Remove side by side on the policy table. */
+/* Edit and Remove side by side in a table's last cell. It stays a table cell, so its divider lines up with the row's. */
 td.row-actions {
-  display: flex;
-  gap: 12px;
-  align-items: center;
+  white-space: nowrap;
+
+  > .text-link {
+    margin-inline-end: 12px;
+  }
+
+  &:has(.confirm-ask) {
+    white-space: normal;
+  }
 }
 
 /* A super admin's count of where everyone is today, above the people cards. */
@@ -990,6 +1300,19 @@ td.row-actions {
   }
 
   .side-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* The calendar's side cards, the same way: under the month, two across, so the month keeps the full width. */
+@media (min-width: 621px) and (max-width: 1100px) {
+  .calendar-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calendar-side {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: start;
@@ -1328,6 +1651,19 @@ label.check-label {
   grid-template-columns: minmax(0, 1fr) auto auto;
 }
 
+/* On phones the design hides a history row's third cell, its dates. Where that cell holds the row's buttons (Remove,
+   Change, Returned), they stay, on a line of their own under the row. */
+@media (max-width: 620px) {
+  .history-row > .row-actions:nth-child(3) {
+    display: flex;
+  }
+
+  .history-row.exit-row > .row-actions {
+    grid-column: 1 / -1;
+    margin: 0 0 12px;
+  }
+}
+
 /* Why a menu action is waiting, under the disabled button. */
 .menu-note {
   display: block;
@@ -1336,14 +1672,21 @@ label.check-label {
   font-size: 12px;
 }
 
-/* A one line add form under a list, like HR's exit items. */
+/* A one line add form under a list, like HR's exit items, with the same fields as the other forms. It wraps rather than
+   squeezing a field. */
 .inline-add {
   display: flex;
-  gap: 8px;
-  margin-top: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 14px;
 
   label {
-    flex: 1;
+    flex: 1 1 180px;
+  }
+
+  button {
+    min-height: 41px;
   }
 }
 
@@ -1644,6 +1987,21 @@ label.check-label {
   border-top: 1px solid var(--line);
 }
 
+/* HR's first day form on the person's page: time, place and who to ask for, in the form fields used everywhere else. */
 .first-day-form {
-  margin-bottom: 8px;
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 6px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+
+  > button {
+    justify-self: start;
+  }
+
+  @media (min-width: 621px) {
+    .form-row {
+      grid-template-columns: 9rem minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+  }
 }

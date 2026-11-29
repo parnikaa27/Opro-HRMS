@@ -21,8 +21,12 @@ import { Theme, ThemeChoice } from '../theme';
       </button>
       @if (isOpen()) {
         <div class="notification-popover profile-popover">
+          <section class="menu-identity">
+            <strong>{{ user.fullName }}</strong>
+            <small>{{ subtitle() }}</small>
+          </section>
           <a routerLink="/profile" (click)="isOpen.set(false)">Your profile and ID card</a>
-          <div class="theme-choice">
+          <section class="theme-choice">
             <span id="appearance-label">Appearance</span>
             <div class="role-switch" role="group" aria-labelledby="appearance-label">
               @for (option of themes; track option.value) {
@@ -31,7 +35,7 @@ import { Theme, ThemeChoice } from '../theme';
                 </button>
               }
             </div>
-          </div>
+          </section>
           <button type="button" (click)="signOut()" data-testid="sign-out">Sign out</button>
         </div>
       }
